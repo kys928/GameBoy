@@ -1,0 +1,17 @@
+﻿@page
+@model Website.Pages.InferenceModel
+@{
+	ViewData["Title"] = "Game Image Recognition";
+
+}
+<h2>Upload an image</h2>
+
+<form method="post" enctype="multipart/form-data">
+	<input type="file" name="uploadedImage" required />
+	<button type="submit">Predict</button>
+</form>
+
+@if (Model.PredictionResult != null)
+{
+    <h3>Predicted Game: @Model.PredictionResult</h3>
+}
