@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 
 namespace Website.Controllers
@@ -38,7 +39,9 @@ namespace Website.Controllers
 
 
 			var claims = result.Principal.Identities.FirstOrDefault()?.Claims.ToDictionary(c => c.Type, c => c.Value);
+			var CookieClaims = result.Principal.Identities.FirstOrDefault()?.Claims;
 			if (claims == null) return RedirectToAction("Index", "Home");
+			if (CookieClaims == null) return RedirectToAction("Index", "Home");
 			var user = new User
 			(
 				claims.ContainsKey("http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name") ? claims["http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name"] : string.Empty,
@@ -50,6 +53,11 @@ namespace Website.Controllers
 			{
 				userManager.AddUser(user);
 			}
+
+			var claimsIdentity = new ClaimsIdentity(CookieClaims, CookieAuthenticationDefaults.AuthenticationScheme);
+			var claimsPrincipal = new ClaimsPrincipal(claimsIdentity);
+
+			await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, claimsPrincipal);
 
 			return Json(claims);
 		}
