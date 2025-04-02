@@ -5,7 +5,11 @@ VisualStudioVersion = 17.11.35327.3
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Website", "Website.csproj", "{4AA0322B-41B0-4EEA-A320-98B5DC99378C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Inference Unit Testing", "..\Inference Unit Testing\Inference Unit Testing.csproj", "{81CB5E1C-D705-4419-9BD6-F72A5C164880}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Inference Unit Testing", "..\Inference Unit Testing\Inference Unit Testing.csproj", "{81CB5E1C-D705-4419-9BD6-F72A5C164880}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Website.BLL", "..\Website.BLL\Website.BLL.csproj", "{9DA939CD-FA75-4E4F-B819-A19DB1DA240C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Website.DAL", "..\Website.DAL\Website.DAL.csproj", "{2A288F4E-F7F1-4226-9811-F5BDA97CEA1C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +25,14 @@ Global
 		{81CB5E1C-D705-4419-9BD6-F72A5C164880}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{81CB5E1C-D705-4419-9BD6-F72A5C164880}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{81CB5E1C-D705-4419-9BD6-F72A5C164880}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9DA939CD-FA75-4E4F-B819-A19DB1DA240C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9DA939CD-FA75-4E4F-B819-A19DB1DA240C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9DA939CD-FA75-4E4F-B819-A19DB1DA240C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9DA939CD-FA75-4E4F-B819-A19DB1DA240C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2A288F4E-F7F1-4226-9811-F5BDA97CEA1C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2A288F4E-F7F1-4226-9811-F5BDA97CEA1C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2A288F4E-F7F1-4226-9811-F5BDA97CEA1C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2A288F4E-F7F1-4226-9811-F5BDA97CEA1C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -1,6 +1,9 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.Google;
-using Website.Services;
+using Microsoft.EntityFrameworkCore;
+using Website.BLL;
+using Website.DAL;
+using Website.DAL.Models;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,6 +11,14 @@ var builder = WebApplication.CreateBuilder(args);
 string modelPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "models", "resnet.onnx");
 string csvPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "game_labels.csv");
 builder.Services.AddSingleton(new InferenceGameBoy(modelPath, csvPath));
+
+builder.Services.AddDbContext<MyDbContext>(options =>
+	options.UseMySql(builder.Configuration.GetConnectionString("DefaultConnection"),
+		ServerVersion.AutoDetect(builder.Configuration.GetConnectionString("DefaultConnection"))).EnableSensitiveDataLogging().LogTo(Console.WriteLine, LogLevel.Information));
+
+builder.Services.AddScoped<IDataRepository, DataRepository>();
+builder.Services.AddScoped<UserLoginManager>();
+builder.Services.AddScoped<Registration>();
 
 
 builder.Services.AddAuthentication(options =>

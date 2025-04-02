@@ -2,6 +2,7 @@
 @model Website.Pages.HomePageModel
 @using Microsoft.AspNetCore.Authentication
 @using Microsoft.AspNetCore.Authentication.Cookies
+@using System;
 @{
 	ViewData["Title"] = "GameBoy";
 }
@@ -28,14 +29,34 @@
 			padding: 0 !important;
 		}
 
-		.background-video {
+		.video-container {
 			position: fixed;
-			top: 0;
-			left: 0;
-			width: 100%;
-			height: 100%;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: 100vw;
+			height: 100vh;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			overflow: hidden;
+			z-index: -1;
+		}
+
+		.background-video {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: 115%;
+			height: 115%;
 			object-fit: cover;
-			z-index: -2;
+		}
+
+
+		.iframe {
+			width: 100%;
+			height: auto;
 		}
 
 		.overlay {
@@ -206,7 +227,7 @@
 		.login-button {
 			position: absolute;
 			top: 37px;
-			right: 5%;
+			right: 2.5%;
 			background-color: black;
 			color: white;
 			font-size: 1.5rem;
@@ -221,6 +242,7 @@
 			.login-button:hover {
 				background-color: white;
 				color: black;
+				cursor: pointer;
 			}
 
 		/* Modal Styles */
@@ -239,7 +261,7 @@
 		}
 
 		.modal-content {
-			background-color: black;
+			background-color: white;
 			padding: 20px;
 			border-radius: 8px;
 			box-shadow: 0 0 15px cyan;
@@ -248,46 +270,84 @@
 		}
 
 			.modal-content h2 {
-				color: white;
+				color: black;
+				padding: 5%;
+				font-size: 200%;
+				text-align: center;
+				text-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+				margin-bottom: 7%;
 			}
 
 			.modal-content label {
 				display: block;
-				margin-top: 10px;
-				color: white;
+				margin-top: 7%;
+				color: black;
 				text-align: left;
+				font-weight: bold;
+				margin-bottom: 2%;
 			}
 
 			.modal-content input {
-				width: 100%;
+				width: 95%;
 				padding: 8px;
-				margin-top: 5px;
+				margin-top: 1%;
 				border-radius: 5px;
 				border: none;
+				box-shadow: 0 0 15px #3e3f3f;
 			}
 
 			.modal-content button {
-				margin-top: 15px;
+				margin-top: 10%;
 				width: 100%;
 				padding: 10px;
-				background-color: cyan;
+				background-color: white;
 				color: black;
+				font-size: 100%;
 				font-weight: bold;
 				border: none;
 				border-radius: 5px;
+				box-shadow: 0 0 15px #3e3f3f;
 				cursor: pointer;
+				transition: background-color 0.3s ease, color 0.3s ease;
 			}
 
 				.modal-content button:hover {
-					background-color: white;
+					background-color: black;
+					color: white;
 				}
 
-		.close {
+		.google-signin-button {
+			display: block;
+			width: 95%;
+			padding: 10px;
+			background-color: black;
 			color: white;
+			font-weight: bold;
+			text-align: center;
+			border-radius: 5px;
+			text-decoration: none;
+			box-shadow: 0 0 15px #3e3f3f;
+			cursor: pointer;
+			transition: background-color 0.3s ease, color 0.3s ease;
+			margin-bottom: 10%;
+		}
+
+			.google-signin-button:hover {
+				background-color: white;
+				color: black;
+			}
+
+
+		.close {
+			color: black;
 			float: right;
 			font-size: 24px;
 			cursor: pointer;
 		}
+
+			.close:hover {
+				color: cyan;
+			}
 
 
 		.intro {
@@ -299,7 +359,7 @@
 			font-size: 150%;
 			font-family: Press Start 2P, cursive;
 			color: white;
-			text-shadow: 0 0 8px cyan, 0 0 12px cyan;
+			text-shadow: 0 0 8px white, 0 0 12px cyan;
 		}
 
 		.h2 {
@@ -320,6 +380,9 @@
 			bottom: 15%;
 		}
 
+		.hr.new {
+			border-top: 1px solid cyan;
+		}
 
 
 		.scrollbar-thumb {
@@ -346,34 +409,58 @@
 			.scrollbar-thumb:active {
 				cursor: pointer;
 			}
-
 	</style>
 
 </head>
 <body>
-	<video class="background-video" autoplay muted loop>
-		<source src="Videos/ForHonor.mp4" type="video/mp4">
-	</video>
-
-	<a href="/GoogleAuth/Login" class="login-button">Login</a>
 
 
-	<div id="signupModal" class="modal">
+	@{
+		var videoList = Model.GetAllVideoId();
+		var serializedVideoList = Html.Raw(Json.Serialize(videoList));
+	}
+	
+	@if (videoList.Any())
+	{
+			// Extract the video ID from the YouTube URL
+				<div class="video-container">
+
+					<iframe class="background-video"
+							id="youtube-player"
+							src="https://www.youtube.com/embed/{randomIndex}?autoplay=1&mute=1&enablejsapi=1"
+							title="YouTube video player"
+							frameborder="0"
+							allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+							allowfullscreen>
+					</iframe>
+				</div>
+	}
+	
+
+
+
+	<a class="login-button">Login</a>
+
+
+	<div id="signupModal" class="modal" style="display: none;">
 		<div class="modal-content">
 			<span class="close" onclick="closeModal()">&times;</span>
 			<h2>Sign Up</h2>
-			<form>
+			<hr class="new">
+			<form method="post">
 				<label for="username">Username</label>
-				<input type="text" id="username" placeholder="Enter your username" required>
+				<input type="text" id="username" placeholder="Enter your username" name="Name" required>
 
 				<label for="email">Email</label>
-				<input type="email" id="email" placeholder="Enter your email" required>
+				<input type="email" id="email" placeholder="Enter your email" name="Email" required>
 
 				<label for="password">Password</label>
-				<input type="password" id="password" placeholder="Enter your password" required>
+				<input type="password" id="password" placeholder="Enter your password" name="Password" required>
 
 				<button type="submit">Register</button>
 			</form>
+			<p style="text-align: center; margin: 10px 0; color: #bfbfbf;">or</p>
+			<a href="/GoogleAuth/Login" class="google-signin-button">Sign in with Google</a>
 		</div>
 	</div>
 
@@ -391,7 +478,7 @@
 					<h2>Most popular today</h2>
 					<button class="nav-button prev" onclick="scrollGames('myGames', -1)">&#9665;</button>
 					<div class="games" id="myGames">
-						@foreach (var game in Model.MyGames)
+						@foreach (var game in Model.MyGames ?? new List<string>())
 						{
 							<div class="game">
 								@if (!string.IsNullOrEmpty(game))
@@ -413,7 +500,7 @@
 					<h2>Genres</h2>
 					<button class="nav-button prev" onclick="scrollGames('genres', -1)">&#9665;</button>
 					<div class="games" id="genres">
-						@foreach (var genre in Model.Genres)
+						@foreach (var genre in Model.Genres ?? new Dictionary<string, string>())
 						{
 							<div class="game-container">
 								<img src="~/images/@genre.Value" alt="@genre.Key" class="game-image" />
@@ -433,6 +520,53 @@
 	<div class="vertical-scroll-button" onclick="verticalScroll()"></div>
 
 	<script>
+		// List of video IDs from Razor
+		let videoIds = @serializedVideoList;
+		let currentIndex = 0;
+		let player;
+
+
+		// Load YouTube IFrame API
+		function onYouTubeIframeAPIReady() {
+			console.log("YouTube IFrame API is ready");
+			player = new YT.Player('youtube-player', {
+				events: {
+					'onReady': onPlayerReady,
+					'onStateChange': onPlayerStateChange 
+				}
+			});
+		}
+
+		function onPlayerReady(event) {
+			// Start playing the first video
+			console.log("Player is ready");
+			console.log("Video IDs:", videoIds);
+			player.loadVideoById(videoIds[currentIndex]);
+		}
+
+		// Detect when video ends and play next
+		function onPlayerStateChange(event) {
+			if (event.data === YT.PlayerState.ENDED) {
+				playNextVideo();
+			}
+		}
+
+		function playNextVideo() {
+			const randomIndex = Math.floor(Math.random() * videoIds.length);
+			currentIndex = randomIndex;
+			//currentIndex = (currentIndex + 1) % videoIds.length; // Loop back after the last video
+			console.log("Loading next video:", videoIds[randomIndex]);
+			player.loadVideoById(videoIds[randomIndex]);
+		}
+
+
+		// Add YouTube API script dynamically
+		const tag = document.createElement('script');
+		tag.src = "https://www.youtube.com/iframe_api";
+		document.body.appendChild(tag);
+
+
+
 		// Horizontal scroll for individual game containers (as before)
 		function scrollGames(categoryId, direction) {
 			const container = document.getElementById(categoryId);
@@ -533,25 +667,36 @@
 			updateThumbPosition();
 		});
 
+		document.addEventListener("DOMContentLoaded", function () {
+			const loginButton = document.querySelector(".login-button");
+			const modal = document.getElementById("signupModal");
+			const closeModalButton = document.querySelector(".close");
 
-		// Open modal when Sign Up button is clicked
-		document.querySelector(".login-button").addEventListener("click", function (event) {
-			event.preventDefault();
-			document.getElementById("signupModal").style.display = "flex";
-		});
-
-		// Close modal
-		function closeModal() {
-			document.getElementById("signupModal").style.display = "none";
-		}
-
-		// Close modal if user clicks outside the form
-		window.onclick = function (event) {
-			let modal = document.getElementById("signupModal");
-			if (event.target === modal) {
-				modal.style.display = "none";
+			// Function to open modal
+			function openModal() {
+				document.getElementById("signupModal").style.display = "flex";
 			}
-		};
+
+			// Function to close modal
+			function closeModal() {
+				document.getElementById("signupModal").style.display = "none";
+			}
+
+			// Attach event listeners
+			loginButton.addEventListener("click", function (event) {
+				event.preventDefault(); // Prevents navigating to another page
+				openModal();
+			});
+
+			closeModalButton.addEventListener("click", closeModal);
+
+			// Close modal when clicking outside of it
+			window.addEventListener("click", function (event) {
+				if (event.target === modal) {
+					closeModal();
+				}
+			});
+		});
 
 
 

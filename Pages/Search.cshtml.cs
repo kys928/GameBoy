@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Website.Services;
+using Website.DAL.Models;
 
 namespace Website.Pages
 {
