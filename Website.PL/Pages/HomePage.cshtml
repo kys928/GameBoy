@@ -1,8 +1,9 @@
 ﻿@page
-@model Website.Pages.HomePageModel
+@model Website.PL.Pages.HomePageModel
 @using Microsoft.AspNetCore.Authentication
 @using Microsoft.AspNetCore.Authentication.Cookies
 @using System;
+@using Website.DAL.Models;
 @{
 	ViewData["Title"] = "GameBoy";
 }
@@ -78,25 +79,27 @@
 			padding-right: 150px;
 		}
 
-			/* Custom vertical scrollbar */
-			.vertical-container::-webkit-scrollbar {
-				width: 12px;
-			}
+		/*
 
-			.vertical-container::-webkit-scrollbar-track {
-				background: rgba(0, 0, 0, 0.3);
-				border-radius: 10px;
-			}
+					.vertical-container::-webkit-scrollbar {
+						width: 12px;
+					}
 
-			.vertical-container::-webkit-scrollbar-thumb {
-				background: cyan;
-				border-radius: 10px;
-				border: 2px solid rgba(0, 0, 0, 0.5);
-			}
+					.vertical-container::-webkit-scrollbar-track {
+						background: rgba(0, 0, 0, 0.3);
+						border-radius: 10px;
+					}
 
-				.vertical-container::-webkit-scrollbar-thumb:hover {
-					background: rgba(0, 255, 255, 0.8);
-				}
+					.vertical-container::-webkit-scrollbar-thumb {
+						background: cyan;
+						border-radius: 10px;
+						border: 2px solid rgba(0, 0, 0, 0.5);
+					}
+
+						.vertical-container::-webkit-scrollbar-thumb:hover {
+							background: rgba(0, 255, 255, 0.8);
+						}
+					*/
 
 		.catalog {
 			width: 100%;
@@ -141,7 +144,6 @@
 			}
 
 		.game-container {
-			background: black;
 			position: relative;
 		}
 
@@ -149,7 +151,6 @@
 			width: 100%;
 			height: 100%;
 			object-fit: cover;
-			border-radius: 10px;
 		}
 
 		.game-overlay {
@@ -162,7 +163,7 @@
 			align-items: center;
 			justify-content: center;
 			background: rgba(0, 0, 0, 0.4);
-			border-radius: 10px;
+
 		}
 
 		.game-text {
@@ -381,7 +382,7 @@
 		}
 
 		.hr.new {
-			border-top: 1px solid cyan;
+			background: linear-gradient(to right, black, transparent);
 		}
 
 
@@ -419,28 +420,31 @@
 		var videoList = Model.GetAllVideoId();
 		var serializedVideoList = Html.Raw(Json.Serialize(videoList));
 	}
-	
+
 	@if (videoList.Any())
 	{
-			// Extract the video ID from the YouTube URL
-				<div class="video-container">
+		// Extract the video ID from the YouTube URL
+		<div class="video-container">
 
-					<iframe class="background-video"
-							id="youtube-player"
-							src="https://www.youtube.com/embed/{randomIndex}?autoplay=1&mute=1&enablejsapi=1"
-							title="YouTube video player"
-							frameborder="0"
-							allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-							allowfullscreen>
-					</iframe>
-				</div>
+			<iframe class="background-video"
+					id="youtube-player"
+					src="https://www.youtube.com/embed/{randomIndex}?autoplay=1&mute=1&enablejsapi=1"
+					title="YouTube video player"
+					frameborder="0"
+					allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+					allowfullscreen>
+			</iframe>
+		</div>
 	}
-	
+
 
 
 
 	<a class="login-button">Login</a>
 
+	<a href="/HomePage">
+		<img class="logo-video" src="Videos/Logo.gif" alt="Logo">
+	</a>
 
 	<div id="signupModal" class="modal" style="display: none;">
 		<div class="modal-content">
@@ -464,7 +468,6 @@
 		</div>
 	</div>
 
-	<img class="logo-video" src="Videos/Logo.gif" alt="Logo">
 
 	<div class="overlay">
 		<!-- Vertical container for the entire catalog -->
@@ -475,19 +478,21 @@
 				</div>
 				<!-- My Games Category -->
 				<div class="category" id="category-games">
-					<h2>Most popular today</h2>
+					<h2>Best Rated</h2>
 					<button class="nav-button prev" onclick="scrollGames('myGames', -1)">&#9665;</button>
 					<div class="games" id="myGames">
-						@foreach (var game in Model.MyGames ?? new List<string>())
+						@foreach (var game in Model.MyGames)
 						{
 							<div class="game">
-								@if (!string.IsNullOrEmpty(game))
+								@if (game != null)
 								{
-									<img src="~/images/@game" alt="Game Image" style="width: 100%; height: 100%; object-fit: cover;" />
+									<a href="/Games/@game.Id">
+										<img src="@game.Image" alt="Game Image" style="width: 100%; height: 100%; object-fit: cover;" />
+									</a>
 								}
 								else
 								{
-									<span>Game</span>
+									<span>Not Found</span>
 								}
 							</div>
 						}
@@ -500,13 +505,15 @@
 					<h2>Genres</h2>
 					<button class="nav-button prev" onclick="scrollGames('genres', -1)">&#9665;</button>
 					<div class="games" id="genres">
-						@foreach (var genre in Model.Genres ?? new Dictionary<string, string>())
-						{
+						@foreach (var genre in Model.GenreGames)
+						{		
 							<div class="game-container">
-								<img src="~/images/@genre.Value" alt="@genre.Key" class="game-image" />
-								<div class="game-overlay">
-									<span class="game-text">@genre.Key</span>
-								</div>
+								<a href="ByGenre/@genre.Genre">
+									<img src="@genre.Image" alt="Genre Image" class="game-image" />
+									<div class="game-overlay">
+										<span class="game-text">@genre.Genre</span>
+									</div>
+								</a>
 							</div>
 						}
 					</div>
@@ -522,7 +529,7 @@
 	<script>
 		// List of video IDs from Razor
 		let videoIds = @serializedVideoList;
-		let currentIndex = 0;
+		let currentIndex = Math.floor(Math.random() * videoIds.length);;
 		let player;
 
 
@@ -532,7 +539,7 @@
 			player = new YT.Player('youtube-player', {
 				events: {
 					'onReady': onPlayerReady,
-					'onStateChange': onPlayerStateChange 
+					'onStateChange': onPlayerStateChange
 				}
 			});
 		}

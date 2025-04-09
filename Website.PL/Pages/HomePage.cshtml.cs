@@ -3,13 +3,15 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Text.RegularExpressions;
 using Website.BLL;
 using Website.DAL;
+using Website.DAL.Models;
 
-namespace Website.Pages
+namespace Website.PL.Pages
 {
 	public class HomePageModel : PageModel
 	{
-		public List<string> MyGames { get; set; }
-		public Dictionary<string, string> Genres { get; set; }
+		public List<GameWithRatingDTO> MyGames { get; set; }
+		public List<GenreWithGamesDTO> GenreGames { get; set; }
+
 		[BindProperty]
 		public string Name { get; set; }
 
@@ -33,31 +35,17 @@ namespace Website.Pages
 
 		public async Task OnGet()
 		{
-			MyGames = new List<string>
-			{
-				"AmongUs.jpg",
-				"Frtnt.jpg",
-				"Ghostrunner2.jpg",
-				"rdr2.jpg",
-				"minecraft.jpg",
-				"ApexLegends.jpg",
-				"Forza.jpg",
-				"FreeFire.jpg",
-				"Genshin.jpg",
-				"GoW.webp",
-				"Roblox.jpg",
-				"Terraria.jpg"
-			};
+			var gamesWithRatings = await _repository.GetGamesWithRatingsAsync();
 
-			Genres = new Dictionary<string, string>
-			{
-					{ "Adventure", "eldenbing.jpg" },
-					{ "Horror", "Res4.webp" },
-					{ "RPG", "Witcher3.jpg" },
-					{ "Shooter", "gta5.jpg" },
-					{ "Fighting", "tekken8.jpg" },
-					{ "Racing ", "forzHor.jpg"}
-			};
+			// Order by rating in descending order and take the top 10
+			var topGames = gamesWithRatings.OrderByDescending(g => g.Rating).Take(10).ToList();
+
+			// Extract the images from the top games
+			MyGames = topGames;
+
+
+
+
 
 			MyTrailers = await _repository.GetGameMoviesAsync();
 
@@ -76,15 +64,16 @@ namespace Website.Pages
 					"/Videos/ForHonor.mp4"
 				};
 			}
+
+			//GenresWithGames = await _repository.GetGamesByGenreAsync();
+			//Console.WriteLine(GenresWithGames);
+
+			GenreGames = await _repository.GetGamesByGenreAsync();
 			//foreach (var trailer in MyTrailers)
 			//{
 			//	var videoId = GetYouTubeVideoId(trailer);
 			//	Console.WriteLine($"Extracted Video ID: {videoId}");
 			//}
-
-
-
-
 		}
 
 		public string GetYouTubeVideoId(string url)
@@ -124,7 +113,7 @@ namespace Website.Pages
 			if (success)
 			{
 				Console.WriteLine("Registration successful for: " + Name);
-				return RedirectToPage("/HomePage");
+				return RedirectToPage("/UserHomePage");
 			}
 
 			else

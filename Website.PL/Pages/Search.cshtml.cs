@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Website.DAL.Models;
 
-namespace Website.Pages
+namespace Website.PL.Pages
 {
 	public class InferenceModel : PageModel
 	{

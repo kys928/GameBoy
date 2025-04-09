@@ -1,0 +1,585 @@
+﻿@page
+@model Website.PL.Pages.UserHomePageModel
+@using Microsoft.AspNetCore.Authentication
+@using Microsoft.AspNetCore.Authentication.Cookies
+@using System;
+@using Website.BLL
+@{
+	ViewData["Title"] = "GameBoy";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>@ViewData["Title"]</title>
+	<style>
+		<style >
+		* {
+			margin: 0 !important;
+			padding: 0 !important;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: Arial, sans-serif;
+			color: white;
+			overflow-x: hidden;
+			margin: 0 !important;
+			padding: 0 !important;
+		}
+
+		.video-container {
+			position: fixed;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: 100vw;
+			height: 100vh;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			overflow: hidden;
+			z-index: -1;
+		}
+
+		.background-video {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: 115%;
+			height: 115%;
+			object-fit: cover;
+		}
+
+
+		.iframe {
+			width: 100%;
+			height: auto;
+		}
+
+		.overlay {
+			position: fixed;
+			width: 100%;
+			height: 100vh;
+			background: rgba(0, 0, 0, 0.6);
+			display: flex;
+			justify-content: center;
+			align-items: flex-start;
+			padding: 10% 10% 10% 5%;
+			z-index: 0;
+		}
+
+		.vertical-container {
+			width: 90%;
+			height: 100%;
+			overflow-y: auto;
+			padding-right: 7%;
+		}
+		/*
+
+			.vertical-container::-webkit-scrollbar {
+				width: 12px;
+			}
+
+			.vertical-container::-webkit-scrollbar-track {
+				background: rgba(0, 0, 0, 0.3);
+				border-radius: 10px;
+			}
+
+			.vertical-container::-webkit-scrollbar-thumb {
+				background: cyan;
+				border-radius: 10px;
+				border: 2px solid rgba(0, 0, 0, 0.5);
+			}
+
+				.vertical-container::-webkit-scrollbar-thumb:hover {
+					background: rgba(0, 255, 255, 0.8);
+				}
+		*/
+			
+
+		.catalog {
+			width: 100%;
+			padding-bottom: 10%;
+		}
+
+		.category {
+			padding-bottom: 10%;
+			position: relative;
+		}
+
+			.category h2 {
+				margin-bottom: 2%;
+			}
+
+		.games {
+			display: flex;
+			flex-direction: row;
+			gap: 2%;
+			overflow-x: hidden;
+			scroll-behavior: smooth;
+			padding-bottom: 2%;
+		}
+
+		.game,
+		.game-container {
+			flex: 0 0 auto;
+			width: 15%;
+			height: 35vh;
+			background: gray;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-weight: bold;
+			cursor: pointer;
+			transition: transform 0.3s ease;
+		}
+
+			.game:hover,
+			.game-container:hover {
+				transform: scale(1.1);
+			}
+
+		.game-container {
+			background: black;
+			position: relative;
+		}
+
+		.game-image {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			border-radius: 10px;
+		}
+
+		.game-overlay {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background: rgba(0, 0, 0, 0.4);
+			border-radius: 10px;
+		}
+
+		.game-text {
+			color: white;
+			font-size: 1.5rem;
+			font-weight: bold;
+			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+		}
+
+		.nav-button {
+			position: absolute;
+			top: 54%;
+			transform: translateY(-50%);
+			background-color: transparent;
+			color: white;
+			font-size: 0;
+			width: 0;
+			height: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			z-index: 10;
+			border: none;
+		}
+
+			.nav-button:before {
+				content: '';
+				display: block;
+				width: 0;
+				height: 0;
+				border-left: 18px solid transparent;
+				border-right: 18px solid transparent;
+				border-top: 26px solid white;
+				transition: border-top-color 0.3s ease;
+			}
+
+			.nav-button:hover:before {
+				border-top-color: black;
+			}
+
+		.prev {
+			left: 15px;
+			transform: translateY(-50%) rotate(90deg);
+		}
+
+		.next {
+			right: 15px;
+			transform: translateY(-50%) rotate(-90deg);
+		}
+
+		.logo-video {
+			position: absolute;
+			top: -10px;
+			width: 150px;
+			height: auto;
+			cursor: pointer;
+			z-index: 10;
+		}
+
+		.logout-button {
+			position: absolute;
+			top: 37px;
+			right: 2.5%;
+			background-color: black;
+			color: white;
+			font-size: 1.5rem;
+			padding: 10px 20px;
+			border-radius: 5px;
+			text-decoration: none;
+			box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+			transition: background-color 0.3s;
+			z-index: 10;
+		}
+
+			.logout-button:hover {
+				background-color: white;
+				color: black;
+				cursor: pointer;
+			}
+		
+
+		.search-wrapper {
+			display: flex;
+			justify-content: center;
+			margin-bottom: 7%;
+			width: 100%;
+		}
+
+		.search-container {
+			position: relative;
+			width: 80%;
+			padding-right: 3%;
+		}
+
+		.Search-bar {
+			position: relative;
+			width: 100%;
+			padding: 12px 50px 12px 20px;
+			font-size: 1.2rem;
+			border: black;
+			border-radius: 25px;
+			outline: none;
+			background-color: white;
+			color: black;
+			box-shadow: 0px 0px 10px rgba(0, 255, 255, 0.5);
+			bottom: 250%;
+			right: 2%;
+		}
+
+			.Search-bar::placeholder {
+				color: #aaa;
+			}
+
+		.search-icon {
+			position: absolute;
+			right: 2%;
+			transform: translateY(-50%);
+			font-size: 1.5rem;
+			pointer-events: none;
+			bottom: 230%;
+		}
+
+
+
+
+		.h2 {
+			font-weight: bold;
+			font-size: 1.8rem;
+			box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+		}
+
+		.scrollbar {
+			position: fixed;
+			right: 0.5%;
+			top: 5%;
+			height: 100%;
+			width: 8px;
+			background: rgba(255, 255, 255, 0.2);
+			border-radius: 10px;
+			z-index: 1000;
+			bottom: 15%;
+		}
+
+		.hr.new {
+			border-top: 1px solid cyan;
+		}
+
+
+		.scrollbar-thumb {
+			width: 100%;
+			height: 8%; /* Adjustable for better grip */
+			border-radius: 10px;
+			cursor: pointer;
+			position: absolute;
+			background: black;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+			transition: all 0.3s ease-in-out;
+			z-index: 1000;
+			animation: glow 1.5s infinite alternate;
+		}
+
+			.scrollbar-thumb:hover {
+				transform: scale(1.1);
+				background: white;
+			}
+
+			.scrollbar-thumb:active {
+				cursor: pointer;
+			}
+	</style>
+
+</head>
+<body>
+
+
+	@{
+		var videoList = Model.GetAllVideoId();
+		var serializedVideoList = Html.Raw(Json.Serialize(videoList));
+		var rand = new Random();
+		var randomVideoId = videoList[rand.Next(videoList.Count)];
+	}
+
+	@if (videoList.Any())
+	{
+		// Extract the video ID from the YouTube URL
+		<div class="video-container">
+
+			<iframe class="background-video"
+					id="youtube-player"
+					src="https://www.youtube.com/embed/@(randomVideoId)?autoplay=1&mute=1&enablejsapi=1"
+					title="YouTube video player"
+					frameborder="0"
+					allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+					allowfullscreen>
+			</iframe>
+		</div>
+	}
+
+
+
+
+	<a href="/GoogleAuth/Logout" class="logout-button">Log out</a>
+
+	<a href="/UserHomePage">
+		<img class="logo-video" src="Videos/Logo.gif" alt="Logo">
+	</a>
+
+	
+
+	<div class="overlay">
+		<!-- Vertical container for the entire catalog -->
+		<div class="vertical-container" id="scrollable-content">
+			<div class="catalog"></div>
+				<div class="search-wrapper">
+					<div class="search-container">
+						<input type="text" class="Search-bar" id="Search-bar" placeholder="Search..." />
+						<span class="search-icon">&#x1F50E;</span> <!-- Magnifying glass icon -->
+					</div>
+				</div>
+				<!-- My Games Category -->
+				<div class="category" id="category-games">
+					<h2>My Games</h2>
+					<button class="nav-button prev" onclick="scrollGames('myGames', -1)">&#9665;</button>
+					<div class="games" id="myGames">
+						@foreach (var game in Model.MyGames)
+						{
+							<div class="game">
+								@if (game != null)
+								{
+									<a href="/Games/@game.Id">
+										<img src="@game.Image" alt="Game Image" style="width: 100%; height: 100%; object-fit: cover;" />
+									</a>
+								}
+								else
+								{
+									<span>Not Found</span>
+								}
+							</div>
+						}
+					</div>
+					<button class="nav-button next" onclick="scrollGames('myGames', 1)">&#9655;</button>
+				</div>
+
+				<!-- Genres Category -->
+				<div class="category" id="category-genres">
+					<h2>Genres</h2>
+					<button class="nav-button prev" onclick="scrollGames('genres', -1)">&#9665;</button>
+					<div class="games" id="genres">
+						@foreach (var genre in Model.GenreGames)
+						{
+							<div class="game-container">
+								<a href="ByGenre/@genre.Genre">
+									<img src="@genre.Image" alt="Genre Image" class="game-image" />
+									<div class="game-overlay">
+										<span class="game-text">@genre.Genre</span>
+									</div>
+								</a>
+							</div>
+						}
+					</div>
+					</div>
+					<button class="nav-button next" onclick="scrollGames('genres', 1)">&#9655;</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- The vertical scroll button on the far right -->
+	<div class="vertical-scroll-button" onclick="verticalScroll()"></div>
+
+	<div class="scrollbar">
+		<div class="scrollbar-thumb" id="custom-scrollbar-thumb"></div>
+	</div>
+
+
+	<script>
+		// List of video IDs from Razor
+		let videoIds = @serializedVideoList;
+		let currentIndex = Math.floor(Math.random() * videoIds.length);;
+		let player;
+
+
+		// Load YouTube IFrame API
+		function onYouTubeIframeAPIReady() {
+			console.log("YouTube IFrame API is ready");
+			player = new YT.Player('youtube-player', {
+				events: {
+					'onReady': onPlayerReady,
+					'onStateChange': onPlayerStateChange
+				}
+			});
+		}
+
+		function onPlayerReady(event) {
+			// Start playing the first video
+			console.log("Player is ready");
+			console.log("Video IDs:", videoIds);
+			player.loadVideoById(videoIds[currentIndex]);
+		}
+
+		// Detect when video ends and play next
+		function onPlayerStateChange(event) {
+			if (event.data === YT.PlayerState.ENDED) {
+				playNextVideo();
+			}
+		}
+
+		function playNextVideo() {
+			const randomIndex = Math.floor(Math.random() * videoIds.length);
+			currentIndex = randomIndex;
+			//currentIndex = (currentIndex + 1) % videoIds.length; // Loop back after the last video
+			console.log("Loading next video:", videoIds[randomIndex]);
+			player.loadVideoById(videoIds[randomIndex]);
+		}
+
+
+		// Add YouTube API script dynamically
+		const tag = document.createElement('script');
+		tag.src = "https://www.youtube.com/iframe_api";
+		document.body.appendChild(tag);
+
+
+
+		// Horizontal scroll for individual game containers (as before)
+		function scrollGames(categoryId, direction) {
+			const container = document.getElementById(categoryId);
+			const scrollAmount = container.clientWidth * 0.3;
+			container.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+			resetAutoScroll(categoryId);
+		}
+
+		function autoScroll(categoryID) {
+			let container = document.getElementById(categoryID);
+			let scrollAmount = container.clientWidth * 0.3;
+			function showNextSlide() {
+				if (container.scrollLeft + container.clientWidth >= container.scrollWidth) {
+					container.scrollTo({ left: 0, behavior: 'smooth' });
+				} else {
+					container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+				}
+			}
+			let interval = setInterval(showNextSlide, 3000);
+			container.dataset.interval = interval;
+		}
+
+		function resetAutoScroll(categoryID) {
+			let container = document.getElementById(categoryID);
+			clearInterval(container.dataset.interval);
+			autoScroll(categoryID);
+		}
+
+		document.addEventListener("DOMContentLoaded", function () {
+			autoScroll("myGames");
+			autoScroll("genres");
+		});
+
+		// Vertical scroll for the overall catalog
+		function verticalScroll() {
+			const vContainer = document.querySelector('scrollbar');
+			// Scroll by one viewport height; if at bottom, scroll back to top
+			if (vContainer.scrollTop + vContainer.clientHeight >= vContainer.scrollHeight) {
+				vContainer.scrollTo({ top: 0, behavior: 'smooth' });
+			} else {
+				vContainer.scrollBy({ top: window.innerHeight * 0.2, behavior: 'smooth' });
+			}
+		}
+
+
+		const content = document.getElementById('scrollable-content');
+		const thumb = document.getElementById('custom-scrollbar-thumb');
+		const scrollbar = document.querySelector('.scrollbar');
+
+		function updateThumbPosition() {
+			const scrollPercent = content.scrollTop / (content.scrollHeight - content.clientHeight);
+			const thumbHeight = thumb.offsetHeight;
+			const scrollbarHeight = scrollbar.offsetHeight;
+			thumb.style.top = `${scrollPercent * (scrollbarHeight - thumbHeight)}px`;
+		}
+
+		// Update scrollbar thumb when content scrolls
+		content.addEventListener('scroll', updateThumbPosition);
+
+		// Allow dragging the thumb
+		let isDragging = false;
+		let startY;
+		let startScrollTop;
+
+		thumb.addEventListener('mousedown', (e) => {
+			isDragging = true;
+			startY = e.clientY;
+			startScrollTop = content.scrollTop;
+			document.body.style.userSelect = 'none';
+		});
+
+		document.addEventListener('mousemove', (e) => {
+			if (!isDragging) return;
+			const deltaY = e.clientY - startY;
+			const scrollRatio = content.scrollHeight / content.clientHeight;
+			content.scrollTop = startScrollTop + deltaY * scrollRatio;
+		});
+
+		document.addEventListener('mouseup', () => {
+			isDragging = false;
+			document.body.style.userSelect = '';
+		});
+
+		// Initialize on load
+		window.addEventListener('load', updateThumbPosition);
+		window.addEventListener('resize', updateThumbPosition);
+	</script>
+</body>
+</html>

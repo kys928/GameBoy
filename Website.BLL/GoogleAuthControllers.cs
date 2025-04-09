@@ -30,7 +30,7 @@ namespace Website.DAL
 		public async Task<IActionResult> Logout()
 		{
 			await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-			return RedirectToAction("Index", "Home");
+			return RedirectToPage("/HomePage");
 		}
 
 		[HttpGet("GoogleResponse")]
@@ -62,7 +62,7 @@ namespace Website.DAL
 
 			await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, claimsPrincipal);
 
-			return Json(claims);
+			return RedirectToPage("/UserHomePage");
 		}
 	}
 }

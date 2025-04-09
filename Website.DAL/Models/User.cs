@@ -21,7 +21,7 @@ namespace Website.DAL.Models
 			Email = email;
 		}
 
-		public User(string name, string email, string? password = null)
+		public User(string name, string email, string password)
 		{
 			Name = name;
 			Email = email;

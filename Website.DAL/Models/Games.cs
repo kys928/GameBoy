@@ -10,7 +10,7 @@ namespace Website.DAL.Models
 		public int GameID { get; set; }
 		[Required]
 		public string Title { get; set; }
-		public double Rating { get; set; }
+		public double? Rating { get; set; }
 		public string Genres { get; set; }
 		public string Summary { get; set; }
 		public string Reviews { get; set; }
