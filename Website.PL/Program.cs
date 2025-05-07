@@ -2,15 +2,16 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.EntityFrameworkCore;
 using Website.BLL;
+using Website.BLL.Models;
 using Website.DAL;
-using Website.DAL.Models;
 
 
 var builder = WebApplication.CreateBuilder(args);
 
 string modelPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "models", "resnet.onnx");
-string csvPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "game_labels.csv");
-builder.Services.AddSingleton(new InferenceGameBoy(modelPath, csvPath));
+string embeddingPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "intermediate_embeddings.npy");
+string pathsFile = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "embedding_paths.txt");
+builder.Services.AddSingleton(new InferenceGameBoy(modelPath, embeddingPath, pathsFile));
 
 builder.Services.AddDbContext<MyDbContext>(options =>
 	options.UseMySql(builder.Configuration.GetConnectionString("DefaultConnection"),
@@ -19,7 +20,11 @@ builder.Services.AddDbContext<MyDbContext>(options =>
 builder.Services.AddScoped<IDataRepository, DataRepository>();
 builder.Services.AddScoped<UserLoginManager>();
 builder.Services.AddScoped<Registration>();
-
+builder.Services.AddScoped<HomePageService>();
+builder.Services.AddScoped<ByGenreService>();
+builder.Services.AddScoped<GameManager>();
+builder.Services.AddScoped<AIGameManager>();
+builder.Services.AddScoped<SearchService>();
 
 builder.Services.AddAuthentication(options =>
 {
@@ -47,7 +52,7 @@ if (!app.Environment.IsDevelopment())
 	// The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
 	app.UseHsts();
 
-	//app.UseHttpsRedirection();
+	app.UseHttpsRedirection();
 	app.UseStaticFiles();
 
 }
@@ -60,13 +65,10 @@ app.Use(async (context, next) =>
 	}
 	await next();
 });
-
+app.UseStaticFiles();
 
 app.UseRouting();
 app.UseAuthentication();
-app.UseStaticFiles();
-
-
 app.UseAuthorization();
 app.MapControllers();
 app.MapRazorPages();

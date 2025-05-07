@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using System.Text.RegularExpressions;
-using Website.DAL;
+using Website.BLL;
+using Website.DAL.Models;
 
 namespace Website.PL.Pages
 {
@@ -9,40 +9,33 @@ namespace Website.PL.Pages
 	{
 		[BindProperty(SupportsGet = true)]
 		public int Id { get; set; }
-		public Website.DAL.Models.Games Game { get; set; }
+		public Games Game { get; set; }
+		private readonly GameManager _manager;
 
-		private readonly IDataRepository _repository;
-		public GamesModel(IDataRepository repository)
+		public GamesModel(GameManager manager)
 		{
-			_repository = repository;
+			_manager = manager;
 		}
 
 		public async Task<IActionResult> OnGetAsync()
 		{
-			if (Id == 0)
-				return NotFound();
-
-			Game = await _repository.GetGameByIdAsync(Id);
+			Game = await _manager.GetGameByIdAsync(Id);
 
 			if (Game == null)
+			{
 				return NotFound();
-
+			}
 			return Page();
 		}
 
-		public string GetYouTubeVideoId(string url)
+		public string? GetYouTubeVideoId(string url)
 		{
+			if (string.IsNullOrEmpty(url))
+			{
+				return null;
+			}
 
-			var match = Regex.Match(url, @"(?:youtube\.com\/(?:.*v=|.*\/v\/|.*embed\/)|youtu\.be\/)([^&\n?#]+)");
-			if (match.Success)
-			{
-				return match.Groups[1].Value;
-			}
-			else
-			{
-				Console.WriteLine("Invalid YouTube URL: " + url);
-				return string.Empty;
-			}
+			return _manager.GetYouTubeVideoId(url);
 		}
 	}
 }

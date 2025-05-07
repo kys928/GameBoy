@@ -124,6 +124,14 @@
 			padding-bottom: 2%;
 		}
 
+		#search-results {
+			display: flex; /* Use flexbox */
+			flex-wrap: wrap; /* Allow wrapping to the next line if necessary */
+			gap: 5%; /* Space between images */
+			
+		}
+
+
 		.game,
 		.game-container {
 			flex: 0 0 auto;
@@ -144,7 +152,7 @@
 			}
 
 		.game-container {
-			background: black;
+			background: transparent;
 			position: relative;
 		}
 
@@ -164,8 +172,9 @@
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			background: rgba(0, 0, 0, 0.4);
-			border-radius: 10px;
+			
+			border-radius: 10%;
+			margin-bottom: 20%;
 		}
 
 		.game-text {
@@ -220,7 +229,7 @@
 
 		.logo-video {
 			position: absolute;
-			top: -10px;
+			top: -1%;
 			width: 150px;
 			height: auto;
 			cursor: pointer;
@@ -283,14 +292,39 @@
 
 		.search-icon {
 			position: absolute;
-			right: 2%;
+			left: 93.5%;
 			transform: translateY(-50%);
 			font-size: 1.5rem;
-			pointer-events: none;
-			bottom: 230%;
+			bottom: 225%;		
 		}
 
+		.search-icon:hover {
+			cursor: pointer;
+		}
 
+		.image-search {
+			position: absolute;
+			left: 96%;
+			transform: translateY(-50%);
+			font-size: 1.5rem;
+			text-decoration: none;
+			bottom: 235%;
+		}
+
+		.image-search:hover {
+			cursor: pointer;
+		}
+
+		button {
+			background: transparent; /* Remove the background */
+			border: none; /* Remove the border */
+			padding: 0; /* Remove any padding */
+			cursor: pointer; /* Change the cursor to a pointer */
+		}
+
+			button:focus {
+				outline: none; /* Remove the focus outline */
+			}
 
 
 		.h2 {
@@ -375,7 +409,7 @@
 	<a href="/GoogleAuth/Logout" class="logout-button">Log out</a>
 
 	<a href="/UserHomePage">
-		<img class="logo-video" src="Videos/Logo.gif" alt="Logo">
+		<img class="logo-video" src="~/Videos/Logo.gif" alt="Logo">
 	</a>
 
 	
@@ -386,54 +420,80 @@
 			<div class="catalog"></div>
 				<div class="search-wrapper">
 					<div class="search-container">
-						<input type="text" class="Search-bar" id="Search-bar" placeholder="Search..." />
-						<span class="search-icon">&#x1F50E;</span> <!-- Magnifying glass icon -->
+						<form method="get" asp-page="/UserHomePage" asp-page-handler="Search">
+							<input type="text" class="Search-bar" id="liveSearch" name="searched" placeholder="Search..." />
+							<div id="search-results" style="margin-top: 20px; color: white;"></div>
+							<button type="submit" class="search-icon">&#x1F50E;</button>
+						</form>
+						<a href="/Search" class="image-search">&#x1F4F7;</a>
 					</div>
 				</div>
-				<!-- My Games Category -->
-				<div class="category" id="category-games">
-					<h2>My Games</h2>
-					<button class="nav-button prev" onclick="scrollGames('myGames', -1)">&#9665;</button>
-					<div class="games" id="myGames">
-						@foreach (var game in Model.MyGames)
-						{
-							<div class="game">
-								@if (game != null)
-								{
-									<a href="/Games/@game.Id">
-										<img src="@game.Image" alt="Game Image" style="width: 100%; height: 100%; object-fit: cover;" />
-									</a>
-								}
-								else
-								{
-									<span>Not Found</span>
-								}
-							</div>
-						}
-					</div>
-					<button class="nav-button next" onclick="scrollGames('myGames', 1)">&#9655;</button>
-				</div>
+			
 
-				<!-- Genres Category -->
-				<div class="category" id="category-genres">
-					<h2>Genres</h2>
-					<button class="nav-button prev" onclick="scrollGames('genres', -1)">&#9665;</button>
-					<div class="games" id="genres">
-						@foreach (var genre in Model.GenreGames)
+				<div class="searched-games">
+					@if (Model.SearchResults != null && Model.SearchResults.Any())
+					{
+						@foreach (var game in Model.SearchResults)
 						{
-							<div class="game-container">
-								<a href="ByGenre/@genre.Genre">
-									<img src="@genre.Image" alt="Genre Image" class="game-image" />
-									<div class="game-overlay">
-										<span class="game-text">@genre.Genre</span>
-									</div>
+							<div class="searchedGames" data-title="@game.Title">
+								<a href="/Games/@game.Id">
+									<img src="@game.Image" style="width: 100%; height: auto; object-fit: cover;" />
+									<p class="game-title">@game.Title</p>
 								</a>
 							</div>
 						}
+					}
+					else if (Model.SearchResults != null)
+					{
+					<p class="message">No games found😔</p>
+					}
+					else
+					{
+					<!-- My Games Category -->
+					<div class="category" id="category-games">
+						<h2>My Games</h2>
+						<button class="nav-button prev" onclick="scrollGames('myGames', -1)">&#9665;</button>
+						<div class="games" id="myGames">
+							@foreach (var game in Model.MyGames)
+							{
+								<div class="game" data-title="@game.Title">
+									@if (game != null)
+									{
+										<a href="/Games/@game.Id">
+											<img src="@game.Image" alt="Game Image" style="width: 100%; height: 100%; object-fit: cover;" />
+										</a>
+									}
+									else
+									{
+										<span>Not Found</span>
+									}
+								</div>
+							}
+						</div>
+						<button class="nav-button next" onclick="scrollGames('myGames', 1)">&#9655;</button>
 					</div>
+
+					<!-- Genres Category -->
+					<div class="category" id="category-genres">
+						<h2>Genres</h2>
+						<button class="nav-button prev" onclick="scrollGames('genres', -1)">&#9665;</button>
+						<div class="games" id="genres">
+							@foreach (var genre in Model.GenreGames)
+							{
+								<div class="game-container">
+									<a href="ByGenre/@genre.Genre">
+										<img src="@genre.Image" alt="Genre Image" class="game-image" />
+										<div class="game-overlay">
+											<span class="game-text">@genre.Genre</span>
+										</div>
+									</a>
+								</div>
+							}
+						</div>
+						<button class="nav-button next" onclick="scrollGames('genres', 1)">&#9655;</button>
 					</div>
-					<button class="nav-button next" onclick="scrollGames('genres', 1)">&#9655;</button>
-				</div>
+					}
+				</div>		
 			</div>
 		</div>
 	</div>
@@ -492,7 +552,43 @@
 		tag.src = "https://www.youtube.com/iframe_api";
 		document.body.appendChild(tag);
 
+		document.addEventListener("DOMContentLoaded", function () {
+			const searchInput = document.querySelector(".Search-bar");
+			const searchResultsContainer = document.getElementById("search-results");
 
+			searchInput.addEventListener("input", function () {
+				const query = this.value.toLowerCase();
+
+				fetch(`/UserHomePage?handler=Search&searched=${encodeURIComponent(query)}`)
+					.then(response => response.json())
+					.then(data => {
+						searchResultsContainer.innerHTML = '';
+						// Check if there are results
+						if (data.length === 0) {
+							searchResultsContainer.innerHTML = '<p>No results found.</p>';
+						} else {
+							// Loop through the results and create HTML for each game
+							data.forEach(item => {
+								const gameDiv = document.createElement('div');
+								gameDiv.classList.add('game-container');
+								gameDiv.innerHTML = `
+									<a href="/Games/${item.id}"> 
+										<img class="game-image" src="${item.image}" alt="${item.title}" />
+										<div class="game-overlay">
+											<div class="game-text">${item.title}</div>
+										</div>
+									</a>
+								`;
+								searchResultsContainer.appendChild(gameDiv);
+							});
+						}
+					})
+					.catch(error => {
+						console.error('Error fetching search results:', error);
+						searchResultsContainer.innerHTML = '<p>Error fetching results.</p>';
+					});
+			});
+		});
 
 		// Horizontal scroll for individual game containers (as before)
 		function scrollGames(categoryId, direction) {
@@ -580,6 +676,48 @@
 		// Initialize on load
 		window.addEventListener('load', updateThumbPosition);
 		window.addEventListener('resize', updateThumbPosition);
+
+
+		@section Scripts {
+			<script src="https:code.jquery.com/jquery-3.6.0.min.js"></script>
+			<script>
+				$(document).ready(function () {
+					$('.Search-bar').on('input', function () {
+						let query = $(this).val();
+
+						if (query.length >= 2) {
+							$.ajax({
+								url: '/api/search', this will be your endpoint
+								method: 'GET',
+								data: { term: query },
+								success: function (data) {
+									$('#search-results').html('');
+									if (data.length === 0) {
+										$('#search-results').html('<p>No results found.</p>');
+									} else {
+										data.forEach(function (item) {
+											$('#search-results').append(
+												`<div class="game-container">
+													<img class="game-image" src="${item.imageUrl}" alt="${item.title}" />
+													<div class="game-overlay">
+														<div class="game-text">${item.title}</div>
+													</div>
+												</div>`
+											);
+										});
+									}
+								},
+								error: function (err) {
+									console.error('Error fetching search results', err);
+								}
+							});
+						} else {
+							$('#search-results').html('');
+						}
+					});
+				});
+			</script>
+			}
 	</script>
 </body>
 </html>

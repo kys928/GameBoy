@@ -1,5 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.ComponentModel.DataAnnotations;
+using Website.BLL;
+using Website.BLL.Models;
 using Website.DAL.Models;
 
 namespace Website.PL.Pages
@@ -7,14 +10,21 @@ namespace Website.PL.Pages
 	public class InferenceModel : PageModel
 	{
 		private readonly InferenceGameBoy _inferenceGameBoy;
+		private readonly AIGameManager _aIGameManager;
 
 		[BindProperty]
+		[Required]
 		public IFormFile UploadedImage { get; set; }
-		public string PredictionResult { get; private set; }
 
-		public InferenceModel(InferenceGameBoy inferenceGameBoy)
+		public string PredictionResult { get; private set; }
+		public List<GameWithTitleModel> FallbackPredictions { get; private set; } = new();
+		public GameWithTitleModel? PrimaryPrediction { get; private set; }
+		public bool HasError { get; set; } = false;
+
+		public InferenceModel(InferenceGameBoy inferenceGameBoy, AIGameManager aIGameManager)
 		{
 			_inferenceGameBoy = inferenceGameBoy;
+			_aIGameManager = aIGameManager;
 		}
 
 		public async Task<IActionResult> OnPostAsync()
@@ -24,23 +34,51 @@ namespace Website.PL.Pages
 				return Page();
 			}
 
-			string filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "eval_images", UploadedImage.FileName);
-			Directory.CreateDirectory(Path.GetDirectoryName(filePath));
+			string tempFile = Path.GetTempFileName();
 
-			using (var stream = new FileStream(filePath, FileMode.Create))
+			using (var stream = new FileStream(tempFile, FileMode.Create))
 			{
 				await UploadedImage.CopyToAsync(stream);
 
 			}
+			try
+			{
+				var predictions = _inferenceGameBoy.SmartPredict(tempFile);
+				var PredictedGames = await _aIGameManager.GetGamesByTitle(predictions);
 
-			int predictedLabel = _inferenceGameBoy.Predict(filePath);
-			PredictionResult = _inferenceGameBoy.GetLabel(predictedLabel);
+				foreach (var game in PredictedGames)
+				{
+					Console.WriteLine($"game title: {game.Title} game image{game.Image}");
+				}
 
+
+				if (PredictedGames.Count == 1)
+				{
+					// Confident prediction
+					PrimaryPrediction = PredictedGames[0];
+					FallbackPredictions = new List<GameWithTitleModel>();
+
+				}
+				else
+				{
+					// Fallback: Top-K predictions
+					PrimaryPrediction = null;
+					FallbackPredictions = PredictedGames;
+				}
+
+			}
+			catch (IndexOutOfRangeException)
+			{
+				HasError = true;
+			}
+
+			finally
+			{
+				if (System.IO.File.Exists(tempFile))
+					System.IO.File.Delete(tempFile);
+			}
 
 			return Page();
-
-
-
 		}
 	}
 }

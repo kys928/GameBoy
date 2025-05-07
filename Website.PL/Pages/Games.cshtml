@@ -257,8 +257,8 @@
 <body>
 
 	@{
-		string url = Model.Game.Movies;
-		string videoId = Model.GetYouTubeVideoId(url);
+		string? url = Model.Game.Movies;
+		string? videoId = Model.GetYouTubeVideoId(url);
 	}
 
 	@if (!string.IsNullOrEmpty(url))

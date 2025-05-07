@@ -20,6 +20,7 @@ namespace Website.DAL
 		}
 
 
+
 		public async Task<List<int>> GetGameIDAsync()
 		{
 			return await _context.Games.Select(g => g.GameID).ToListAsync();
@@ -36,11 +37,11 @@ namespace Website.DAL
 			return await _context.Games.Select(g => g.Rating).ToListAsync();
 		}
 
-		public async Task<List<GameWithRatingDTO>> GetGamesWithRatingsAsync()
+		public async Task<List<GameWithRatingModel>> GetGamesWithRatingsAsync()
 		{
 			return await _context.Games
 				.Where(g => g.Movies != null)
-				.Select(g => new GameWithRatingDTO
+				.Select(g => new GameWithRatingModel
 				{
 					Id = g.GameID,
 					Image = g.Image ?? "eldenbing.jpg",
@@ -49,7 +50,36 @@ namespace Website.DAL
 				}).ToListAsync();
 		}
 
-		public async Task<List<GenreWithGamesDTO>> GetGamesByGenreAsync()
+		public async Task<List<GameWithTitleModel>> GetGamesByTitleAsync()
+		{
+			return await _context.Games
+				.Where(g => !string.IsNullOrEmpty(g.Title) && !string.IsNullOrEmpty(g.Image))
+				.Select(g => new GameWithTitleModel
+				{
+					Id = g.GameID,
+					Image = g.Image,
+					Title = g.Title,
+				}).ToListAsync();
+		}
+
+		public async Task<List<SearchedGamesDTO>> GetSearchedGames()
+		{
+			var games = await _context.Games
+				.Where(g => g.Rating != null && !string.IsNullOrEmpty(g.Image))
+				.Select(g => new SearchedGamesDTO
+				{
+					Id = g.GameID,
+					Image = g.Image,
+					Title = g.Title,
+					Rating = g.Rating,
+				})
+				.ToListAsync();
+
+			Console.WriteLine($"Found {games.Count} games.");  // Debug output
+			return games;
+		}
+
+		public async Task<List<GenreWithGamesModel>> GetGamesByGenreAsync()
 		{
 			var games = await _context.Games
 				.Where(g => !string.IsNullOrEmpty(g.Genres) && !string.IsNullOrEmpty(g.Image) && !string.IsNullOrEmpty(g.Movies))
@@ -76,11 +106,11 @@ namespace Website.DAL
 				.GroupBy(pair => pair.Genre)
 				.Where(group => group.Count() >= 2)
 				.OrderBy(g => g.Key)
-				.Select(group => new GenreWithGamesDTO
+				.Select(group => new GenreWithGamesModel
 				{
 					Genre = group.Key,
-					Image = group.FirstOrDefault().Game.Image, // Could choose a better representative
-					Games = group.Select(g => new GameWithGenreDTO
+					Image = group.FirstOrDefault().Game.Image,
+					Games = group.Select(g => new GameWithGenreModel
 					{
 						Id = g.Game.GameID,
 						Image = g.Game.Image,

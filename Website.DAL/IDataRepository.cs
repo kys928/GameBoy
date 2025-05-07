@@ -8,8 +8,10 @@ namespace Website.DAL
 		Task<List<int>> GetGameIDAsync();
 		Task<List<string>> GetGameTitlesAsync();
 		Task<List<double?>> GetGameRatingsAsync();
-		Task<List<GameWithRatingDTO>> GetGamesWithRatingsAsync();
-		Task<List<GenreWithGamesDTO>> GetGamesByGenreAsync();
+		Task<List<GameWithTitleModel>> GetGamesByTitleAsync();
+		Task<List<SearchedGamesDTO>> GetSearchedGames();
+		Task<List<GameWithRatingModel>> GetGamesWithRatingsAsync();
+		Task<List<GenreWithGamesModel>> GetGamesByGenreAsync();
 		Task<List<string>> GetGameGenresAsync();
 		Task<List<string>> GetGameSummeriesAsync();
 		Task<List<string>> GetGameReviewsAsync();
