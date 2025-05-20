@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Website.DAL")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+50c4d45c52b7004b090eac8521f2725db8600706")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b75f1edc2c86b534e9e39b12c1df2bf31fba60ab")]
 [assembly: System.Reflection.AssemblyProductAttribute("Website.DAL")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Website.DAL")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,4 +1,4 @@
-﻿namespace SmartContractService.Data
+﻿namespace Website.BLL.SmartContractService.Data
 {
 	public static class ContractData
 	{

@@ -7,6 +7,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="SmartContractService - Copy\**" />
+    <EmbeddedResource Remove="SmartContractService - Copy\**" />
+    <None Remove="SmartContractService - Copy\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Compile Remove="InferenceGameBoy.cs" />
   </ItemGroup>
 
@@ -25,6 +31,10 @@
     <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.21.0" />
  
     <PackageReference Include="MySql.Data" Version="9.2.0" />
+ 
+    <PackageReference Include="Nethereum.Hex" Version="4.29.0" />
+ 
+    <PackageReference Include="Nethereum.Web3" Version="4.29.0" />
  
     <PackageReference Include="NumSharp" Version="0.30.0" />
  

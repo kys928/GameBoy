@@ -2973,6 +2973,7 @@
           "Microsoft.Extensions.DependencyInjection": "9.0.3",
           "Microsoft.ML.OnnxRuntime": "1.21.0",
           "MySql.Data": "9.2.0",
+          "Nethereum.Hex": "4.29.0",
           "Nethereum.Web3": "4.29.0",
           "NumSharp": "0.30.0",
           "System.ComponentModel.Annotations": "5.0.0",

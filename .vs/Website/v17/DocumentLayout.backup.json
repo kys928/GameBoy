@@ -3,10 +3,6 @@
   "WorkspaceRootPath": "C:\\Users\\adm\\source\\repos\\Website\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{432FBEC0-8DFB-43FF-82E8-F31922AE897C}|Website.BLL\\Website.BLL.csproj|c:\\users\\adm\\source\\repos\\website\\website.bll\\blockchain\\blockchainservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{432FBEC0-8DFB-43FF-82E8-F31922AE897C}|Website.BLL\\Website.BLL.csproj|solutionrelative:website.bll\\blockchain\\blockchainservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{432FBEC0-8DFB-43FF-82E8-F31922AE897C}|Website.BLL\\Website.BLL.csproj|c:\\users\\adm\\source\\repos\\website\\website.bll\\models\\inferencegameboy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{432FBEC0-8DFB-43FF-82E8-F31922AE897C}|Website.BLL\\Website.BLL.csproj|solutionrelative:website.bll\\models\\inferencegameboy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -83,19 +79,6 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "BlockchainService.cs",
-              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.BLL\\Blockchain\\BlockchainService.cs",
-              "RelativeDocumentMoniker": "Website.BLL\\Blockchain\\BlockchainService.cs",
-              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.BLL\\Blockchain\\BlockchainService.cs",
-              "RelativeToolTip": "Website.BLL\\Blockchain\\BlockchainService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-15T09:16:20.556Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
               "Title": "InferenceGameBoy.cs",
               "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.BLL\\Models\\InferenceGameBoy.cs",
               "RelativeDocumentMoniker": "Website.BLL\\Models\\InferenceGameBoy.cs",
@@ -103,11 +86,12 @@
               "RelativeToolTip": "Website.BLL\\Models\\InferenceGameBoy.cs",
               "ViewState": "AgIAAAMAAAAAAAAAAAAAAAkAAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-07T16:39:18.116Z"
+              "WhenOpened": "2025-05-07T16:39:18.116Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 2,
               "Title": "Search.cshtml",
               "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\Search.cshtml",
               "RelativeDocumentMoniker": "Website.PL\\Pages\\Search.cshtml",
@@ -119,7 +103,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
               "Title": "UserHomePage.cshtml",
               "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\UserHomePage.cshtml",
               "RelativeDocumentMoniker": "Website.PL\\Pages\\UserHomePage.cshtml",
@@ -131,7 +115,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 4,
               "Title": "UserHomePage.cshtml.cs",
               "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\UserHomePage.cshtml.cs",
               "RelativeDocumentMoniker": "Website.PL\\Pages\\UserHomePage.cshtml.cs",
@@ -143,7 +127,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 6,
               "Title": "DataRepository.cs",
               "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.DAL\\DataRepository.cs",
               "RelativeDocumentMoniker": "Website.DAL\\DataRepository.cs",
@@ -155,7 +139,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 7,
               "Title": "HomePage.cshtml.cs",
               "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\HomePage.cshtml.cs",
               "RelativeDocumentMoniker": "Website.PL\\Pages\\HomePage.cshtml.cs",
@@ -167,7 +151,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 3,
               "Title": "AIGameManager.cs",
               "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.BLL\\AIGameManager.cs",
               "RelativeDocumentMoniker": "Website.BLL\\AIGameManager.cs",
@@ -179,7 +163,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 8,
               "Title": "SearchedGamesDTO.cs",
               "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.DAL\\Models\\SearchedGamesDTO.cs",
               "RelativeDocumentMoniker": "Website.DAL\\Models\\SearchedGamesDTO.cs",
@@ -191,7 +175,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 9,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Program.cs",
               "RelativeDocumentMoniker": "Website.PL\\Program.cs",
@@ -203,7 +187,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 5,
               "Title": "SearchService.cs",
               "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.BLL\\SearchService.cs",
               "RelativeDocumentMoniker": "Website.BLL\\SearchService.cs",
