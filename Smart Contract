@@ -1,0 +1,59 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.10;
+
+import "@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol";
+import "@openzeppelin/contracts/access/AccessControl.sol";
+
+contract GameNFT is ERC721URIStorage, AccessControl {
+    uint256 public nextTokenId;
+
+    function supportsInterface(bytes4 interfaceId) public view virtual override(AccessControl, ERC721URIStorage) returns (bool) {
+        return super.supportsInterface(interfaceId);
+    }
+    // Define a custom role for admin
+    bytes32 public constant ADMIN_ROLE = keccak256("ADMIN_ROLE");
+
+    struct Game {
+        string uri;
+        uint256 price;
+        bool exists;
+    }
+
+    mapping(uint256 => Game) public games;
+
+    constructor() ERC721("GameNFT", "GNFT") {
+        // Grant admin role to contract deployer
+        grantRole(DEFAULT_ADMIN_ROLE, msg.sender); // can manage roles
+        grantRole(ADMIN_ROLE, msg.sender);         // can call admin-only functions
+    }
+
+    modifier onlyAdmin() {
+        require(hasRole(ADMIN_ROLE, msg.sender), "Not an admin");
+        _;
+    }
+
+    // Admin can add new games
+    function addGame(
+        uint256 gameId,
+        string memory _uri,
+        uint256 _price
+    ) public onlyAdmin {
+        require(!games[gameId].exists, "Game already exists");
+        games[gameId] = Game(_uri, _price, true);
+    }
+
+    // Anyone can buy a game NFT
+    function buyGame(uint256 gameId) public payable {
+        require(games[gameId].exists, "Game does not exist");
+        require(msg.value >= games[gameId].price, "Not enough MATIC sent");
+
+        _mint(msg.sender, nextTokenId);
+        _setTokenURI(nextTokenId, games[gameId].uri);
+        nextTokenId++;
+    }
+
+    // Only admin can withdraw funds
+    function withdraw() public onlyAdmin {
+        payable(msg.sender).transfer(address(this).balance);
+    }
+}
