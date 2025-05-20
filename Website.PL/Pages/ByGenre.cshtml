@@ -1,0 +1,99 @@
+﻿@page "{Genre}"
+@model Website.PL.Pages.ByGenreModel
+@{
+	ViewData["Title"] = $"Games in {Model.Genre}";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>@ViewData["Title"]</title>
+	<style>
+		.video-container {
+			position: fixed;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: 100vw;
+			height: 100vh;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			overflow: hidden;
+			z-index: -1;
+			will-change: transform;
+		}
+
+		.background-video {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: 115%;
+			height: 115%;
+			object-fit: cover;
+			z-index: -99;
+		}
+
+
+		.iframe {
+			width: 100%;
+			height: auto;
+		}
+
+		.game {
+			width: 15%;
+			box-shadow: 0 0 15px cyan;
+			height: auto;
+		}
+
+		.genre-games {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 50px;
+			margin-left: 10%;
+		}
+	</style>
+</head>
+<body>
+
+	
+
+	@if (Model.Games != null && Model.Games.Any())
+	{
+		<div class="genre-games">
+			@foreach (var game in Model.Games)
+			{
+				 @if (!string.IsNullOrEmpty(game.Movie))
+				 {
+				 	<div class="video-container">
+
+				 		<iframe class="background-video"
+				 				src="https://www.youtube.com/embed/@(game.Movie)?autoplay=1&mute=1&enablejsapi=1"
+				 				loading="lazy"
+				 				preload="auto"
+				 				title="Game Trailer"
+				 				frameborder="0"
+				 				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+				 				allowfullscreen>
+				 		</iframe>
+				 	</div>
+				 }
+
+				<div class="game">
+					<a href="/Games/@game.Id">					
+						<img src="@game.Image" alt="Game Image" style="width: 100%; height: auto; object-fit: cover;" />
+					</a>
+				</div>
+			}
+		</div>
+	}
+	else
+	{
+		<p>No games found in this genre.</p>
+	}
+</body>
+</html>
+
