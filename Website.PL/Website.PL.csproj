@@ -7,7 +7,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Include="Pages\Search.cshtml.cs" />
+    <Compile Remove="Controllers\**" />
+    <Content Remove="Controllers\**" />
+    <EmbeddedResource Remove="Controllers\**" />
+    <None Remove="Controllers\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Pages\AISearchPage\Search.cshtml.cs" />
   </ItemGroup>
 
   <ItemGroup>
@@ -34,9 +41,5 @@
 	<ItemGroup>
 		<ProjectReference Include="..\Website.DAL\Website.DAL.csproj" />
 	</ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Controllers\" />
-  </ItemGroup>
 
 </Project>

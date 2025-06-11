@@ -105,6 +105,14 @@
       "PackagePath": "staticwebassets\\embedding_paths.txt"
     },
     {
+      "Id": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\wwwroot\\embeddings\\embedding_paths.txt",
+      "PackagePath": "staticwebassets\\embeddings\\embedding_paths.txt"
+    },
+    {
+      "Id": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\wwwroot\\embeddings\\intermediate_embeddings.npy",
+      "PackagePath": "staticwebassets\\embeddings\\intermediate_embeddings.npy"
+    },
+    {
       "Id": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\wwwroot\\eval_images\\Horizon_Forbidden_West_0.jpg",
       "PackagePath": "staticwebassets\\eval_images\\Horizon_Forbidden_West_0.jpg"
     },
@@ -121,16 +129,16 @@
       "PackagePath": "staticwebassets\\favicon.ico"
     },
     {
-      "Id": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\wwwroot\\game_labels.csv",
-      "PackagePath": "staticwebassets\\game_labels.csv"
-    },
-    {
       "Id": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\wwwroot\\intermediate_embeddings.npy",
       "PackagePath": "staticwebassets\\intermediate_embeddings.npy"
     },
     {
       "Id": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\wwwroot\\js\\site.js",
       "PackagePath": "staticwebassets\\js\\site.js"
+    },
+    {
+      "Id": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\wwwroot\\labels\\game_labels.csv",
+      "PackagePath": "staticwebassets\\labels\\game_labels.csv"
     },
     {
       "Id": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\wwwroot\\lib\\bootstrap\\LICENSE",

@@ -12,6 +12,10 @@ namespace Website.DAL.Models
 		public string Email { get; set; }
 		public string? Password { get; set; }
 
+		public ICollection<GameKey> OwnedKeys { get; set; }
+		public ICollection<SearchedGame> SearchedGames { get; set; }
+
+
 		public User() { }
 
 

@@ -3,16 +3,60 @@
   "WorkspaceRootPath": "C:\\Users\\adm\\source\\repos\\Website\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{432FBEC0-8DFB-43FF-82E8-F31922AE897C}|Website.BLL\\Website.BLL.csproj|c:\\users\\adm\\source\\repos\\website\\website.bll\\smartcontractservice\\deployer\\contractdeployer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{432FBEC0-8DFB-43FF-82E8-F31922AE897C}|Website.BLL\\Website.BLL.csproj|solutionrelative:website.bll\\smartcontractservice\\deployer\\contractdeployer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{432FBEC0-8DFB-43FF-82E8-F31922AE897C}|Website.BLL\\Website.BLL.csproj|c:\\users\\adm\\source\\repos\\website\\website.bll\\gamenftservice\\gamenftservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{432FBEC0-8DFB-43FF-82E8-F31922AE897C}|Website.BLL\\Website.BLL.csproj|solutionrelative:website.bll\\gamenftservice\\gamenftservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{432FBEC0-8DFB-43FF-82E8-F31922AE897C}|Website.BLL\\Website.BLL.csproj|c:\\users\\adm\\source\\repos\\website\\website.bll\\smartcontractservice\\data\\contractdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{432FBEC0-8DFB-43FF-82E8-F31922AE897C}|Website.BLL\\Website.BLL.csproj|solutionrelative:website.bll\\smartcontractservice\\data\\contractdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{432FBEC0-8DFB-43FF-82E8-F31922AE897C}|Website.BLL\\Website.BLL.csproj|c:\\users\\adm\\source\\repos\\website\\website.bll\\services\\purchase\\purchaseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{432FBEC0-8DFB-43FF-82E8-F31922AE897C}|Website.BLL\\Website.BLL.csproj|solutionrelative:website.bll\\services\\purchase\\purchaseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{432FBEC0-8DFB-43FF-82E8-F31922AE897C}|Website.BLL\\Website.BLL.csproj|c:\\users\\adm\\source\\repos\\website\\website.bll\\models\\inferencegameboy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{432FBEC0-8DFB-43FF-82E8-F31922AE897C}|Website.BLL\\Website.BLL.csproj|solutionrelative:website.bll\\models\\inferencegameboy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|c:\\users\\adm\\source\\repos\\website\\website.pl\\pages\\gamepage\\games.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|solutionrelative:website.pl\\pages\\gamepage\\games.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|c:\\users\\adm\\source\\repos\\website\\website.pl\\pages\\gamepage\\games.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|solutionrelative:website.pl\\pages\\gamepage\\games.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|c:\\users\\adm\\source\\repos\\website\\website.pl\\pages\\genrepage\\bygenre.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|solutionrelative:website.pl\\pages\\genrepage\\bygenre.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|c:\\users\\adm\\source\\repos\\website\\website.pl\\pages\\userpage\\userhomepage.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|solutionrelative:website.pl\\pages\\userpage\\userhomepage.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|c:\\users\\adm\\source\\repos\\website\\website.pl\\pages\\homepage\\homepage.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|solutionrelative:website.pl\\pages\\homepage\\homepage.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|c:\\users\\adm\\source\\repos\\website\\website.pl\\pages\\homepage\\homepage.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|solutionrelative:website.pl\\pages\\homepage\\homepage.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|c:\\users\\adm\\source\\repos\\website\\website.pl\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|solutionrelative:website.pl\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|c:\\users\\adm\\source\\repos\\website\\website.pl\\pages\\userpage\\userhomepage.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|solutionrelative:website.pl\\pages\\userpage\\userhomepage.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{432FBEC0-8DFB-43FF-82E8-F31922AE897C}|Website.BLL\\Website.BLL.csproj|c:\\users\\adm\\source\\repos\\website\\website.bll\\controllers\\googleauthcontrollers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{432FBEC0-8DFB-43FF-82E8-F31922AE897C}|Website.BLL\\Website.BLL.csproj|solutionrelative:website.bll\\controllers\\googleauthcontrollers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{432FBEC0-8DFB-43FF-82E8-F31922AE897C}|Website.BLL\\Website.BLL.csproj|c:\\users\\adm\\source\\repos\\website\\website.bll\\services\\homepage\\homepageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{432FBEC0-8DFB-43FF-82E8-F31922AE897C}|Website.BLL\\Website.BLL.csproj|solutionrelative:website.bll\\services\\homepage\\homepageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{432FBEC0-8DFB-43FF-82E8-F31922AE897C}|Website.BLL\\Website.BLL.csproj|c:\\users\\adm\\source\\repos\\website\\website.bll\\controllers\\logincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{432FBEC0-8DFB-43FF-82E8-F31922AE897C}|Website.BLL\\Website.BLL.csproj|solutionrelative:website.bll\\controllers\\logincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|c:\\users\\adm\\source\\repos\\website\\website.pl\\pages\\genrepage\\bygenre.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|solutionrelative:website.pl\\pages\\genrepage\\bygenre.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -21,16 +65,12 @@
       "VerticalTabListWidth": 256,
       "DocumentGroups": [
         {
-          "DockedWidth": 200,
-          "SelectedChildIndex": 7,
+          "DockedWidth": 42,
+          "SelectedChildIndex": 8,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
             },
             {
               "$type": "Bookmark",
@@ -50,46 +90,185 @@
             },
             {
               "$type": "Bookmark",
+              "Name": "ST:129:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "PurchaseService.cs",
+              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.BLL\\Services\\Purchase\\PurchaseService.cs",
+              "RelativeDocumentMoniker": "Website.BLL\\Services\\Purchase\\PurchaseService.cs",
+              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.BLL\\Services\\Purchase\\PurchaseService.cs",
+              "RelativeToolTip": "Website.BLL\\Services\\Purchase\\PurchaseService.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAywBUAAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T16:34:36.148Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
               "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "ContractDeployer.cs",
-              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.BLL\\SmartContractService\\Deployer\\ContractDeployer.cs",
-              "RelativeDocumentMoniker": "Website.BLL\\SmartContractService\\Deployer\\ContractDeployer.cs",
-              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.BLL\\SmartContractService\\Deployer\\ContractDeployer.cs",
-              "RelativeToolTip": "Website.BLL\\SmartContractService\\Deployer\\ContractDeployer.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAAwAwAAAApAAAAAAAAAA==",
+              "Title": "GameNFTService.cs",
+              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.BLL\\GameNFTService\\GameNFTService.cs",
+              "RelativeDocumentMoniker": "Website.BLL\\GameNFTService\\GameNFTService.cs",
+              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.BLL\\GameNFTService\\GameNFTService.cs",
+              "RelativeToolTip": "Website.BLL\\GameNFTService\\GameNFTService.cs",
+              "ViewState": "AgIAAGQAAAAAAAAAAAAIwHMAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-20T17:33:01.355Z",
+              "WhenOpened": "2025-06-11T13:41:37.702Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "ContractData.cs",
-              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.BLL\\SmartContractService\\Data\\ContractData.cs",
-              "RelativeDocumentMoniker": "Website.BLL\\SmartContractService\\Data\\ContractData.cs",
-              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.BLL\\SmartContractService\\Data\\ContractData.cs",
-              "RelativeToolTip": "Website.BLL\\SmartContractService\\Data\\ContractData.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAbAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-20T17:32:27.01Z",
+              "DocumentIndex": 4,
+              "Title": "ByGenre.cshtml",
+              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\GenrePage\\ByGenre.cshtml",
+              "RelativeDocumentMoniker": "Website.PL\\Pages\\GenrePage\\ByGenre.cshtml",
+              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\GenrePage\\ByGenre.cshtml",
+              "RelativeToolTip": "Website.PL\\Pages\\GenrePage\\ByGenre.cshtml",
+              "ViewState": "AgIAADYAAAAAAAAAAAAmwEAAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-11T11:59:18.584Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Games.cshtml",
+              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\GamePage\\Games.cshtml",
+              "RelativeDocumentMoniker": "Website.PL\\Pages\\GamePage\\Games.cshtml",
+              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\GamePage\\Games.cshtml",
+              "RelativeToolTip": "Website.PL\\Pages\\GamePage\\Games.cshtml",
+              "ViewState": "AgIAAAYCAAAAAAAAAAAiwAsCAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-11T09:56:54.899Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "HomePageService.cs",
+              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.BLL\\Services\\Homepage\\HomePageService.cs",
+              "RelativeDocumentMoniker": "Website.BLL\\Services\\Homepage\\HomePageService.cs",
+              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.BLL\\Services\\Homepage\\HomePageService.cs",
+              "RelativeToolTip": "Website.BLL\\Services\\Homepage\\HomePageService.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAAAAsAAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-10T08:20:10.223Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "LoginController.cs",
+              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.BLL\\Controllers\\LoginController.cs",
+              "RelativeDocumentMoniker": "Website.BLL\\Controllers\\LoginController.cs",
+              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.BLL\\Controllers\\LoginController.cs",
+              "RelativeToolTip": "Website.BLL\\Controllers\\LoginController.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAcwB8AAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-10T08:06:25.459Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "GoogleAuthControllers.cs",
+              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.BLL\\Controllers\\GoogleAuthControllers.cs",
+              "RelativeDocumentMoniker": "Website.BLL\\Controllers\\GoogleAuthControllers.cs",
+              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.BLL\\Controllers\\GoogleAuthControllers.cs",
+              "RelativeToolTip": "Website.BLL\\Controllers\\GoogleAuthControllers.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-10T08:06:20.947Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "UserHomePage.cshtml",
+              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\UserPage\\UserHomePage.cshtml",
+              "RelativeDocumentMoniker": "Website.PL\\Pages\\UserPage\\UserHomePage.cshtml",
+              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\UserPage\\UserHomePage.cshtml",
+              "RelativeToolTip": "Website.PL\\Pages\\UserPage\\UserHomePage.cshtml",
+              "ViewState": "AgIAANMBAAAAAAAAAAAqwN0BAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-10T07:14:41.116Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Program.cs",
+              "RelativeDocumentMoniker": "Website.PL\\Program.cs",
+              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Program.cs",
+              "RelativeToolTip": "Website.PL\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADsAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-09T19:51:44.714Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "ByGenre.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\GenrePage\\ByGenre.cshtml.cs",
+              "RelativeDocumentMoniker": "Website.PL\\Pages\\GenrePage\\ByGenre.cshtml.cs",
+              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\GenrePage\\ByGenre.cshtml.cs",
+              "RelativeToolTip": "Website.PL\\Pages\\GenrePage\\ByGenre.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-09T19:50:04.485Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "InferenceGameBoy.cs",
-              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.BLL\\Models\\InferenceGameBoy.cs",
-              "RelativeDocumentMoniker": "Website.BLL\\Models\\InferenceGameBoy.cs",
-              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.BLL\\Models\\InferenceGameBoy.cs",
-              "RelativeToolTip": "Website.BLL\\Models\\InferenceGameBoy.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
+              "Title": "Games.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\GamePage\\Games.cshtml.cs",
+              "RelativeDocumentMoniker": "Website.PL\\Pages\\GamePage\\Games.cshtml.cs",
+              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\GamePage\\Games.cshtml.cs",
+              "RelativeToolTip": "Website.PL\\Pages\\GamePage\\Games.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-07T16:39:18.116Z",
+              "WhenOpened": "2025-06-06T11:46:00.172Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "UserHomePage.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\UserPage\\UserHomePage.cshtml.cs",
+              "RelativeDocumentMoniker": "Website.PL\\Pages\\UserPage\\UserHomePage.cshtml.cs",
+              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\UserPage\\UserHomePage.cshtml.cs",
+              "RelativeToolTip": "Website.PL\\Pages\\UserPage\\UserHomePage.cshtml.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAvwBMAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-06T10:58:33.747Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "HomePage.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\HomePage\\HomePage.cshtml.cs",
+              "RelativeDocumentMoniker": "Website.PL\\Pages\\HomePage\\HomePage.cshtml.cs",
+              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\HomePage\\HomePage.cshtml.cs",
+              "RelativeToolTip": "Website.PL\\Pages\\HomePage\\HomePage.cshtml.cs",
+              "ViewState": "AgIAADoAAAAAAAAAAIAwwFIAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-06T10:23:20.887Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "HomePage.cshtml",
+              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\HomePage\\HomePage.cshtml",
+              "RelativeDocumentMoniker": "Website.PL\\Pages\\HomePage\\HomePage.cshtml",
+              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\HomePage\\HomePage.cshtml",
+              "RelativeToolTip": "Website.PL\\Pages\\HomePage\\HomePage.cshtml",
+              "ViewState": "AgIAAGABAAAAAAAAAAAqwHQBAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-06T10:20:22.801Z"
             }
           ]
         }

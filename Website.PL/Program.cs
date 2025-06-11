@@ -1,16 +1,22 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.EntityFrameworkCore;
-using Website.BLL;
+using Website.BLL.GameNFTService;
+using Website.BLL.Managers;
 using Website.BLL.Models;
-using Website.DAL;
+using Website.BLL.Services.Genre;
+using Website.BLL.Services.Homepage;
+using Website.BLL.Services.Search;
+using Website.DAL.DataRepo;
+using Website.DAL.MyDbContexts;
+using Website.DAL.PurchaseRepo;
+
 
 
 var builder = WebApplication.CreateBuilder(args);
 
 string modelPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "models", "resnet.onnx");
-string embeddingPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "intermediate_embeddings.npy");
-string pathsFile = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "embedding_paths.txt");
+string embeddingPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "embeddings", "intermediate_embeddings.npy");
+string pathsFile = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "embeddings", "embedding_paths.txt");
 builder.Services.AddSingleton(new InferenceGameBoy(modelPath, embeddingPath, pathsFile));
 
 builder.Services.AddDbContext<MyDbContext>(options =>
@@ -19,19 +25,38 @@ builder.Services.AddDbContext<MyDbContext>(options =>
 
 builder.Services.AddScoped<IDataRepository, DataRepository>();
 builder.Services.AddScoped<UserLoginManager>();
-builder.Services.AddScoped<Registration>();
+//builder.Services.AddScoped<RegistrationController>();
 builder.Services.AddScoped<HomePageService>();
 builder.Services.AddScoped<ByGenreService>();
 builder.Services.AddScoped<GameManager>();
 builder.Services.AddScoped<AIGameManager>();
 builder.Services.AddScoped<SearchService>();
+builder.Services.AddScoped<IPurchaseRepository, PurchaseRepository>();
+builder.Services.AddBlockchainServices(builder.Configuration);
+builder.Services.Configure<BlockchainSettings>(builder.Configuration.GetSection("Blockchain"));
+builder.Services.AddScoped<IPurchaseService, PurchaseService>();
+//builder.Services.AddScoped<IUserGamesRepository, UserGamesRepository>();
+//builder.ervices.Configure<BlockchainSettings>(config.GetSection("Blockchain"));
+
+
+
+
 
 builder.Services.AddAuthentication(options =>
 {
 	options.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
-	options.DefaultChallengeScheme = GoogleDefaults.AuthenticationScheme;
+
 })
-.AddCookie()
+.AddCookie(options =>
+{
+	options.LoginPath = "/HomePage/HomePage";
+	options.AccessDeniedPath = "/HomePage/HomePage";
+	options.Events.OnRedirectToLogin = context =>
+	{
+		context.HttpContext.Response.Redirect("/HomePage/HomePage?unauthorized=true");
+		return Task.CompletedTask;
+	};
+})
 .AddGoogle(googleOptions =>
  {
 	 googleOptions.ClientId = "53472917498-c55k063gh9olqe3fj3drtfvgauft4vhj.apps.googleusercontent.com";
@@ -40,8 +65,17 @@ builder.Services.AddAuthentication(options =>
  });
 builder.Services.AddControllers();
 
+
 // Add services to the container.
-builder.Services.AddRazorPages();
+builder.Services.AddRazorPages(options =>
+{
+	options.Conventions.AuthorizeFolder("/UserPage/UserHomePage");
+	options.Conventions.AuthorizePage("/GamePage/Games");
+	options.Conventions.AuthorizePage("/GenrePage/ByGenre");
+	options.Conventions.AllowAnonymousToPage("/HomePage/HomePage");
+});
+
+
 
 var app = builder.Build();
 
@@ -60,7 +94,7 @@ app.Use(async (context, next) =>
 {
 	if (context.Request.Path == "/")
 	{
-		context.Response.Redirect("/HomePage");
+		context.Response.Redirect("/HomePage/HomePage");
 		return;
 	}
 	await next();

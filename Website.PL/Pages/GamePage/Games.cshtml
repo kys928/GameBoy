@@ -1,0 +1,715 @@
+﻿@page "{id:int}"
+@model Website.PL.Pages.GamePage.GamesModel
+@using Website.PL;
+@{
+	ViewData["Title"] = "GameBoy";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>@ViewData["Title"]</title>
+
+	<style>
+		.video-container {
+			position: fixed;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: 100vw;
+			height: 100vh;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			overflow: hidden;
+			z-index: -1;
+		}
+
+		.background-video {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: 115%;
+			height: 115%;
+			object-fit: cover;
+		}
+
+		.iframe {
+			width: 100%;
+			height: auto;
+		}
+
+		/* Text and Image Styling */
+		body {
+			font-family: Arial, sans-serif;
+			color: white;
+			background: transparent;
+			margin: 0;
+			padding: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			height: 100vh;
+		}
+
+		.content {
+			position: relative;
+			display: flex;
+			flex-direction: row;
+			align-items: flex-start;
+			justify-content: flex-start;
+			max-width: 1200%;
+			width: 105%;
+			padding: 20px;
+			z-index: 1;
+			top: 80%;
+		}
+
+		/* Game Info Box Styling */
+		.game-info {
+			width: 100%;
+			background-color: white;
+			border-radius: 15px;
+			padding: 20px;
+			box-shadow: 0 0 15px rgb(0 0 0);
+			margin-left: 30px;
+			z-index: 1;
+			text-align: left;
+			display: flex;
+			flex-direction: column;
+		}
+
+			.game-info h2 {
+				font-size: 2rem;
+				font-weight: bold;
+				color: black;
+
+			}
+
+			.game-info p {
+				font-size: 1.2rem;
+				color: white;
+				line-height: 1.6;
+				margin: 10px 0;
+			}
+
+			.game-info span {
+				display: block;
+				font-weight: bold;
+				color: black;
+			
+			}
+
+		/* Image Styling */
+		.game-image {
+			width: 30%;
+			max-width: 500px;
+			height: auto;
+			border-radius: 15px;
+			box-shadow: 0 0 15px rgb(0 0 0);
+			flex-shrink: 0; /* Prevent image from shrinking */
+			margin-right: 20px;
+		}
+
+		/* Optional Space Between Elements */
+		.game-info div {
+			margin-bottom: 15px;
+		}
+
+		.logo-video {
+			position: absolute;
+			top: 1%;
+			width: 8%;
+			height: auto;
+			cursor: pointer;
+			z-index: 10;
+		}
+
+		.scrollbar {
+			position: fixed;
+			right: 0.5%;
+			top: 5%;
+			height: 100%;
+			width: 8px;
+			background: rgba(255, 255, 255, 0.2);
+			border-radius: 10px;
+			z-index: 1000;
+			bottom: 15%;
+		}
+
+		.vertical-container {
+			width: 90%;
+			height: 100%;
+			overflow-y: auto;
+			padding-right: 7%;
+			scrollbar-width: none; /* Firefox */
+			-ms-overflow-style: none; /* IE and Edge */
+
+		}
+
+		.info-wrapper {
+			display: flex;
+			flex-direction: row;
+			align-items: flex-start;
+			gap: 20px;
+		}
+
+		.game-image {
+			width: 300px;
+			height: auto;
+			border-radius: 15px;
+			box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+			flex-shrink: 0;
+		}
+
+		.game-details {
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			color: black;
+		}
+
+		.new {
+			border: none;
+			height: 2px;
+			background: linear-gradient(to right, black, transparent);
+			margin: 10px 0;
+			width: 100%;
+		}
+
+		.image-column {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.unmuteButton {
+			position: fixed;
+			top: 5.5%;
+			right: 2%;
+			z-index: 1001;
+			background-color: black;
+			color: white;
+			padding: 10px 15px;
+			border-radius: 8px;
+			border: none;
+			cursor: pointer;
+		}
+
+			.unmuteButton.active {
+				background-color: white; /* Change to white */
+				color: black; /* Change text color to black */
+			}
+
+		.purchase-button {
+			background-color: black;
+			color: white;
+			border: none;
+			border-radius: 10px;
+			padding: 12px 24px;
+			font-size: 1.1rem;
+			font-weight: bold;
+			box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+			margin-top: 20px;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			align-self: flex-start;
+			width: 80%;
+			margin-left: 5%;
+		}
+
+			.purchase-button:hover {
+				transform: scale(1.05);
+			}
+
+
+		.scrollbar-thumb {
+			width: 100%;
+			height: 8%; /* Adjustable for better grip */
+			border-radius: 10px;
+			cursor: pointer;
+			position: absolute;
+			background: black;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+			transition: all 0.3s ease-in-out;
+			z-index: 1000;
+			animation: glow 1.5s infinite alternate;
+		}
+
+			.scrollbar-thumb:hover {
+				transform: scale(1.1);
+				background: white;
+			}
+
+			.scrollbar-thumb:active {
+				cursor: pointer;
+			}
+
+		.modal {
+			display: none;
+			position: fixed;
+			z-index: 1001;
+			left: 0;
+			top: 0;
+			width: 100%;
+			height: 100%;
+			background-color: rgba(0, 0, 0, 0.7);
+		
+		}
+
+		.modal-content {
+			
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			background-color: white;
+			color: black;
+			padding: 20px;
+			border-radius: 8px;
+			box-shadow: 0 0 15px cyan;
+			width: 60%;
+			max-height: 80vh;
+			display: flex;
+			flex-direction: column;
+			position: relative; /* Needed for absolute positioning of button container */
+			min-height: 400px; /* Ensure minimum height */
+			padding-bottom: 100px;
+		}
+
+		.button-container {
+		  position: absolute;
+		  bottom: 20px;
+		  left: 20px;
+		  right: 20px;
+		  display: flex;
+		  gap: 10px;
+		}
+
+		.close {
+			position: absolute;
+			top: 15px;
+			right: 20px;
+			font-size: 24px;
+			cursor: pointer;
+			color: #333; /* Darker color for better visibility */
+		}
+
+		.purchase-summary {
+			text-align: right; /* Align text to the left for better readability */
+			margin: 20px 0; /* Add margin for spacing */
+		}
+
+			.purchase-summary label {
+				font-weight: bold; /* Make labels bold */
+			}
+
+		 .modal-actions {
+		 	display: flex;
+			gap: 10px;
+			padding-top: 20px;
+			border-top: 1px solid #eee;
+			margin-top: auto;
+		 }
+
+
+
+		.confirm-button {
+
+			margin-right: 1%;
+			width: 100%;
+			padding: 10px;
+			background-color: white;
+			color: black;
+			font-size: 100%;
+			font-weight: bold;
+			border: none;
+			border-radius: 5px;
+			box-shadow: 0 0 15px #3e3f3f;
+			cursor: pointer;
+			transition: background-color 0.3s ease, color 0.3s ease;
+		}
+
+			.confirm-button:hover {
+				background-color: black;
+				color: white;
+				cursor: pointer;
+			}
+
+		.cancel-button {
+	
+			margin-left: 1%;
+			width: 100%;
+			padding: 10px;
+			background-color: black;
+			color: white;
+			font-size: 100%;
+			font-weight: bold;
+			border: none;
+			border-radius: 5px;
+			box-shadow: 0 0 15px #3e3f3f;
+			cursor: pointer;
+			transition: background-color 0.3s ease, color 0.3s ease;
+		}
+			.cancel-button:hover {
+				background-color: white;
+				color: black;
+			}
+
+		.modal-body {
+		  max-height: 60vh;
+		  overflow-y: auto;
+		  padding-bottom: 20px;
+		}
+
+		.loader {
+			border: 4px solid #f3f3f3;
+			border-top: 4px solid black;
+			border-radius: 50%;
+			width: 24px;
+			height: 24px;
+			animation: spin 1s linear infinite;
+		}
+
+			/* Flexbox for Top Row */
+		.top-row {
+		  display: flex;
+		  justify-content: space-between;
+		  gap: 20px;
+		  margin-bottom: 20px;
+		}
+
+		.left-column {
+		  flex: 1;
+		  min-width: 200px;
+		}
+
+		.right-column {
+		  flex: 1;
+		  min-width: 300px;
+		}
+
+		/* Payment Form Styling */
+		.payment-form {
+		  background: black;
+		  color: white;
+		  padding: 5%;
+		  border-radius: 8px;
+		  border: 1px solid black;
+		  box-shadow: 0 0 15px #00ffff3b;
+		}
+
+		.form-group {
+		  margin-bottom: 12px;
+		}
+
+		.form-row {
+		  display: flex;
+		  gap: 10px;
+		}
+
+		.form-row .form-group {
+		  flex: 1;
+		}
+
+		/* Input Styling */
+		input[type="text"],
+		input[type="password"] {
+		  width: 100%;
+		  padding: 4px;
+		  border: 1px solid #ccc;
+		  border-radius: 4px;
+		}
+
+		/* Terms Checkbox */
+		.terms-checkbox {
+		  display: block;
+		  margin: 15px 0;
+		  font-size: 0.9em;
+		}
+
+		.confirm-button:disabled {
+		  background-color: #cccccc !important;
+		  color: #666666 !important;
+		  cursor: not-allowed !important;
+		  box-shadow: none !important;
+		}
+
+		.confirm-button:disabled:hover {
+		  background-color: #cccccc !important;
+		  color: #666666 !important;
+		}
+
+
+	</style>
+
+</head>
+<body>
+
+	@{
+		string? url = Model.Game.Movies;
+		string? videoId = Model.GetYouTubeVideoId(url);
+	}
+
+	@if (!string.IsNullOrEmpty(url))
+	{
+		<div class="video-container">
+			<iframe class="background-video"
+					id="youtube-player"
+					src="https://www.youtube.com/embed/@videoId?autoplay=1&loop=1&mute=1&enablejsapi=1&playlist=@videoId"
+					title="YouTube video player"
+					frameborder="0"
+					allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+					allowfullscreen>
+			</iframe>
+		</div>
+	}
+	else
+	{
+		<p>No Video Available.</p>
+	}
+	
+
+	<a href="/UserPage/UserHomePage">
+		<img class="logo-video" src="~/Videos/Logo.gif" alt="Logo">
+	</a>
+	<button id="unmuteButton" class="unmuteButton">
+		🔊 Unmute
+	</button>
+
+	
+	<div id="purchaseModal" class="modal">
+	  <div class="modal-content" id="modalContent">
+		<span class="close" onclick="closePurchaseModal()">&times;</span>
+		<h2>Purchase & Details</h2>
+		<hr class="new">
+
+		<!-- Flex Container for Top Row -->
+		<div class="top-row">
+		  <!-- Left Column: Game/Buyer Info -->
+		  <div class="left-column">
+			<h3>Game Title: <span id="gameTitle">@Model.Game.Title</span></h3>
+			<h4>Buyer: <span>@Model.User?.Identity?.Name</span></h4>
+			<label>Price: <strong>23.99 USD</strong></label>
+		  </div>
+
+		  <!-- Right Column: Payment Form -->
+		  <div class="right-column">
+			<div class="payment-form">
+			  <div class="form-group">
+				<label>Name on Card</label>
+				<input type="text" id="cardName" placeholder="John Smith">
+			  </div>
+			  <div class="form-group">
+				<label>Card Number</label>
+				<input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+			  </div>
+			  <div class="form-row">
+				<div class="form-group">
+				  <label>Expiration</label>
+				  <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+				</div>
+				<div class="form-group">
+				  <label>CVV</label>
+				  <input type="password" id="cardCvv" placeholder="•••" maxlength="3">
+				</div>
+			  </div>
+			</div>
+		  </div>
+		</div>
+
+		<!-- Terms and Buttons (Below Both Columns) -->
+		<label class="terms-checkbox">
+		  <input type="checkbox" id="termsCheckbox" required>
+		  By clicking the Purchase button, I confirm that I have read and understood the <a href="/terms" target="_blank">Terms of Service</a> and <a href="/privacy" target="_blank">Privacy Policy</a>.
+		</label>
+
+		<div class="modal-actions">
+		  <button onclick="confirmPurchase()" id="confirmBtn" class="confirm-button" disabled>Purchase</button>
+		  <button onclick="closePurchaseModal()" class="cancel-button">Cancel</button>
+		</div>
+
+		<div id="purchaseStatus" style="display: none;">
+		  <p id="statusMessage">Processing purchase…</p>
+		  <div class="loader"></div>
+		</div>
+	  </div>
+	</div>
+
+
+
+
+	<div class="vertical-container" id="scrollable-content">
+		<div class="content">
+			<!-- Image inside the info box -->
+			<div class="game-info">
+				<div class="info-wrapper">
+					<div class="image-column">
+						<img class="game-image" src="@Model.Game.Image" alt="Game Image" />
+						<button type="submit" onclick="openPurchaseModal()" class="purchase-button">Purchase</button>
+					</div>
+					<div class="game-details">
+						<h2>@Model.Game.Title</h2>
+						<hr class="new">
+						<div>
+							<span>Genres:</span> @Model.Game.Genres
+						</div>
+						<div>
+							<span>Rating:</span> @Model.Game.Rating
+						</div>
+						<div>
+							<span>Summary:</span> @Model.Game.Summary
+						</div>
+						<div>
+							<span>Reviews:</span> @Model.Game.Reviews
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="vertical-scroll-button" onclick="verticalScroll()"></div>
+
+	<div class="scrollbar">
+		<div class="scrollbar-thumb" id="custom-scrollbar-thumb"></div>
+	</div>
+
+	<script>
+		function verticalScroll() {
+			const vContainer = document.querySelector('scrollbar');
+			// Scroll by one viewport height; if at bottom, scroll back to top
+			if (vContainer.scrollTop + vContainer.clientHeight >= vContainer.scrollHeight) {
+				vContainer.scrollTo({ top: 0, behavior: 'smooth' });
+			} else {
+				vContainer.scrollBy({ top: window.innerHeight * 0.2, behavior: 'smooth' });
+			}
+		}
+
+		document.getElementById('termsCheckbox').addEventListener('change', function() {
+		  document.getElementById('confirmBtn').disabled = !this.checked;
+		});
+
+		function openPurchaseModal() {
+			document.getElementById('purchaseModal') .style.display = 'block';
+		}
+
+		function closePurchaseModal() {
+			document.getElementById('purchaseModal') .style.display = 'none';
+		}
+
+		// function confirmPurchase() {
+		// 	const confirmBtn = document.getElementById('confirmBtn');
+		// 	const statusDiv = document.getElementById('purchaseStatus');
+		// 	const statusMsg = document.getElementById('statusMessage');
+		// 	const walletInput = document.getElementById('walletAddress').value;
+
+		// 	confirmBtn.disabled = true;
+		// 	confirmBtn.style.opacity = 0.6;
+	
+
+			
+		// }
+
+		function togglePaymentForm() {
+			const paymentMethod = document.getElementById('paymentMethod').value;
+			const cardForm = document.getElementById('cardForm');
+			const cryptoForm = document.getElementById('cryptoForm');
+
+			if (paymentMethod === 'card') {
+				cardForm.style.display = 'block';
+				cryptoForm.style.display = 'none';
+			} else if (paymentMethod === 'crypto') {
+				cardForm.style.display = 'none';
+				cryptoForm.style.display = 'block';
+			} else {
+				cardForm.style.display = 'none';
+				cryptoForm.style.display = 'none';
+			}
+		}
+
+
+
+		const content = document.getElementById('scrollable-content');
+		const thumb = document.getElementById('custom-scrollbar-thumb');
+		const scrollbar = document.querySelector('.scrollbar');
+
+		function updateThumbPosition() {
+			const scrollPercent = content.scrollTop / (content.scrollHeight - content.clientHeight);
+			const thumbHeight = thumb.offsetHeight;
+			const scrollbarHeight = scrollbar.offsetHeight;
+			thumb.style.top = `${scrollPercent * (scrollbarHeight - thumbHeight)}px`;
+		}
+
+		// Update scrollbar thumb when content scrolls
+		content.addEventListener('scroll', updateThumbPosition);
+
+		// Allow dragging the thumb
+		let isDragging = false;
+		let startY;
+		let startScrollTop;
+
+		thumb.addEventListener('mousedown', (e) => {
+			isDragging = true;
+			startY = e.clientY;
+			startScrollTop = content.scrollTop;
+			document.body.style.userSelect = 'none';
+		});
+
+		document.addEventListener('mousemove', (e) => {
+			if (!isDragging) return;
+			const deltaY = e.clientY - startY;
+			const scrollRatio = content.scrollHeight / content.clientHeight;
+			content.scrollTop = startScrollTop + deltaY * scrollRatio;
+		});
+
+		document.addEventListener('mouseup', () => {
+			isDragging = false;
+			document.body.style.userSelect = '';
+		});
+
+		// Initialize on load
+		window.addEventListener('load', updateThumbPosition);
+		window.addEventListener('resize', updateThumbPosition);
+
+
+		let player;
+
+		function onYouTubeIframeAPIReady() {
+			player = new YT.Player('youtube-player', {
+				events: {
+					'onReady': onPlayerReady,
+					'onError': onPlayerError
+				}
+			});
+		}
+
+		function onPlayerReady(event) {
+			const unmuteButton = document.getElementById('unmuteButton');
+			let isMuted = true;
+
+			unmuteButton.addEventListener('click', () => {
+				if (isMuted) {
+					player.unMute();
+					unmuteButton.textContent = '🔇 Mute';
+					unmuteButton.classList.add('active');
+				} else {
+					player.mute();
+					unmuteButton.textContent = '🔊 Unmute';
+					unmuteButton.classList.remove('active');
+				}
+				isMuted = !isMuted;
+			});
+		}
+		function onPlayerError(event) {
+			console.error("Error occurred while loading the video:", event);
+		}
+	</script>
+	<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
