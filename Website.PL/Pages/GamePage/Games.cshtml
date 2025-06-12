@@ -374,6 +374,7 @@
 			width: 24px;
 			height: 24px;
 			animation: spin 1s linear infinite;
+			align-items: center;
 		}
 
 			/* Flexbox for Top Row */
@@ -451,9 +452,17 @@
 </head>
 <body>
 
-	@{
-		string? url = Model.Game.Movies;
-		string? videoId = Model.GetYouTubeVideoId(url);
+	@{		
+		string? url = Model.Game?.Movies;
+	
+		string videoId = Model.GetYouTubeVideoId(url);
+	}
+
+	@if (!string.IsNullOrEmpty(ViewData["SuccessMessage"] as string))
+	{
+		<div class="alert alert-success">
+			@ViewData["SuccessMessage"]
+		</div>
 	}
 
 	@if (!string.IsNullOrEmpty(url))
@@ -469,10 +478,7 @@
 			</iframe>
 		</div>
 	}
-	else
-	{
-		<p>No Video Available.</p>
-	}
+	
 	
 
 	<a href="/UserPage/UserHomePage">
@@ -482,64 +488,67 @@
 		🔊 Unmute
 	</button>
 
-	
-	<div id="purchaseModal" class="modal">
-	  <div class="modal-content" id="modalContent">
-		<span class="close" onclick="closePurchaseModal()">&times;</span>
-		<h2>Purchase & Details</h2>
-		<hr class="new">
+	<form method="post" formaction="?handler=OnPostPurchaseAsync">
+		@Html.AntiForgeryToken()
+		<div id="purchaseModal" class="modal">
+		  <div class="modal-content" id="modalContent">
+			<span class="close" onclick="closePurchaseModal()">&times;</span>
+			<h2>Purchase & Details</h2>
+			<hr class="new">
 
-		<!-- Flex Container for Top Row -->
-		<div class="top-row">
-		  <!-- Left Column: Game/Buyer Info -->
-		  <div class="left-column">
-			<h3>Game Title: <span id="gameTitle">@Model.Game.Title</span></h3>
-			<h4>Buyer: <span>@Model.User?.Identity?.Name</span></h4>
-			<label>Price: <strong>23.99 USD</strong></label>
-		  </div>
+			<!-- Flex Container for Top Row -->
+			<div class="top-row">
+			  <!-- Left Column: Game/Buyer Info -->
+			  <div class="left-column">
+				<h3>Game Title: <span id="gameTitle">@Model.Game.Title</span></h3>
+				<h4>Buyer: <span>@Model.User?.Identity?.Name</span></h4>
+				<label>Price: <strong>23.99 USD</strong></label>
+			  </div>
 
-		  <!-- Right Column: Payment Form -->
-		  <div class="right-column">
-			<div class="payment-form">
-			  <div class="form-group">
-				<label>Name on Card</label>
-				<input type="text" id="cardName" placeholder="John Smith">
-			  </div>
-			  <div class="form-group">
-				<label>Card Number</label>
-				<input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
-			  </div>
-			  <div class="form-row">
-				<div class="form-group">
-				  <label>Expiration</label>
-				  <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+			  <!-- Right Column: Payment Form -->
+			  <div class="right-column">
+				<div class="payment-form">
+				  <div class="form-group">
+					<label>Name on Card</label>
+					<input type="text" id="cardName" placeholder="John Smith">
+				  </div>
+				  <div class="form-group">
+					<label>Card Number</label>
+					<input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+				  </div>
+				  <div class="form-row">
+					<div class="form-group">
+					  <label>Expiration</label>
+					  <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" required>
+					</div>
+					<div class="form-group">
+					  <label>CVV</label>
+					  <input type="password" id="cardCvv" placeholder="•••" maxlength="3" required>
+					</div>
+				  </div>
 				</div>
-				<div class="form-group">
-				  <label>CVV</label>
-				  <input type="password" id="cardCvv" placeholder="•••" maxlength="3">
-				</div>
 			  </div>
+			</div>
+
+			<!-- Terms and Buttons (Below Both Columns) -->
+			<label class="terms-checkbox">
+			  <input type="checkbox" id="termsCheckbox" required>
+					By clicking the box, I confirm that I have read and understood the <a href="/Terms/GameBoy_Blockchain_Terms_Legal.pdf" target="_blank">Terms of Service</a>.
+			</label>
+
+			<div class="modal-actions">
+					<button onclick="confirmPurchase()" id="confirmBtn" class="confirm-button" type="submit" value="Purchase" formaction="?handler=Purchase" disabled>Purchase</button>
+			  <button onclick="closePurchaseModal()" class="cancel-button">Cancel</button>
+			</div>
+
+			<div id="purchaseStatus" style="display: none;">
+			  <p id="statusMessage">Processing purchase…</p>
+			  <div class="loader"></div>
 			</div>
 		  </div>
 		</div>
 
-		<!-- Terms and Buttons (Below Both Columns) -->
-		<label class="terms-checkbox">
-		  <input type="checkbox" id="termsCheckbox" required>
-		  By clicking the Purchase button, I confirm that I have read and understood the <a href="/terms" target="_blank">Terms of Service</a> and <a href="/privacy" target="_blank">Privacy Policy</a>.
-		</label>
-
-		<div class="modal-actions">
-		  <button onclick="confirmPurchase()" id="confirmBtn" class="confirm-button" disabled>Purchase</button>
-		  <button onclick="closePurchaseModal()" class="cancel-button">Cancel</button>
-		</div>
-
-		<div id="purchaseStatus" style="display: none;">
-		  <p id="statusMessage">Processing purchase…</p>
-		  <div class="loader"></div>
-		</div>
-	  </div>
-	</div>
+	</form>
 
 
 
@@ -603,35 +612,23 @@
 			document.getElementById('purchaseModal') .style.display = 'none';
 		}
 
-		// function confirmPurchase() {
-		// 	const confirmBtn = document.getElementById('confirmBtn');
-		// 	const statusDiv = document.getElementById('purchaseStatus');
-		// 	const statusMsg = document.getElementById('statusMessage');
-		// 	const walletInput = document.getElementById('walletAddress').value;
+		async function confirmPurchase() {
+			const confirmBtn = document.getElementById('confirmBtn');
+			const gameId = @(Model.Game?.GameID ?? 0);
+			const termsCheckbox = document.getElementById('termsCheckbox');
 
-		// 	confirmBtn.disabled = true;
-		// 	confirmBtn.style.opacity = 0.6;
-	
-
-			
-		// }
-
-		function togglePaymentForm() {
-			const paymentMethod = document.getElementById('paymentMethod').value;
-			const cardForm = document.getElementById('cardForm');
-			const cryptoForm = document.getElementById('cryptoForm');
-
-			if (paymentMethod === 'card') {
-				cardForm.style.display = 'block';
-				cryptoForm.style.display = 'none';
-			} else if (paymentMethod === 'crypto') {
-				cardForm.style.display = 'none';
-				cryptoForm.style.display = 'block';
-			} else {
-				cardForm.style.display = 'none';
-				cryptoForm.style.display = 'none';
+			if (!termsCheckbox.checked) {
+				alert("You must agree to the terms and conditions.");
+				return;
 			}
+			if (gameId <= 0) {
+				alert("Invalid game ID");
+				return;
+			}
+			// Create a form and submit it instead of using fetch
+			return true;
 		}
+
 
 
 

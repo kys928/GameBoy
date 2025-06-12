@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "bfM/HaJeG1dylGRvNaFUaZmahZ0RR+NGirk4X3tBVfI=",
+  "Hash": "yCCPqf7LSZNL28bx9Q2goAdBThL5YELAlk+MlAYg4d8=",
   "Source": "Website.PL",
   "BasePath": "_content/Website.PL",
   "Mode": "Default",
@@ -1744,6 +1744,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\models\\resnet.onnx"
+    },
+    {
+      "Identity": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\wwwroot\\Terms\\GameBoy_Blockchain_Terms_Legal.pdf",
+      "SourceId": "Website.PL",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\wwwroot\\",
+      "BasePath": "_content/Website.PL",
+      "RelativePath": "Terms/GameBoy_Blockchain_Terms_Legal.pdf",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Terms\\GameBoy_Blockchain_Terms_Legal.pdf"
     },
     {
       "Identity": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\wwwroot\\Videos\\ForHonor.mp4",

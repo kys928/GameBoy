@@ -85,6 +85,10 @@
       "PackagePath": "staticwebassets\\Images\\tekken8.jpg"
     },
     {
+      "Id": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\wwwroot\\Terms\\GameBoy_Blockchain_Terms_Legal.pdf",
+      "PackagePath": "staticwebassets\\Terms\\GameBoy_Blockchain_Terms_Legal.pdf"
+    },
+    {
       "Id": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\wwwroot\\Videos\\ForHonor.mp4",
       "PackagePath": "staticwebassets\\Videos\\ForHonor.mp4"
     },
