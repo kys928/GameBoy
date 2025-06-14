@@ -1,5 +1,5 @@
-﻿using Website.BLL.GameNFTService;
-using Website.DAL.Models;
+﻿using Website.BLL.DTOs;
+using Website.BLL.GameNFTService;
 using Website.DAL.PurchaseRepo;
 
 public class PurchaseService : IPurchaseService
@@ -20,19 +20,39 @@ public class PurchaseService : IPurchaseService
 
 		// 1. Call blockchain to mint/transfer NFT
 		var txHash = await _gameNFTService.PurchaseGameNFTAsync(userId, gameId);
-
+		//var activationCode = await _purchaseRepository.GetGameKeyAsync(userId, gameId);
 		if (string.IsNullOrEmpty(txHash)) return false;
 
 		// 2. Save purchase in local DB
-		var userGame = new GameKey
+
+
+		return await _purchaseRepository.AssignGameKeyToUserAsync(userId, gameId, txHash);
+	}
+
+	public async Task<bool> UserOwnsGameKeyAsync(int userId, int gameId)
+	{
+		return await _purchaseRepository.UserOwnsGameKeyAsync(userId, gameId);
+	}
+
+	public async Task<GameKeyDTO> GetGameKeyDtoAsync(int userId, int gameId)
+	{
+		var gameKey = await _purchaseRepository.GetGameKeyAsync(userId, gameId);
+
+		if (gameKey == null)
 		{
+			Console.WriteLine("GameKey is null");
+			return null;
+		}
+
+		return new GameKeyDTO
+		{
+
 			UserId = userId,
 			GameId = gameId,
-			ActivationCode = Guid.NewGuid().ToString("N").ToUpper(),
-			PurchaseDate = DateTime.UtcNow,
-			TransactionHash = txHash
+			ActivationCode = gameKey.ActivationCode ?? string.Empty,
+			TransactionHash = gameKey.TransactionHash ?? string.Empty,
+			PurchaseDate = gameKey.PurchaseDate,
+			GameTitle = gameKey.Game?.Title ?? "Unknown Game"
 		};
-
-		return await _purchaseRepository.AddGameKeyAsync(userGame);
 	}
 }

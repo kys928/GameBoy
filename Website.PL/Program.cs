@@ -62,6 +62,20 @@ builder.Services.AddAuthentication(options =>
 	 googleOptions.ClientId = "53472917498-c55k063gh9olqe3fj3drtfvgauft4vhj.apps.googleusercontent.com";
 	 googleOptions.ClientSecret = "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";
 	 googleOptions.CallbackPath = "/signin-google";
+
+	 googleOptions.Events.OnRedirectToAuthorizationEndpoint = context =>
+	 {
+		 var redirectUri = context.RedirectUri;
+
+		 // Append &prompt=select_account
+		 if (redirectUri.Contains("?"))
+			 redirectUri += "&prompt=select_account";
+		 else
+			 redirectUri += "?prompt=select_account";
+
+		 context.Response.Redirect(redirectUri);
+		 return Task.CompletedTask;
+	 };
  });
 builder.Services.AddControllers();
 

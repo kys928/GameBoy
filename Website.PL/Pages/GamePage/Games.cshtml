@@ -225,6 +225,21 @@
 				transform: scale(1.05);
 			}
 
+		.purchase-button-owned {
+			background-color: white;
+			color: black;
+			border: none;
+			border-radius: 10px;
+			padding: 12px 24px;
+			font-size: 1.1rem;
+			font-weight: bold;
+			box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+			margin-top: 20px;
+			cursor: pointer;
+			align-self: flex-start;
+			width: 80%;
+			margin-left: 5%;
+		}
 
 		.scrollbar-thumb {
 			width: 100%;
@@ -446,6 +461,31 @@
 		  color: #666666 !important;
 		}
 
+		.purchase-details {
+			margin-top: 20px;
+			background: #f8f9fa;
+			padding: 15px;
+			border-radius: 8px;
+		}
+
+		.detail-row {
+			display: flex;
+			margin-bottom: 10px;
+			padding-bottom: 10px;
+			border-bottom: 1px solid #eee;
+		}
+
+		.detail-label {
+			font-weight: bold;
+			min-width: 150px;
+			color: #333;
+		}
+
+		.detail-value {
+			color: #000;
+			word-break: break-all;
+		}
+
 
 	</style>
 
@@ -493,7 +533,7 @@
 		<div id="purchaseModal" class="modal">
 		  <div class="modal-content" id="modalContent">
 			<span class="close" onclick="closePurchaseModal()">&times;</span>
-			<h2>Purchase & Details</h2>
+			<h2>Payment Details</h2>
 			<hr class="new">
 
 			<!-- Flex Container for Top Row -->
@@ -551,6 +591,40 @@
 	</form>
 
 
+	<!-- Thank You Modal -->
+	<div id="thankYouModal" class="modal" style="@((ViewData["ShowThankYouModal"] != null && (bool)ViewData["ShowThankYouModal"]) ? "display: flex;" : "display: none;")">
+		<div class="modal-content">
+			<span class="close" onclick="closeThankYouModal()">&times;</span>
+			<h2>Thank you for your purchase</h2>
+			<hr class="new">
+			<div class="modal-body">
+				<p>Here are your purchase details.</p>
+
+				<div class="purchase-details">
+					<div class="detail-row">
+						<span class="detail-label">Game Title:</span>
+						<span class="detail-value">@Model.Game?.Title</span>
+					</div>
+					<div class="detail-row">
+						<span class="detail-label">Activation Code:</span>
+						<span class="detail-value">@Model.gameKeyInfo?.ActivationCode</span>
+					</div>
+					<div class="detail-row">
+						<span class="detail-label">Transaction Hash:</span>
+						<span class="detail-value">@Model.gameKeyInfo?.TransactionHash</span>
+					</div>
+					<div class="detail-row">
+						<span class="detail-label">Purchase Date:</span>
+						<span class="detail-value">@Model.gameKeyInfo?.PurchaseDate?.ToString("yyyy-MM-dd HH:mm:ss")</span>
+					</div>
+				</div>
+
+			</div>
+			<div class="modal-actions">
+				<button onclick="closeThankYouModal()" class="confirm-button">Close</button>
+			</div>
+		</div>
+	</div>
 
 
 	<div class="vertical-container" id="scrollable-content">
@@ -560,7 +634,14 @@
 				<div class="info-wrapper">
 					<div class="image-column">
 						<img class="game-image" src="@Model.Game.Image" alt="Game Image" />
-						<button type="submit" onclick="openPurchaseModal()" class="purchase-button">Purchase</button>
+						@if (Model.IsOwned)
+						{
+							<button class="purchase-button-owned" onclick="openThankYouModal()">Owned ✓</button>
+						}
+						else
+						{
+							<button type="button" onclick="openPurchaseModal()" class="purchase-button">Purchase</button>
+						}
 					</div>
 					<div class="game-details">
 						<h2>@Model.Game.Title</h2>
@@ -629,7 +710,25 @@
 			return true;
 		}
 
+		// Close thank you modal
+		function closeThankYouModal() {
+			document.getElementById('thankYouModal').style.display = 'none';
+		}
 
+		function openThankYouModal(){
+			document.getElementById('thankYouModal').style.display = 'block';
+
+		}
+
+		// Show thank you modal if needed
+		document.addEventListener('DOMContentLoaded', function () {
+		@if (ViewData["ShowThankYouModal"] != null && (bool)ViewData["ShowThankYouModal"])
+		{
+			<text>
+						document.getElementById('thankYouModal').style.display = 'flex';
+			</text>
+		}
+		});
 
 
 		const content = document.getElementById('scrollable-content');

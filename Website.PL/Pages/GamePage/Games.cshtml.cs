@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Security.Claims;
+using Website.BLL.DTOs;
 using Website.BLL.Managers;
 using Website.DAL.Models;
 
@@ -13,11 +14,13 @@ namespace Website.PL.Pages.GamePage
 		[BindProperty(SupportsGet = true)]
 		public int Id { get; set; }
 		//[TempData]
-		//public string? SuccessMessage { get; set; }
+		//public string? ActivationCode { get; set; }
+		public bool IsOwned { get; set; }
 		public Games? Game { get; set; }
 		private readonly GameManager _manager;
 		private readonly IPurchaseService _purchaseService;
-		public GameKey _gameKey { get; set; }
+		//[TempData]
+		public GameKeyDTO gameKeyInfo { get; set; }
 		public string? GameKey { get; set; }
 
 		public GamesModel(GameManager manager, IPurchaseService purchaseService)
@@ -43,10 +46,20 @@ namespace Website.PL.Pages.GamePage
 					return NotFound();
 				}
 
-				//if (!string.IsNullOrEmpty(SuccessMessage))
-				//{
-				//	ViewData["SuccessMessage"] = SuccessMessage;
-				//}
+				var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value);
+				IsOwned = await _purchaseService.UserOwnsGameKeyAsync(userId, Id);
+
+				if (IsOwned)
+				{
+					gameKeyInfo = await _purchaseService.GetGameKeyDtoAsync(userId, Id);
+				}
+
+				// Show thank you modal if this is a redirect after purchase
+				if (TempData["ShowThankYouModal"] != null)
+				{
+					ViewData["ShowThankYouModal"] = true;
+
+				}
 
 				return Page();
 
@@ -67,12 +80,19 @@ namespace Website.PL.Pages.GamePage
 			try
 			{
 				var userString = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-				Console.WriteLine($"User string is: {userString}");
 				if (string.IsNullOrEmpty(userString))
 				{
 					ModelState.AddModelError("", "Not authenticated");
-					Game = await _manager.GetGameByIdAsync(Id);
 					return Page();
+				}
+				Console.WriteLine($"User string is: {userString}");
+
+				Game = await _manager.GetGameByIdAsync(Id);
+
+				if (Game == null)
+				{
+
+					return NotFound();
 				}
 
 				int userId = int.Parse(userString);
@@ -80,11 +100,13 @@ namespace Website.PL.Pages.GamePage
 
 				if (success)
 				{
-					var gameKey = Guid.NewGuid().ToString();
-					Console.WriteLine($"Purchase successful! Your game key is: {gameKey}");
-					//SuccessMessage = $"Purchase successful! Your game key is: {gameKey}";
-					GameKey = gameKey.ToString();
+
+					//Console.WriteLine($"Purchase successful! Your game key is: {_gameKey.ActivationCode}");
+
+					gameKeyInfo = await _purchaseService.GetGameKeyDtoAsync(userId, Id);
+					TempData["ShowThankYouModal"] = true;
 					Console.WriteLine($"Thank you for your purchase! You now own this game");
+					Game = await _manager.GetGameByIdAsync(Id);
 					return RedirectToPage("/GamePage/Games", new { Id });
 				}
 
