@@ -3,56 +3,12 @@
   "WorkspaceRootPath": "C:\\Users\\adm\\source\\repos\\Website\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|c:\\users\\adm\\source\\repos\\website\\website.pl\\pages\\gamepage\\games.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|solutionrelative:website.pl\\pages\\gamepage\\games.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|c:\\users\\adm\\source\\repos\\website\\website.pl\\pages\\aisearchpage\\search.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|solutionrelative:website.pl\\pages\\aisearchpage\\search.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B17EA710-9530-4357-83FA-E99E2158B329}|Website.DAL\\Website.DAL.csproj|c:\\users\\adm\\source\\repos\\website\\website.dal\\models\\gamekey.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B17EA710-9530-4357-83FA-E99E2158B329}|Website.DAL\\Website.DAL.csproj|solutionrelative:website.dal\\models\\gamekey.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{432FBEC0-8DFB-43FF-82E8-F31922AE897C}|Website.BLL\\Website.BLL.csproj|c:\\users\\adm\\source\\repos\\website\\website.bll\\services\\purchase\\purchaseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{432FBEC0-8DFB-43FF-82E8-F31922AE897C}|Website.BLL\\Website.BLL.csproj|solutionrelative:website.bll\\services\\purchase\\purchaseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B17EA710-9530-4357-83FA-E99E2158B329}|Website.DAL\\Website.DAL.csproj|c:\\users\\adm\\source\\repos\\website\\website.dal\\purchaserepo\\purchaserepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B17EA710-9530-4357-83FA-E99E2158B329}|Website.DAL\\Website.DAL.csproj|solutionrelative:website.dal\\purchaserepo\\purchaserepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|c:\\users\\adm\\source\\repos\\website\\website.pl\\pages\\gamepage\\games.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|solutionrelative:website.pl\\pages\\gamepage\\games.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B17EA710-9530-4357-83FA-E99E2158B329}|Website.DAL\\Website.DAL.csproj|c:\\users\\adm\\source\\repos\\website\\website.dal\\purchaserepo\\ipurchaserepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B17EA710-9530-4357-83FA-E99E2158B329}|Website.DAL\\Website.DAL.csproj|solutionrelative:website.dal\\purchaserepo\\ipurchaserepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E070C950-6F86-44C6-9DC4-246115C237E0}|GameKeyGenerator\\GameKeyGenerator.csproj|c:\\users\\adm\\source\\repos\\website\\gamekeygenerator\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E070C950-6F86-44C6-9DC4-246115C237E0}|GameKeyGenerator\\GameKeyGenerator.csproj|solutionrelative:gamekeygenerator\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{432FBEC0-8DFB-43FF-82E8-F31922AE897C}|Website.BLL\\Website.BLL.csproj|c:\\users\\adm\\source\\repos\\website\\website.bll\\dtos\\gamekeydto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{432FBEC0-8DFB-43FF-82E8-F31922AE897C}|Website.BLL\\Website.BLL.csproj|solutionrelative:website.bll\\dtos\\gamekeydto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|c:\\users\\adm\\source\\repos\\website\\website.pl\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|solutionrelative:website.pl\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E070C950-6F86-44C6-9DC4-246115C237E0}|GameKeyGenerator\\GameKeyGenerator.csproj|c:\\users\\adm\\source\\repos\\website\\gamekeygenerator\\gamekeygenerator.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
-      "RelativeMoniker": "D:0:0:{E070C950-6F86-44C6-9DC4-246115C237E0}|GameKeyGenerator\\GameKeyGenerator.csproj|solutionrelative:gamekeygenerator\\gamekeygenerator.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|c:\\users\\adm\\source\\repos\\website\\website.pl\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|solutionrelative:website.pl\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B17EA710-9530-4357-83FA-E99E2158B329}|Website.DAL\\Website.DAL.csproj|c:\\users\\adm\\source\\repos\\website\\website.dal\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B17EA710-9530-4357-83FA-E99E2158B329}|Website.DAL\\Website.DAL.csproj|solutionrelative:website.dal\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B17EA710-9530-4357-83FA-E99E2158B329}|Website.DAL\\Website.DAL.csproj|c:\\users\\adm\\source\\repos\\website\\website.dal\\models\\searchedgames.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B17EA710-9530-4357-83FA-E99E2158B329}|Website.DAL\\Website.DAL.csproj|solutionrelative:website.dal\\models\\searchedgames.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|c:\\users\\adm\\source\\repos\\website\\website.pl\\pages\\aisearchpage\\search.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8B67EF22-2D83-49D1-AAC3-0D7BBFB65084}|Website.PL\\Website.PL.csproj|solutionrelative:website.pl\\pages\\aisearchpage\\search.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -62,7 +18,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 9,
+          "SelectedChildIndex": 8,
           "Children": [
             {
               "$type": "Bookmark",
@@ -94,169 +50,29 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Games.cshtml",
-              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\GamePage\\Games.cshtml",
-              "RelativeDocumentMoniker": "Website.PL\\Pages\\GamePage\\Games.cshtml",
-              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\GamePage\\Games.cshtml",
-              "RelativeToolTip": "Website.PL\\Pages\\GamePage\\Games.cshtml",
-              "ViewState": "AgIAAFQCAAAAAAAAAAAmwF4CAAALAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-06-14T11:45:20.136Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "IPurchaseRepository.cs",
-              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.DAL\\PurchaseRepo\\IPurchaseRepository.cs",
-              "RelativeDocumentMoniker": "Website.DAL\\PurchaseRepo\\IPurchaseRepository.cs",
-              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.DAL\\PurchaseRepo\\IPurchaseRepository.cs",
-              "RelativeToolTip": "Website.DAL\\PurchaseRepo\\IPurchaseRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAABAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "Search.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\AISearchPage\\Search.cshtml.cs",
+              "RelativeDocumentMoniker": "Website.PL\\Pages\\AISearchPage\\Search.cshtml.cs",
+              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\AISearchPage\\Search.cshtml.cs",
+              "RelativeToolTip": "Website.PL\\Pages\\AISearchPage\\Search.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-06-14T11:37:10.21Z",
+              "WhenOpened": "2025-06-16T23:22:41.494Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Games.cshtml.cs",
-              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\GamePage\\Games.cshtml.cs",
-              "RelativeDocumentMoniker": "Website.PL\\Pages\\GamePage\\Games.cshtml.cs",
-              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\GamePage\\Games.cshtml.cs*",
-              "RelativeToolTip": "Website.PL\\Pages\\GamePage\\Games.cshtml.cs*",
-              "ViewState": "AgIAAFYAAAAAAAAAAAAcwGYAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-06-14T11:29:45.129Z",
+              "Title": "Search.cshtml",
+              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\AISearchPage\\Search.cshtml",
+              "RelativeDocumentMoniker": "Website.PL\\Pages\\AISearchPage\\Search.cshtml",
+              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Pages\\AISearchPage\\Search.cshtml",
+              "RelativeToolTip": "Website.PL\\Pages\\AISearchPage\\Search.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-16T23:22:39.031Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "PurchaseRepository.cs",
-              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.DAL\\PurchaseRepo\\PurchaseRepository.cs",
-              "RelativeDocumentMoniker": "Website.DAL\\PurchaseRepo\\PurchaseRepository.cs",
-              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.DAL\\PurchaseRepo\\PurchaseRepository.cs*",
-              "RelativeToolTip": "Website.DAL\\PurchaseRepo\\PurchaseRepository.cs*",
-              "ViewState": "AgIAAB4AAAAAAAAAAAAIwCYAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-06-14T11:27:42.068Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "PurchaseService.cs",
-              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.BLL\\Services\\Purchase\\PurchaseService.cs",
-              "RelativeDocumentMoniker": "Website.BLL\\Services\\Purchase\\PurchaseService.cs",
-              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.BLL\\Services\\Purchase\\PurchaseService.cs*",
-              "RelativeToolTip": "Website.BLL\\Services\\Purchase\\PurchaseService.cs*",
-              "ViewState": "AgIAAB8AAAAAAAAAAAA2wC8AAAADAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-06-14T11:26:41.382Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\GameKeyGenerator\\Program.cs",
-              "RelativeDocumentMoniker": "GameKeyGenerator\\Program.cs",
-              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\GameKeyGenerator\\Program.cs",
-              "RelativeToolTip": "GameKeyGenerator\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACUAAAAOAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-06-14T10:37:37.961Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "GameKeyGenerator",
-              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\GameKeyGenerator\\GameKeyGenerator.csproj",
-              "RelativeDocumentMoniker": "GameKeyGenerator\\GameKeyGenerator.csproj",
-              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\GameKeyGenerator\\GameKeyGenerator.csproj",
-              "RelativeToolTip": "GameKeyGenerator\\GameKeyGenerator.csproj",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2025-06-14T10:37:35.681Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Program.cs",
-              "RelativeDocumentMoniker": "Website.PL\\Program.cs",
-              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\Program.cs",
-              "RelativeToolTip": "Website.PL\\Program.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-06-14T10:31:27.878Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "GameKey.cs",
-              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.DAL\\Models\\GameKey.cs",
-              "RelativeDocumentMoniker": "Website.DAL\\Models\\GameKey.cs",
-              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.DAL\\Models\\GameKey.cs",
-              "RelativeToolTip": "Website.DAL\\Models\\GameKey.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAuwBEAAAAiAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-06-14T08:56:37.014Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "GameKeyDTO.cs",
-              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.BLL\\DTOs\\GameKeyDTO.cs",
-              "RelativeDocumentMoniker": "Website.BLL\\DTOs\\GameKeyDTO.cs",
-              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.BLL\\DTOs\\GameKeyDTO.cs",
-              "RelativeToolTip": "Website.BLL\\DTOs\\GameKeyDTO.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAASAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-06-14T08:45:52.224Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "SearchedGames.cs",
-              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.DAL\\Models\\SearchedGames.cs",
-              "RelativeDocumentMoniker": "Website.DAL\\Models\\SearchedGames.cs",
-              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.DAL\\Models\\SearchedGames.cs",
-              "RelativeToolTip": "Website.DAL\\Models\\SearchedGames.cs",
-              "ViewState": "AgIAAAEAAAAAAAAAAAAcwBkAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-06-14T08:57:46.561Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "User.cs",
-              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.DAL\\Models\\User.cs",
-              "RelativeDocumentMoniker": "Website.DAL\\Models\\User.cs",
-              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.DAL\\Models\\User.cs",
-              "RelativeToolTip": "Website.DAL\\Models\\User.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAUwBIAAAATAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-06-14T08:57:54.499Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\appsettings.json",
-              "RelativeDocumentMoniker": "Website.PL\\appsettings.json",
-              "ToolTip": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\appsettings.json",
-              "RelativeToolTip": "Website.PL\\appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAABHAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-06-14T10:07:52.587Z"
             }
           ]
         }

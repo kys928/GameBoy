@@ -2,8 +2,8 @@
 {
 	public class GameKeyDTO
 	{
-		public required int UserId { get; set; }
-		public required int GameId { get; set; }
+		public int UserId { get; set; }
+		public int GameId { get; set; }
 		public required string ActivationCode { get; set; }
 		public required string TransactionHash { get; set; }
 		public DateTime? PurchaseDate { get; set; }

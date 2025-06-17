@@ -1,5 +1,5 @@
 ﻿@page
-@model Website.PL.Pages.InferenceModel
+@model Website.PL.Pages.AISearchPage.Search.InferenceModel
 @{
 	ViewData["Title"] = "Game Image Recognition AI";
 }
@@ -10,7 +10,7 @@
 	<p class="ai-intro">Hello, gamer. I am your intelligent assistant. Upload a screenshot, and I’ll analyze it and try to identify the game for you.</p>
 
 	<hr class="new">
-
+	@Html.AntiForgeryToken();
 	<form method="post" enctype="multipart/form-data" class="ai-form" id="uploadForm">
 		<label for="fileInput" class="drop-zone" id="dropZone">
 			<span id="dropZoneText">📁 Drag & drop an image here or click to upload</span>
@@ -47,7 +47,7 @@
 		{
 			<div class="ai-results" style="color: cyan;">
 					<div class="game-image-card">
-						<a href="/Games/@Model.PrimaryPrediction.Id">
+						<a href="/GamePage/Games/@Model.PrimaryPrediction.Id">
 							<img src="@Model.PrimaryPrediction.Image" alt=@Model.PrimaryPrediction.Title style="width: 100%; height: auto; object-fit: cover;" />
 							<p class="game-title">@Model.PrimaryPrediction.Title</p>
 						</a>
@@ -62,7 +62,7 @@
 				@foreach (var game in Model.FallbackPredictions)
 				{
 					<div class="game-image-card">
-						<a href="/Games/@game.Id">					
+						<a href="/GamePage/Games/@game.Id">
 							<img src="@game.Image" alt=@game.Title style="width: 100%; height: auto; object-fit: cover;" />
 							<p class="game-title">@game.Title</p>
 						</a>

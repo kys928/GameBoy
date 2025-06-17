@@ -35,7 +35,7 @@ namespace Website.PL.Pages.HomePage
 
 		}
 
-		public virtual async Task OnGet()
+		public async Task OnGet()
 		{
 			MyGames = await _homePageService.GetGamesByTitle();
 			MyTrailers = await _homePageService.GetTrailersWithFallbackAsync();

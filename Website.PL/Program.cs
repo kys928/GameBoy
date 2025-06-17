@@ -6,9 +6,11 @@ using Website.BLL.Models;
 using Website.BLL.Services.Genre;
 using Website.BLL.Services.Homepage;
 using Website.BLL.Services.Search;
+using Website.BLL.Services.UserPage;
 using Website.DAL.DataRepo;
 using Website.DAL.MyDbContexts;
 using Website.DAL.PurchaseRepo;
+using Website.DAL.UserHomePageRepo;
 
 
 
@@ -25,8 +27,9 @@ builder.Services.AddDbContext<MyDbContext>(options =>
 
 builder.Services.AddScoped<IDataRepository, DataRepository>();
 builder.Services.AddScoped<UserLoginManager>();
-//builder.Services.AddScoped<RegistrationController>();
 builder.Services.AddScoped<HomePageService>();
+builder.Services.AddScoped<IUserHomePageService, UserHomePageService>();
+builder.Services.AddScoped<IUserHomePageRepository, UserHomePageRepository>();
 builder.Services.AddScoped<ByGenreService>();
 builder.Services.AddScoped<GameManager>();
 builder.Services.AddScoped<AIGameManager>();
@@ -35,8 +38,7 @@ builder.Services.AddScoped<IPurchaseRepository, PurchaseRepository>();
 builder.Services.AddBlockchainServices(builder.Configuration);
 builder.Services.Configure<BlockchainSettings>(builder.Configuration.GetSection("Blockchain"));
 builder.Services.AddScoped<IPurchaseService, PurchaseService>();
-//builder.Services.AddScoped<IUserGamesRepository, UserGamesRepository>();
-//builder.ervices.Configure<BlockchainSettings>(config.GetSection("Blockchain"));
+
 
 
 
@@ -89,6 +91,18 @@ builder.Services.AddRazorPages(options =>
 	options.Conventions.AllowAnonymousToPage("/HomePage/HomePage");
 });
 
+
+builder.Services.AddRazorPages()
+	.AddJsonOptions(options =>
+	{
+		options.JsonSerializerOptions.PropertyNameCaseInsensitive = true;
+		options.JsonSerializerOptions.PropertyNamingPolicy = null;
+	});
+
+builder.Services.AddAntiforgery(options =>
+{
+	options.HeaderName = "RequestVerificationToken";
+});
 
 
 var app = builder.Build();

@@ -24,12 +24,11 @@ public class PurchaseRepository : IPurchaseRepository
 		return await _context.GameKey.AnyAsync(ug => ug.UserId == userId && ug.GameId == gameId);
 	}
 
-	public async Task<List<Games>> GetGameKeysByUserIdAsync(int userId)
+	public async Task<List<GameKey>> GetGameKeysByUserIdAsync(int userId)
 	{
 		return await _context.GameKey
 			.Include(ug => ug.Game)
 			.Where(ug => ug.UserId == userId)
-			.Select(ug => ug.Game)
 			.ToListAsync();
 	}
 

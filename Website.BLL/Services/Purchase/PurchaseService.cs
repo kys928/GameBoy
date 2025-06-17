@@ -34,6 +34,25 @@ public class PurchaseService : IPurchaseService
 		return await _purchaseRepository.UserOwnsGameKeyAsync(userId, gameId);
 	}
 
+	public async Task<List<GameKeyDTO>> GetGameKeysByUserIdAsync(int userId)
+	{
+		var gameKeys = await _purchaseRepository.GetGameKeysByUserIdAsync(userId);
+
+		if (gameKeys == null || !gameKeys.Any())
+		{
+			Console.WriteLine("No game keys found for user.");
+			return new List<GameKeyDTO>();
+		}
+
+		return gameKeys.Select(gk => new GameKeyDTO
+		{
+			ActivationCode = gk.ActivationCode ?? string.Empty,
+			TransactionHash = gk.TransactionHash ?? string.Empty,
+			PurchaseDate = gk.PurchaseDate,
+			GameTitle = gk.Game?.Title ?? "Unknown Game"
+		}).ToList();
+	}
+
 	public async Task<GameKeyDTO> GetGameKeyDtoAsync(int userId, int gameId)
 	{
 		var gameKey = await _purchaseRepository.GetGameKeyAsync(userId, gameId);

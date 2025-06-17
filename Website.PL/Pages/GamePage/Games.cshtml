@@ -487,6 +487,40 @@
 		}
 
 
+		/* New styles for the simple thank you modal */
+		.simple-modal-content {
+			width: 40%;
+			height: 60%;
+			padding: 30px;
+			text-align: center;
+		}
+
+			.simple-modal-content h2 {
+				margin-top: 0;
+				text-align: center;
+			}
+
+			.simple-modal-content .modal-body {
+				padding: 0;
+			}
+
+		.activation-code-display {
+			font-size: 1.5rem;
+			letter-spacing: 2px;
+			margin: 15px 0;
+			font-weight: bold;
+			color: #000;
+			padding: 10px;
+			background: #f8f9fa;
+			border-radius: 5px;
+		}
+
+		/* Center modal actions */
+		.center-actions {
+			justify-content: center;
+		}
+
+
 	</style>
 
 </head>
@@ -573,7 +607,7 @@
 			<!-- Terms and Buttons (Below Both Columns) -->
 			<label class="terms-checkbox">
 			  <input type="checkbox" id="termsCheckbox" required>
-					By clicking the box, I confirm that I have read and understood the <a href="/Terms/GameBoy_Blockchain_Terms_Legal.pdf" target="_blank">Terms of Service</a>.
+					By checking the box, I confirm that I have read and understood the <a href="/Terms/GameBoy_Blockchain_Terms_Legal.pdf" target="_blank">Terms of Service</a>.
 			</label>
 
 			<div class="modal-actions">
@@ -591,40 +625,72 @@
 	</form>
 
 
-	<!-- Thank You Modal -->
+	<!-- Simple Thank You Modal (appears after purchase) -->
 	<div id="thankYouModal" class="modal" style="@((ViewData["ShowThankYouModal"] != null && (bool)ViewData["ShowThankYouModal"]) ? "display: flex;" : "display: none;")">
-		<div class="modal-content">
-			<span class="close" onclick="closeThankYouModal()">&times;</span>
-			<h2>Thank you for your purchase</h2>
-			<hr class="new">
+		<div class="modal-content" style="width: 40%; height: 60%; padding: 30px; text-align: center;">
+			<h2 style="margin-top: 0; text-align: center;">Thank You!</h2>
+			<hr style="width: 80%; margin: 20px auto; border-color: #eee;">
 			<div class="modal-body">
-				<p>Here are your purchase details.</p>
-
-				<div class="purchase-details">
-					<div class="detail-row">
-						<span class="detail-label">Game Title:</span>
-						<span class="detail-value">@Model.Game?.Title</span>
-					</div>
-					<div class="detail-row">
-						<span class="detail-label">Activation Code:</span>
-						<span class="detail-value">@Model.gameKeyInfo?.ActivationCode</span>
-					</div>
-					<div class="detail-row">
-						<span class="detail-label">Transaction Hash:</span>
-						<span class="detail-value">@Model.gameKeyInfo?.TransactionHash</span>
-					</div>
-					<div class="detail-row">
-						<span class="detail-label">Purchase Date:</span>
-						<span class="detail-value">@Model.gameKeyInfo?.PurchaseDate?.ToString("yyyy-MM-dd HH:mm:ss")</span>
-					</div>
+				<p style="font-size: 1.2rem; line-height: 1.6;">
+					Thank you for your purchase! You now own <strong>@Model.Game?.Title</strong>.
+				</p>
+				<div style="margin: 30px 0; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+					<p style="margin: 0; font-weight: bold; font-size: 1.1rem;">Your Activation Code:</p>
+					<p style="font-size: 1.5rem; letter-spacing: 2px; margin: 15px 0; font-weight: bold; color: #000;">
+						@Model.gameKeyInfo?.ActivationCode
+					</p>
 				</div>
-
+				<p style="font-size: 1rem;">
+					You can view your purchase details anytime by clicking the "Owned" button.
+				</p>
 			</div>
-			<div class="modal-actions">
-				<button onclick="closeThankYouModal()" class="confirm-button">Close</button>
+			<div class="modal-actions" style="justify-content: center;">
+				<button onclick="closeThankYouModal()" class="confirm-button" style="width: auto; padding: 10px 30px;">Close</button>
 			</div>
 		</div>
 	</div>
+
+	<!-- Purchase Details Modal (appears when clicking "Owned" button) -->
+	<div id="purchaseDetailsModal" class="modal">
+		<div class="modal-content">
+			<span class="close" onclick="closePurchaseDetailsModal()">&times;</span>
+			<h2 style="text-align: center; margin-bottom: 20px;">Purchase Details</h2>
+			<hr class="new" style="margin-bottom: 30px;">
+
+			<div class="purchase-details">
+				<div class="detail-row">
+					<span class="detail-label">Game Title:</span>
+					<span class="detail-value">@Model.Game?.Title</span>
+				</div>
+				<div class="detail-row">
+					<span class="detail-label">Activation Code:</span>
+					<span class="detail-value">@Model.gameKeyInfo?.ActivationCode</span>
+				</div>
+				<div class="detail-row">
+					<span class="detail-label">Transaction Hash:</span>
+					<span class="detail-value">@Model.gameKeyInfo?.TransactionHash</span>
+				</div>
+				<div class="detail-row">
+					<span class="detail-label">Purchase Date:</span>
+					<span class="detail-value">
+						@Model.gameKeyInfo?.PurchaseDate?.ToString("yyyy-MM-dd HH:mm:ss")
+					</span>
+				</div>
+			</div>
+
+			<div class="modal-actions">
+				<button onclick="closePurchaseDetailsModal()" class="confirm-button">Close</button>
+				@if (!string.IsNullOrEmpty(Model.gameKeyInfo?.TransactionHash))
+				{
+					<button onclick="window.open('https://etherscan.io/tx/@Model.gameKeyInfo.TransactionHash', '_blank')"
+							class="cancel-button">
+						View on Blockchain
+					</button>
+				}
+			</div>
+		</div>
+	</div>
+	
 
 
 	<div class="vertical-container" id="scrollable-content">
@@ -636,7 +702,7 @@
 						<img class="game-image" src="@Model.Game.Image" alt="Game Image" />
 						@if (Model.IsOwned)
 						{
-							<button class="purchase-button-owned" onclick="openThankYouModal()">Owned ✓</button>
+							<button class="purchase-button-owned" onclick="openPurchaseDetailsModal()">Owned ✓</button>
 						}
 						else
 						{
@@ -708,6 +774,15 @@
 			}
 			// Create a form and submit it instead of using fetch
 			return true;
+		}
+
+		function closePurchaseDetailsModal() {
+			document.getElementById('purchaseDetailsModal').style.display = 'none';
+		}
+
+		// Open purchase details modal
+		function openPurchaseDetailsModal() {
+			document.getElementById('purchaseDetailsModal').style.display = 'block';
 		}
 
 		// Close thank you modal

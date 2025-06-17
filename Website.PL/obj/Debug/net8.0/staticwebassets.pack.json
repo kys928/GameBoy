@@ -53,6 +53,10 @@
       "PackagePath": "staticwebassets\\Images\\Terraria.jpg"
     },
     {
+      "Id": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\wwwroot\\Images\\UserAccountImage.png",
+      "PackagePath": "staticwebassets\\Images\\UserAccountImage.png"
+    },
+    {
       "Id": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\wwwroot\\Images\\Witcher3.jpg",
       "PackagePath": "staticwebassets\\Images\\Witcher3.jpg"
     },

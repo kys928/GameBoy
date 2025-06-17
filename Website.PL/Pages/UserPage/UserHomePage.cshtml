@@ -3,6 +3,7 @@
 @using Microsoft.AspNetCore.Authentication
 @using Microsoft.AspNetCore.Authentication.Cookies
 @using System;
+@using System.Security.Claims
 @using Website.BLL
 @{
 	ViewData["Title"] = "GameBoy";
@@ -78,27 +79,126 @@
 			overflow-y: auto;
 			padding-right: 7%;
 		}
-		/*
+		/* Modal Styles */
+		.account-modal {
+			display: none;
+			position: fixed;
+			top: 45px;
+			right: 3%;
+			width: 20%;
+			height: 40%;
+			z-index: 1005;
+			justify-content: center;
+			align-items: center;
+		}
 
-			.vertical-container::-webkit-scrollbar {
-				width: 12px;
+		.modal {
+			display: none;
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background-color: rgba(0, 0, 0, 0.85);
+			z-index: 1001;
+			justify-content: center;
+			align-items: center;
+		}
+
+		.modal-content {
+			background-color: white;
+			padding: 25px;
+			border-radius: 8px;
+			width: 90%;
+			max-height: 85vh;
+			overflow-y: auto;
+			box-shadow: 0 0 25px rgba(0, 255, 255, 0.7);
+			border: 1px solid black;
+			color: black;
+		}
+
+		.modal-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 25px;
+			border-bottom: 2px solid black;
+			padding-bottom: 15px;
+		}
+
+			.modal-header h2 {
+				color: black;
+				font-weight: bold;
+				margin: 0;
 			}
 
-			.vertical-container::-webkit-scrollbar-track {
-				background: rgba(0, 0, 0, 0.3);
-				border-radius: 10px;
+		.close-modal {
+			background: none;
+			border: none;
+			color: black;
+			font-size: 1.8rem;
+			cursor: pointer;
+			transition: color 0.3s;
+		}
+
+			.close-modal:hover {
+				color: #00ffff;
 			}
 
-			.vertical-container::-webkit-scrollbar-thumb {
-				background: cyan;
-				border-radius: 10px;
-				border: 2px solid rgba(0, 0, 0, 0.5);
+		.user-info {
+			margin-bottom: 25px;
+		}
+
+			.user-info p {
+				margin: 12px 0;
+				font-size: 1.1rem;
+				color: black;
 			}
 
-				.vertical-container::-webkit-scrollbar-thumb:hover {
-					background: rgba(0, 255, 255, 0.8);
-				}
-		*/
+			.user-info strong {
+				color: black;
+				font-weight: bold;
+			}
+
+		.modal-button {
+			color: #bbbaba;
+			cursor: pointer;
+			font-size: 1rem;
+			font-weight: bold;		
+			width: 100%;
+			text-align: left;
+		}
+
+			.modal-button:hover {
+				color: black;		
+			}
+
+		/* Transactions Table */
+		.transactions-table {
+			width: 100%;
+			border-collapse: collapse;
+			margin-top: 20px;
+			box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+		}
+
+			.transactions-table th,
+			.transactions-table td {
+				padding: 12px 15px;
+				text-align: left;
+				border-bottom: 1px solid #ddd;
+			}
+
+			.transactions-table th {
+				background-color: black;
+				color: white;
+				font-weight: bold;
+				text-transform: uppercase;
+				letter-spacing: 1px;
+			}
+
+			.transactions-table tr:hover {
+				background-color: #f5f5f5;
+			}
 			
 
 		.catalog {
@@ -236,27 +336,57 @@
 			z-index: 10;
 		}
 
-		.logout-button {
+		.account-controls {
 			position: absolute;
 			top: 37px;
-			right: 2.5%;
-			background-color: black;
-			color: white;
-			font-size: 1.5rem;
-			padding: 10px 20px;
-			border-radius: 5px;
-			text-decoration: none;
-			box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
-			transition: background-color 0.3s;
+			right: 3%;
+			display: flex;
+			align-items: center;
+			gap: 40px; 
 			z-index: 10;
 		}
 
-			.logout-button:hover {
-				background-color: white;
-				color: black;
-				cursor: pointer;
-			}
-		
+		.account-image {
+			text-decoration: none;
+			transition: background-color 0.3s;
+			padding: 0;
+			margin: 0;
+			border: none;
+			background: none;
+		}
+
+		.account-image img {
+			width: 40px; /* Adjust size as needed */
+			height: 40px; /* Adjust size as needed */
+			border-radius: 50%; /* Makes it circular */
+			box-shadow: 0px 0px 10px rgba(0, 255, 255, 0.5);
+			transition: transform 0.3s ease;
+		}
+
+		.account-image img:hover {
+			transform: scale(1.1);
+		}
+
+		.logout-button {
+			background-color: black;
+			color: white;
+			font-size: 1.5rem;
+			padding: 8px 16px;
+			border-radius: 5px;
+			text-decoration: none;
+			box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+			transition: all 0.3s;
+			white-space: nowrap; /* Prevents text wrapping */
+		}
+
+		.logout-button:hover {
+			background-color: white;
+			color: black;
+			cursor: pointer;
+		}
+
+/* Responsive adjustments */
+
 
 		.search-wrapper {
 			display: flex;
@@ -374,6 +504,150 @@
 			.scrollbar-thumb:active {
 				cursor: pointer;
 			}
+
+		
+
+		.editable-field {
+			display: flex;
+			align-items: center;
+			margin: 15px 0;
+			padding-bottom: 10px;
+			border-bottom: 1px solid #eee;
+		}
+
+			.editable-field label {
+				font-weight: bold;
+				width: 80px;
+				color: black;
+			}
+
+		.display-value {
+			flex-grow: 1;
+			padding: 5px 10px;
+		}
+
+		.edit-input {
+			flex-grow: 1;
+			padding: 5px 10px;
+			border: 1px solid #ddd;
+			border-radius: 4px;
+			display: none;
+		}
+
+		.edit-btn {
+			color: #bbbaba;
+			cursor: pointer;
+			font-weight: bold;
+			text-align: left;
+		}
+
+			.edit-btn:hover {
+				color: #3d3d3d;
+			}
+
+		.save-btn {
+			background-color: black;
+			color: white;
+			width: 95%;
+			border: none;
+			font-size: 1.05rem;
+			padding: 10px 20px;
+			border-radius: 5px;
+			cursor: pointer;
+			margin-top: 10%;
+			display: none;
+			box-shadow: 0 0 15px #3e3f3f;
+		}
+
+			.save-btn:hover {
+				background-color: white;
+				color: black;
+			}
+
+		.password-form .form-group {
+			margin-bottom: 15px;
+		}
+
+		.password-form label {
+			display: block;
+			margin-bottom: 5px;
+			color: black;
+		}
+
+		.password-form input {
+			width: 100%;
+			padding: 8px;
+			border: 1px solid #ddd;
+			border-radius: 4px;
+		}
+
+		/* Add to your existing styles */
+		.edit-input {
+			padding: 5px;
+			border: 1px solid #ccc;
+			border-radius: 4px;
+			width: 70%;
+		}
+
+		
+
+		.password-form input {
+			width: 100%;
+			padding: 8px;
+			margin: 5px 0;
+			border: 1px solid #ccc;
+			border-radius: 4px;
+		}
+
+		/* Change Password Modal Specific Styles */
+		#changePasswordModal .modal-content {
+			width: 400px; /* Smaller width */
+			max-height: 400px; /* Smaller height */
+			padding: 20px;
+		}
+
+		#changePasswordModal .password-form {
+			margin-bottom: 20px;
+		}
+
+		#submitPasswordChange {
+			display: block;
+			width: 100%;
+			margin-top: 15px;
+			font-size: 1.05rem;
+			padding: 10px;
+			background-color: black;
+			color: white;
+			border: none;
+			border-radius: 4px;
+			cursor: pointer;
+			transition: background-color 0.3s;
+		}
+
+			#submitPasswordChange:hover {
+				background-color: white;
+				color: black;
+			}
+
+		.form-control {
+			width: 100%;
+			padding: 8px 12px;
+			margin: 8px 0;
+			border: 1px solid #ddd;
+			border-radius: 4px;
+			box-sizing: border-box;
+		}
+
+		.form-group {
+			margin-bottom: 15px;
+		}
+
+			.form-group label {
+				display: block;
+				margin-bottom: 5px;
+				font-weight: bold;
+				color: black;
+			}
 	</style>
 
 </head>
@@ -384,12 +658,18 @@
 		var videoList = Model.GetAllVideoId();
 		var serializedVideoList = Html.Raw(Json.Serialize(videoList));
 		var rand = new Random();
-		var randomVideoId = videoList[rand.Next(videoList.Count)];
+		string? randomVideoId = null;
+		
+		
 	}
 
 	@if (videoList.Any())
 	{
-		// Extract the video ID from the YouTube URL
+		
+		randomVideoId = videoList[rand.Next(videoList.Count)];		
+
+
+
 		<div class="video-container">
 
 			<iframe class="background-video"
@@ -406,13 +686,123 @@
 
 
 
-	<a href="/GoogleAuth/Logout" class="logout-button">Log out</a>
+	<div class="account-controls">
+		<a href="/GoogleAuth/Logout" class="logout-button">Log out</a>
+		<button class="account-image">
+			<img src="~/Images/UserAccountImage.png" alt="account">
+		</button>
+	</div>
 
 	<a href="/UserPage/UserHomePage">
 		<img class="logo-video" src="~/Videos/Logo.gif" alt="Logo">
 	</a>
 
-	
+	<!-- Account Modal -->
+	<div id="accountModal" class="account-modal">
+		<form method="post" asp-page-handler="Update">
+			@Html.AntiForgeryToken()			
+			<div class="modal-content">
+				<div class="modal-header">
+					<h2>Account Details</h2>
+					<button class="close-modal">&times;</button>
+				</div>
+
+				<div class="user-info">
+					<!-- Editable Name Field -->
+					<div class="editable-field">
+						<label>Name:</label>
+						<span class="display-value" id="nameDisplay">@User.Identity?.Name</span>
+						<input type="text" class="edit-input" id="nameInput" style="display:none;">
+						<button class="edit-btn" onclick="enableEdit('name')">Edit</button>
+					</div>
+
+					<!-- Editable Email Field -->
+					<div class="editable-field">
+						<label>Email:</label>
+						<span class="display-value" id="emailDisplay">@User.FindFirst(ClaimTypes.Email)?.Value</span>
+						<input type="email" class="edit-input" id="emailInput" style="display:none;">
+						<button class="edit-btn" onclick="enableEdit('email')">Edit</button>
+					</div>
+
+					<!-- Password Field (only for local accounts) -->
+					<div class="editable-field" id="passwordField" style="display:none;">
+						<label>Password:</label>
+						<span class="display-value">••••••••••••</span>
+						<button class="edit-btn" onclick="showChangePasswordModal()">Edit</button>
+					</div>
+
+					<button id="viewTransactions" class="modal-button">View Transactions</button>
+
+					<!-- Save Button (hidden by default) -->
+					<button id="saveChangesBtn" class="save-btn" style="display:none;">
+						<b>Save Changes</b>
+					</button>
+				</div>
+			</div>
+		</form>
+	</div>
+
+	<!-- Change Password Modal -->
+	<div id="changePasswordModal" class="modal">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h2>Change Password</h2>
+				<button class="close-modal">&times;</button>
+			</div>
+			<div class="password-form">
+				<div class="form-group">
+					<label>Current Password:</label>
+					<input type="password" id="currentPassword" class="form-control">
+				</div>
+				<div class="form-group">
+					<label>New Password:</label>
+					<input type="password" id="newPassword" class="form-control">
+				</div>
+				<div class="form-group">
+					<label>Confirm New Password:</label>
+					<input type="password" id="confirmPassword" class="form-control">
+				</div>
+				<button id="submitPasswordChange" class="save-btn">
+					<b>Update Password</b>
+				</button>
+			</div>
+		</div>
+	</div>
+
+				
+
+	<!-- Transactions Modal -->
+	<div id="transactionsModal" class="modal">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h2>Purchase History</h2>
+				<button class="close-modal">&times;</button>
+			</div>
+			<div id="transactionsContent">
+				<table class="transactions-table">
+					<thead>
+						<tr>
+							<th>Title</th>
+							<th>Purchase Date</th>
+							<th>Activation Code</th>
+							<th>Transaction Hash</th>
+						</tr>
+					</thead>
+					<tbody>
+						@foreach (var game in Model.purchaseHistory)
+						{
+							<tr>
+								<td>@game.GameTitle</td>
+								<td>@game.PurchaseDate</td>
+								<td>@game.ActivationCode</td>
+								<td>@game.TransactionHash</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
 
 	<div class="overlay">
 		<!-- Vertical container for the entire catalog -->
@@ -590,6 +980,51 @@
 			});
 		});
 
+
+		// Account Modal Functionality
+		document.addEventListener('DOMContentLoaded', function () {
+			const accountImage = document.querySelector('.account-image');
+			const accountModal = document.getElementById('accountModal');
+			const transactionsModal = document.getElementById('transactionsModal');
+			const closeButtons = document.querySelectorAll('.close-modal');
+			const viewTransactionsBtn = document.getElementById('viewTransactions');
+			const changePassworModal = document.getElementById('changePasswordModal');
+
+
+
+			// Open account modal when clicking account image
+			accountImage.addEventListener('click', function () {
+				accountModal.style.display = 'flex';
+			});
+
+			// Open transactions modal from account modal
+			viewTransactionsBtn.addEventListener('click', function () {
+				event.preventDefault();
+				accountModal.style.display = 'none';
+				transactionsModal.style.display = 'flex';
+			});
+
+			// Close modals when clicking close button or outside content
+			closeButtons.forEach(button => {	
+				button.addEventListener('click', function () {
+					event.preventDefault();
+					accountModal.style.display = 'none';
+					transactionsModal.style.display = 'none';
+					changePasswordModal.style.display = 'none';
+				});
+			});
+
+			window.addEventListener('click', function (event) {
+				if (event.target === accountModal) {
+					accountModal.style.display = 'none';
+				}
+				if (event.target === transactionsModal) {
+					transactionsModal.style.display = 'none';
+				}
+			});
+		});
+
+
 		// Horizontal scroll for individual game containers (as before)
 		function scrollGames(categoryId, direction) {
 			const container = document.getElementById(categoryId);
@@ -676,6 +1111,177 @@
 		// Initialize on load
 		window.addEventListener('load', updateThumbPosition);
 		window.addEventListener('resize', updateThumbPosition);
+
+
+
+
+
+
+		// Track changes and original values
+		let hasChanges = false;
+		let originalValues = {};
+
+		// Enable edit mode for a field
+		function enableEdit(field) {
+			event.preventDefault();
+			const display = document.getElementById(`${field}Display`);
+			const input = document.getElementById(`${field}Input`);
+
+			// Store original value if first edit
+			if (!originalValues[field]) {
+				originalValues[field] = display.textContent;
+			}
+
+			// Switch to edit mode
+			display.style.display = 'none';
+			input.style.display = 'block';
+			input.value = display.textContent;
+			input.focus();
+
+			// Show save button
+			hasChanges = true;
+			document.getElementById('saveChangesBtn').style.display = 'block';
+		}
+
+		// Show password change modal
+		function showChangePasswordModal() {
+			event.preventDefault();
+			document.getElementById('accountModal').style.display = 'none';
+			document.getElementById('changePasswordModal').style.display = 'flex';
+		}
+
+		// Save all changes via AJAX
+		async function saveChanges() {
+			event.preventDefault();
+			const userId = @User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+			const userDto = {
+				UserId: parseInt(userId),
+				Name: document.getElementById('nameInput').style.display !== 'none' ?
+					document.getElementById('nameInput').value :
+					document.getElementById('nameDisplay').textContent,
+				Email: document.getElementById('emailInput').style.display !== 'none' ?
+					document.getElementById('emailInput').value :
+					document.getElementById('emailDisplay').textContent
+				
+			};
+
+			try {
+				const response = await fetch('?handler=Update', {
+					method: 'POST',
+					headers: {
+						'Content-Type': 'application/json',
+						'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+					},
+					body: JSON.stringify(userDto)
+				});
+
+				if (!response.ok) { 
+					const errorData = await response.json();
+					throw new Error('Network response was not ok');
+				} 
+
+				const data = await response.json();
+				if (data.success) {
+					// Update display values
+
+
+					if (userDto.Name !== document.getElementById('nameDisplay').textContent) {
+						document.getElementById('nameDisplay').textContent = userDto.Name;
+						document.getElementById('nameDisplay').style.display = 'block';
+						document.getElementById('nameInput').style.display = 'none';
+					}
+
+					if (userDto.Email !== document.getElementById('emailDisplay').textContent) {
+						document.getElementById('emailDisplay').textContent = userDto.Email;
+						document.getElementById('emailDisplay').style.display = 'block';
+						document.getElementById('emailInput').style.display = 'none';
+					}
+
+					// Hide save button and reset changes
+					hasChanges = false;
+					document.getElementById('saveChangesBtn').style.display = 'none';
+					originalValues = {};
+
+					alert('Changes saved successfully!');
+				} else {
+					alert(data.message || 'Failed to save changes');
+				}
+			} catch (error) {
+				console.error('Error:', error);
+				alert('An error occurred while saving changes');
+			}
+		}
+
+		// Password change handler
+		document.getElementById('submitPasswordChange').addEventListener('click', async function () {
+			event.preventDefault();
+			const userId = @User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+			const currentPassword = document.getElementById('currentPassword').value;
+			const newPassword = document.getElementById('newPassword').value;
+			const confirmPassword = document.getElementById('confirmPassword').value;
+
+			if (newPassword !== confirmPassword) {
+				alert("New passwords don't match!");
+				return;
+			}
+
+			try {
+				const response = await fetch('?handler=ChangePassword', {
+					method: 'POST',
+					headers: {
+						'Content-Type': 'application/json',
+						'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+					},
+					body: JSON.stringify({
+						UserId: parseInt(userId),
+						CurrentPassword: currentPassword,
+						NewPassword: newPassword
+					})
+				});
+
+				if (!response.ok) throw new Error('Network response was not ok');
+
+				const data = await response.json();
+				if (data.success) {
+					alert("Password changed successfully!");
+					document.getElementById('changePasswordModal').style.display = 'none';
+					document.getElementById('accountModal').style.display = 'flex';
+					// Clear password fields
+					document.getElementById('currentPassword').value = '';
+					document.getElementById('newPassword').value = '';
+					document.getElementById('confirmPassword').value = '';
+				} else {
+					alert(data.message || "Password change failed");
+				}
+			} catch (error) {
+				console.error('Error:', error);
+				alert('An error occurred while changing password');
+			}
+		});
+
+		// Initialize modal when account image is clicked
+		document.querySelector('.account-image').addEventListener('click', async function () {
+			// Load user data
+			try {
+				const response = await fetch('?handler=AccountDetails');
+				if (!response.ok) throw new Error('Network response was not ok');
+
+				const data = await response.json();
+				if (data) {
+					// Show password field only for local accounts
+					document.getElementById('passwordField').style.display = 
+    data.IsGoogleUser ? 'none' : 'flex';
+
+					// Set up save button handler
+					document.getElementById('saveChangesBtn').addEventListener('click', saveChanges);
+				}
+			} catch (error) {
+				console.error('Error loading account details:', error);
+			}
+		});
+
+
+				
 
 
 		@section Scripts {

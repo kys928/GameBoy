@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "yCCPqf7LSZNL28bx9Q2goAdBThL5YELAlk+MlAYg4d8=",
+  "Hash": "kW4I1AgJJDzRmSxQuUJrrQKuhJ9GS0uUlfP9wWzRQsA=",
   "Source": "Website.PL",
   "BasePath": "_content/Website.PL",
   "Mode": "Default",
@@ -566,6 +566,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\Images\\Terraria.jpg"
+    },
+    {
+      "Identity": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\wwwroot\\Images\\UserAccountImage.png",
+      "SourceId": "Website.PL",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\wwwroot\\",
+      "BasePath": "_content/Website.PL",
+      "RelativePath": "Images/UserAccountImage.png",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Images\\UserAccountImage.png"
     },
     {
       "Identity": "C:\\Users\\adm\\source\\repos\\Website\\Website.PL\\wwwroot\\Images\\Witcher3.jpg",
