@@ -2,7 +2,7 @@
 using Nethereum.Contracts;
 using System.Numerics;
 
-[Function("games", typeof(GameDTO))]
+[Function("games", typeof(GameNFTDTO))]
 public class GamesFunction : FunctionMessage
 {
     [Parameter("uint256", "gameId", 1)]

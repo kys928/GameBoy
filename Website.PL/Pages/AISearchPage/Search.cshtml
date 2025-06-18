@@ -1,336 +1,415 @@
 ﻿@page
-@model Website.PL.Pages.AISearchPage.Search.InferenceModel
+@using System.Security.Claims
+@model Website.PL.Pages.AISearchPage.InferenceModel
 @{
-	ViewData["Title"] = "Game Image Recognition AI";
+    ViewData["Title"] = "Game Image Recognition AI";
 }
 
-<div class="ai-container">
-	<h2 class="ai-title">🤖AI Game Identifier</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <title>@ViewData["Title"]</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+        }
 
-	<p class="ai-intro">Hello, gamer. I am your intelligent assistant. Upload a screenshot, and I’ll analyze it and try to identify the game for you.</p>
+        .ai-container {
+            background: #ffffff;
+            border: 1px solid #1a1a1a;
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+            animation: fadeIn 0.8s ease-in-out;
+        }
 
-	<hr class="new">
-	@Html.AntiForgeryToken();
-	<form method="post" enctype="multipart/form-data" class="ai-form" id="uploadForm">
-		<label for="fileInput" class="drop-zone" id="dropZone">
-			<span id="dropZoneText">📁 Drag & drop an image here or click to upload</span>
-			<input asp-for="UploadedImage" name="uploadedImage" id="fileInput" class="hidden-file" accept="image/*" onchange="previewImage(event); clearResults()" />
-		</label>
+        .ai-title {
+            font-size: 2rem;
+            color: #1a1a1a;
+            margin: 0;
+        }
 
-		<img id="imagePreview" class="ai-preview" style="display: none;" />
-		<button type="submit" class="ai-button">⚡ Find My Game</button>
-	</form>
+        .ai-intro {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: #1a1a1a;
+        }
 
+        .new {
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, black, transparent);
+            margin: 10px 0;
+            width: 100%;
+        }
 
-	<div id="spinner" style="display: none; text-align:center; margin-top: 1rem;">
-		<span class="loader"></span>
-		<p>Analyzing image...</p>
-	</div>
+        .ai-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
 
-	<div id="results">
+        .ai-input {
+            padding: 0.6rem;
+            border: 1px solid #ccc;
+            background: #fff;
+            color: #333;
+            border-radius: 8px;
+            cursor: pointer;
+        }
 
-		@if (Model.PrimaryPrediction != null || Model.FallbackPredictions.Any())
-		{
-			<h3 class="ai-results-title">🧐My Analysis:</h3>
+        .ai-button {
+            background-color: #1a1a1a;
+            color: #fff;
+            font-weight: bold;
+            padding: 0.7rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 0 15px #3e3f3f;
+        }
 
-			@if (Model.PrimaryPrediction != null)
-			{
-				<p class="ai-note">I think this image is from <strong>@Model.PrimaryPrediction.Title</strong>.</p>
-			}
-			else if (Model.FallbackPredictions.Any())
-			{
-				<p class="ai-note">I wasn’t completely sure about the exact game, but here are some games that look very similar:</p>
-			}
-		}
+            .ai-button:hover {
+                background-color: #ffff;
+                transform: scale(1.05);
+                color: #1a1a1a;
+            }
 
-		@if (Model.PrimaryPrediction != null)
-		{
-			<div class="ai-results" style="color: cyan;">
-					<div class="game-image-card">
-						<a href="/GamePage/Games/@Model.PrimaryPrediction.Id">
-							<img src="@Model.PrimaryPrediction.Image" alt=@Model.PrimaryPrediction.Title style="width: 100%; height: auto; object-fit: cover;" />
-							<p class="game-title">@Model.PrimaryPrediction.Title</p>
-						</a>
-					</div>
-			
-			</div>
-		}
-		else if (Model.FallbackPredictions.Any())
-		{
-			<div class="topK">
-			
-				@foreach (var game in Model.FallbackPredictions)
-				{
-					<div class="game-image-card">
-						<a href="/GamePage/Games/@game.Id">
-							<img src="@game.Image" alt=@game.Title style="width: 100%; height: auto; object-fit: cover;" />
-							<p class="game-title">@game.Title</p>
-						</a>
-					</div>
-				}
+        .ai-preview {
+            margin-top: 1rem;
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 12px;
+            border: 2px solid #ccc;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+        }
 
-			</div>
-		}
+        .ai-results {
+            background-color: #f9f9f9;
+            border-left: 4px solid #1a1a1a;
+            border-right: 4px solid #1a1a1a;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
 
-		@if (Model.HasError)
-		{
-			<div class="ai-results" style="color: darkred;">
-				<p class="ai-note">😔 Sorry, I couldn't recognize this game. Try a different image.</p>
-			</div>
-		}
-	</div>
-</div>
+        .ai-results-title {
+            font-size: 1.4rem;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+        }
 
-<script>
-	function previewImage(event) {
-		const input = event.target;
-		const preview = document.getElementById('imagePreview');
-		const file = input.files[0];
+        .ai-primary {
+            font-size: 1.2rem;
+            color: #222;
+            margin-bottom: 1rem;
+        }
 
-		if (file) {
-			const reader = new FileReader();
-			reader.onload = function (e) {
-				preview.src = e.target.result;
-				preview.style.display = "block";
-				preview.style.maxHeight = "300px";
-			};
-			reader.readAsDataURL(file);
-		}
-	}
+        .ai-note {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 5%;
+        }
 
-	document.querySelector(".ai-form").addEventListener("submit", function () {
-		document.getElementById("spinner").style.display = "block";
-	});
+        .ai-list {
+            list-style-type: square;
+            padding-left: 1.5rem;
+            color: #333;
+        }
 
+        .loader {
+            border: 6px solid #ddd;
+            border-top: 6px solid #1976d2;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
 
-	const dropZone = document.getElementById('dropZone');
-	const fileInput = document.getElementById('fileInput');
+        .drop-zone {
+            border: 2px dashed #1a1a1a;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            background-color: #f0f0f0;
+            color: #444;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s, border 0.3s;
+            position: relative;
+        }
 
+            .drop-zone:hover {
+                background-color: #e0e0e0;
+                border-color: #1a1a1a;
+            }
 
+        .hidden-file {
+            display: none;
+        }
 
-	dropZone.addEventListener('dragover', (e) => {
-		e.preventDefault();
-		dropZone.classList.add('dragover');
-	});
+        .drop-zone.dragover {
+            background-color: #d0f0ff;
+            border-color: #1976d2;
+        }
 
-	dropZone.addEventListener('dragleave', () => {
-		dropZone.classList.remove('dragover');
-	});
+        .topK {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
 
-	dropZone.addEventListener('drop', (e) => {
-		e.preventDefault();
-		dropZone.classList.remove('dragover');
-		if (e.dataTransfer.files.length > 0) {
-			fileInput.files = e.dataTransfer.files;
-			previewImage({ target: fileInput });
-		}
-	});
+        .game-image-card {
+            width: 19%;
+            border: 1px solid #1a1a1a;
+            border-radius: 8%;
+            overflow: hidden;
+            background-color: #1a1a1a;
+            box-shadow: 0 0 15px rgb(0 0 0);
+            transition: transform 0.3s ease-in-out;
+        }
 
-	function clearResults() {
-		const resultContainer = document.getElementById('results');
-		if (resultContainer) {
-			resultContainer.innerHTML = '';
-		}
-	}
-</script>
-<style>
-	body {
-		background-color: #1a1a1a;
-		color: #ffffff;
-		font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-		margin: 0;
-		padding: 2rem;
-		display: flex;
-		justify-content: center;
-	}
+        .game-image-card:hover {
+            transform: scale(1.1);
+        }
 
-	.ai-container {
-		background: #ffffff;
-		border: 1px solid #1a1a1a;
-		border-radius: 16px;
-		padding: 2rem;
-		max-width: 700px;
-		width: 100%;
-		box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
-		animation: fadeIn 0.8s ease-in-out;
-	}
+        .game-image-card a {
+            text-decoration: none;
+        }
 
-	.ai-title {
-		font-size: 2rem;
-		color: #1a1a1a;
-		margin-bottom: 1rem;
-	}
+        .game-thumbnail {
+            width: 100%;
+            display: block;
+            border-radius: 8px;
+        }
 
-	.ai-intro {
-		font-size: 1.1rem;
-		margin-bottom: 1.5rem;
-		color: #1a1a1a;
-	}
+        .hidden {
+            display: none;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+        }
 
-	.new {
-		border: none;
-		height: 2px;
-		background: linear-gradient(to right, black, transparent);
-		margin: 10px 0;
-		width: 100%;
-	}
+        .game-title {
+            background: #1a1a1a;
+            color: #ffffff;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            padding-left: 5%;
+        }
 
-	.ai-form {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-		margin-bottom: 2rem;
-	}
+        .modal {
+            position: relative;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
 
-	.ai-input {
-		padding: 0.6rem;
-		border: 1px solid #ccc;
-		background: #fff;
-		color: #333;
-		border-radius: 8px;
-		cursor: pointer;
-	}
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+        }
 
-	.ai-button {
-		background-color: #1a1a1a;
-		color: #fff;
-		font-weight: bold;
-		padding: 0.7rem;
-		border: none;
-		border-radius: 8px;
-		cursor: pointer;
-		transition: background-color 0.3s, transform 0.2s;
-		box-shadow: 0 0 15px #3e3f3f;
-	}
+        .prediction-confirmation {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1rem;
+        }
 
-		.ai-button:hover {
-			background-color: #ffff;
-			transform: scale(1.05);
-			color: #1a1a1a;
-		}
+        .welcome-exit {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            position: relative;
+        }
 
-	.ai-preview {
-		margin-top: 1rem;
-		max-width: 100%;
-		max-height: 300px;
-		border-radius: 12px;
-		border: 2px solid #ccc;
-		box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
-	}
+        .close-modal {
+            background: none;
+            border: none;
+            color: #bbbbbb;
+            font-size: 2rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
 
-	.ai-results {
-		background-color: #f9f9f9;
-		border-left: 4px solid #1a1a1a;
-		border-right: 4px solid #1a1a1a;
-		padding: 1.5rem;
-		border-radius: 10px;
-		margin-top: 2rem;
-	}
+            .close-modal:hover {
+                color: #1e1e1e;
+            }
+    </style>
+</head>
+<body>
+ 
 
-	.ai-results-title {
-		font-size: 1.4rem;
-		color: #1a1a1a;
-		margin-bottom: 1rem;
-	}
+    <div class="ai-container">
+        <div class="welcome-exit">
+            <h2 class="ai-title">🤖AI Game Identifier</h2>
+            <a href="/UserPage/UserHomePage" class="close-modal">&times;</a>
+        </div>
+        <p class="ai-intro">Hello, gamer. I am your intelligent assistant. Upload a screenshot, and I'll analyze it and try to identify the game for you.</p>
 
-	.ai-primary {
-		font-size: 1.2rem;
-		color: #222;
-		margin-bottom: 1rem;
-	}
+        <hr class="new">
+        <form method="post" enctype="multipart/form-data" class="ai-form" id="uploadForm">
+            @Html.AntiForgeryToken()
+            <div class="drop-zone" id="dropZone">
+                <span>📁 Drag & drop an image here or click to upload</span>
+                <input type="file" id="fileInput" name="UploadedImage" class="hidden-file" accept="image/*" />
+            </div>
+            <img id="imagePreview" class="ai-preview" style="display: none;" />
+            <button type="submit" class="ai-button">⚡ Find My Game</button>
+        </form>
 
-	.ai-note {
-		font-size: 0.9rem;
-		color: #777;
-		margin-bottom: 5%;
-	}
+        <div id="spinner" style="display: none; text-align:center; margin-top: 1rem;">
+            <span class="loader"></span>
+            <p>Analyzing image...</p>
+        </div>
 
-	.ai-list {
-		list-style-type: square;
-		padding-left: 1.5rem;
-		color: #333;
-	}
+        <div id="results">
+            @if (Model.PrimaryPrediction != null || Model.FallbackPredictions.Any())
+            {
+                <h3 class="ai-results-title">🧐My Analysis:</h3>
 
-	.loader {
-		border: 6px solid #ddd;
-		border-top: 6px solid #1976d2;
-		border-radius: 50%;
-		width: 40px;
-		height: 40px;
-		animation: spin 1s linear infinite;
-		margin: 0 auto;
-	}
+                @if (Model.PrimaryPrediction != null)
+                {
+                    <p class="ai-note">I think this image is from <strong>@Model.PrimaryPrediction.Title</strong>.</p>
+                }
+                else if (Model.FallbackPredictions.Any())
+                {
+                    <p class="ai-note">I wasn't completely sure about the exact game, but here are some games that look very similar:</p>
+                }
+            }
 
-	.drop-zone {
-		border: 2px dashed #1a1a1a;
-		border-radius: 10px;
-		padding: 2rem;
-		text-align: center;
-		background-color: #f0f0f0;
-		color: #444;
-		font-size: 1rem;
-		cursor: pointer;
-		transition: background-color 0.3s, border 0.3s;
-		position: relative;
-	}
+            @if (Model.PrimaryPrediction != null)
+            {
+                <div class="ai-results" style="color: cyan;">
+                    <div class="game-image-card">
+                        <a href="/GamePage/Games/@Model.PrimaryPrediction.Id">
+                            <img src="@Model.PrimaryPrediction.Image" alt="@Model.PrimaryPrediction.Title" style="width: 100%; height: auto; object-fit: cover;" />
+                            <p class="game-title">@Model.PrimaryPrediction.Title</p>
+                        </a>
+                    </div>
+                </div>
+            }
+            else if (Model.FallbackPredictions.Any())
+            {
+                <div class="topK">
+                    @foreach (var game in Model.FallbackPredictions)
+                    {
+                        <div class="game-image-card">
+                            <a href="/GamePage/Games/@game.Id">
+                                <img src="@game.Image" alt="@game.Title" style="width: 100%; height: auto; object-fit: cover;" />
+                                <p class="game-title">@game.Title</p>
+                            </a>
+                        </div>
+                    }
+                </div>
+            }
 
-		.drop-zone:hover {
-			background-color: #e0e0e0;
-			border-color: #1a1a1a;
-		}
-
-	.hidden-file {
-		display: none;
-	}
-
-	.drop-zone.dragover {
-		background-color: #d0f0ff;
-		border-color: #1976d2;
-	}
-
-	.topK {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 1rem;
-		margin-top: 1rem;
-	}
-
-	.game-image-card {
-		width: 19%;
-		border: 1px solid #1a1a1a;
-		border-radius: 8%;
-		overflow: hidden;
-		background-color: #1a1a1a;
-		box-shadow: 0 0 15px rgb(0 0 0);
-		transition: transform 0.3s ease-in-out;
-	}
-
-	.game-image-card:hover {
-		transform: scale(1.1);
-		trans
-	}
-
-	.game-image-card a {
-		text-decoration: none;
-	}
-
-	.game-thumbnail {
-		width: 100%;
-		display: block;
-		border-radius: 8px;
-	}
+            @if (Model.PrimaryPrediction == null && Model.FallbackPredictions == null)
+            {
+                <div class="ai-results" style="color: darkred;">
+                    <p class="ai-note">😔 Sorry, I couldn't recognize this game. Try a different image.</p>
+                </div>
+            }
+        </div>
+    </div>
 
 
-	.hidden {
-		display: none;
-	}
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const fileInput = document.getElementById('fileInput');
+            const preview = document.getElementById('imagePreview');
+            const dropZone = document.getElementById('dropZone');
+            const form = document.getElementById('uploadForm');
 
-	.game-title {
-		background: #1a1a1a;
-		color: #ffffff;
-		font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-		padding-left: 5%;
-	}
+            // 1. Click handling
+            dropZone.addEventListener('click', function (e) {
+                // If clicking directly on the drop zone (not a child element)
+                if (e.target === this) {
+                    fileInput.click();
+                }
+            });
 
-</style>
+            // 2. File selection handler
+            fileInput.addEventListener('change', function () {
+                if (this.files && this.files[0]) {
+                    const url = URL.createObjectURL(this.files[0]);
+                    preview.src = url;
+                    preview.style.display = "block";
 
+                    // Clean up memory when done
+                    preview.onload = function () {
+                        URL.revokeObjectURL(url);
+                    }
+                }
+            });
+
+
+            form.addEventListener('submit', function (e) {
+                if (!fileInput.files || fileInput.files.length === 0) {
+                    e.preventDefault();
+                    alert("Please select an image first!");
+                    return;
+                }
+                spinner.style.display = "block";
+            });
+
+
+            // 3. Drag and drop handling
+            dropZone.addEventListener('dragover', function (e) {
+                e.preventDefault();
+                this.classList.add('dragover');
+            });
+
+            dropZone.addEventListener('dragleave', function () {
+                this.classList.remove('dragover');
+            });
+
+            dropZone.addEventListener('drop', function (e) {
+                e.preventDefault();
+                this.classList.remove('dragover');
+
+                if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                    fileInput.files = e.dataTransfer.files;
+
+                    // Trigger change event manually
+                    const url = URL.createObjectURL(e.dataTransfer.files[0]);
+                    preview.src = url;
+                    preview.style.display = "block";
+
+                    preview.onload = function () {
+                        URL.revokeObjectURL(url);
+                    }
+                }
+            });
+        });
+        
+    </script>
+ </body>
+</html>

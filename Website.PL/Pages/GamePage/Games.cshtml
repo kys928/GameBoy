@@ -26,6 +26,32 @@
 			z-index: -1;
 		}
 
+		.failback-background {
+			position: fixed;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: 100vw;
+			height: 100vh;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			overflow: hidden;
+			z-index: -1;
+			will-change: transform;
+			background-color: black;
+
+			
+			display: flex;
+			text-align: center;
+			margin: auto;
+			padding: 5%;
+			font-size: 200%;
+			font-family: Press Start 2P, cursive;
+			color: white;
+			text-shadow: 0 0 8px white, 0 0 12px cyan;
+		}
+
 		.background-video {
 			position: absolute;
 			top: 50%;
@@ -520,16 +546,24 @@
 			justify-content: center;
 		}
 
+		.h2 {
+			font-weight: bold;
+			font-size: 1.8rem;
+			box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+		}
 
 	</style>
 
 </head>
 <body>
 
-	@{		
-		string? url = Model.Game?.Movies;
-	
-		string videoId = Model.GetYouTubeVideoId(url);
+	@{
+		string videoId = null;
+		if (!string.IsNullOrEmpty(Model.Game?.Movies))
+		{
+			videoId = Model.Game.Movies;
+			Console.WriteLine($"Video ID for embedding: {videoId}");
+		}
 	}
 
 	@if (!string.IsNullOrEmpty(ViewData["SuccessMessage"] as string))
@@ -539,7 +573,7 @@
 		</div>
 	}
 
-	@if (!string.IsNullOrEmpty(url))
+	@if (!string.IsNullOrEmpty(videoId))
 	{
 		<div class="video-container">
 			<iframe class="background-video"
@@ -551,6 +585,12 @@
 					allowfullscreen>
 			</iframe>
 		</div>
+	}
+	else
+	{
+	 	<div class="failback-background">
+			<h2><b>No video available</b></h2>
+	 	</div>
 	}
 	
 	

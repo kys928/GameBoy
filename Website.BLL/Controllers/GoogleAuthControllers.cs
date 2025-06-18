@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.Google;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using Website.BLL.Managers;
@@ -30,7 +31,29 @@ namespace Website.BLL.Controllers
 		[HttpGet("Logout")]
 		public async Task<IActionResult> Logout()
 		{
+			var sessionIdBefore = HttpContext.Session.Id;
+			var firstLoadValue = HttpContext.Session.GetInt32("FirstLoad");
+
+			Console.WriteLine($"Before logout - Session ID: {sessionIdBefore}");
+			Console.WriteLine($"FirstLoad value before clear: {firstLoadValue}");
+
+			// Clear authentication
 			await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+
+			// Clear session data
+			HttpContext.Session.Clear();
+
+			// Expire the session cookie
+			Response.Cookies.Delete(".AspNetCore.Session", new CookieOptions
+			{
+				Secure = true,
+				HttpOnly = true,
+				SameSite = SameSiteMode.Lax
+			});
+			TempData.Clear();
+			Console.WriteLine($"FirstLoad value after clear: {firstLoadValue}");
+			Console.WriteLine("Successfully logged out and cleared session");
+
 			return RedirectToPage("/HomePage/HomePage");
 		}
 

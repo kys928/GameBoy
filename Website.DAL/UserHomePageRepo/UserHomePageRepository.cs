@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Website.DAL.DataModel;
 using Website.DAL.Models;
 using Website.DAL.MyDbContexts;
 using Website.DAL.UserHomePageRepo;
@@ -18,6 +19,14 @@ public class UserHomePageRepository : IUserHomePageRepository
 		return user ?? throw new KeyNotFoundException("User not found");
 	}
 
+	public async Task<List<Games>> GetGamesByIdsAsync(IEnumerable<int> gameIds)
+	{
+		return await _context.Games
+			.Where(g => gameIds.Contains(g.GameID))
+			.ToListAsync();
+	}
+
+
 	public async Task UpdateUserAsync(User user)
 	{
 		var existingUser = await _context.Users.FindAsync(user.Id);
@@ -26,7 +35,7 @@ public class UserHomePageRepository : IUserHomePageRepository
 			throw new Exception("User not found");
 		}
 
-		// Only update properties that have new values
+
 		if (!string.IsNullOrEmpty(user.Name))
 		{
 			existingUser.Name = user.Name;
@@ -44,6 +53,12 @@ public class UserHomePageRepository : IUserHomePageRepository
 			!string.IsNullOrEmpty(user.Email);
 
 		await _context.SaveChangesAsync();
+	}
+
+
+	public async Task<Games> GetGameByIdAsync(int id)
+	{
+		return await _context.Games.Where(g => g.GameID == id).FirstOrDefaultAsync();
 	}
 
 	public async Task<User> GetUserPasswordAsync(int userId)
@@ -68,4 +83,67 @@ public class UserHomePageRepository : IUserHomePageRepository
 		return true;
 	}
 
+	public async Task<List<GameWithTitle>> GetSearchedGames()
+	{
+		var games = await _context.Games
+			.Where(g => g.Rating != null && !string.IsNullOrEmpty(g.Image))
+			.Select(g => new GameWithTitle
+			{
+				Id = g.GameID,
+				Image = g.Image,
+				Title = g.Title,
+
+			})
+			.ToListAsync();
+
+		Console.WriteLine($"Found {games.Count} games.");  // Debug output
+		return games;
+	}
+
+	public async Task<List<string>> GetGameMoviesAsync()
+	{
+		try
+		{
+			var movies = await _context.Games
+				.Where(g => !string.IsNullOrEmpty(g.Movies))
+				.Select(g => g.Movies)
+				.ToListAsync();
+
+			if (movies == null || !movies.Any())
+			{
+				return GetDefaultTrailers();
+			}
+
+			// Process the movie URLs
+			var splitMovies = movies
+				.SelectMany(movieString => movieString.Split(
+					new[] { '\n', '\r' },
+					StringSplitOptions.RemoveEmptyEntries)
+				)
+				.Select(url => url.Trim())
+				.Where(url => !string.IsNullOrEmpty(url) && IsValidVideoUrl(url))
+				.ToList();
+
+			return splitMovies.Any() ? splitMovies : GetDefaultTrailers();
+		}
+		catch (Exception ex)
+		{
+			// Log the error
+			Console.WriteLine($"Error fetching trailers: {ex.Message}");
+			return GetDefaultTrailers();
+		}
+	}
+
+	private List<string> GetDefaultTrailers()
+	{
+		return new List<string>
+			{
+				"/Videos/ForHonor.mp4"
+			};
+	}
+
+	private bool IsValidVideoUrl(string url)
+	{
+		return url.StartsWith("http") || url.StartsWith("/Videos/");
+	}
 }

@@ -1,4 +1,5 @@
-﻿using Website.DAL.Models;
+﻿using Website.DAL.DataModel;
+using Website.DAL.Models;
 
 namespace Website.DAL.UserHomePageRepo
 {
@@ -10,8 +11,9 @@ namespace Website.DAL.UserHomePageRepo
 		Task<User> GetUserPasswordAsync(int userId);
 		Task<bool> UpdateUserPasswordAsync(int userId, string newPasswordHash);
 
-
-
+		Task<List<GameWithTitle>> GetSearchedGames();
+		Task<List<string>> GetGameMoviesAsync();
+		Task<List<Games>> GetGamesByIdsAsync(IEnumerable<int> gameIds);
 	}
 
 }

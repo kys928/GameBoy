@@ -5,9 +5,11 @@ using Website.BLL.Managers;
 using Website.BLL.Models;
 using Website.BLL.Services.Genre;
 using Website.BLL.Services.Homepage;
-using Website.BLL.Services.Search;
 using Website.BLL.Services.UserPage;
+using Website.BLL.SmartContractService;
+using Website.DAL.AIGameRepo;
 using Website.DAL.DataRepo;
+using Website.DAL.GameRepo;
 using Website.DAL.MyDbContexts;
 using Website.DAL.PurchaseRepo;
 using Website.DAL.UserHomePageRepo;
@@ -32,9 +34,12 @@ builder.Services.AddScoped<IUserHomePageService, UserHomePageService>();
 builder.Services.AddScoped<IUserHomePageRepository, UserHomePageRepository>();
 builder.Services.AddScoped<ByGenreService>();
 builder.Services.AddScoped<GameManager>();
-builder.Services.AddScoped<AIGameManager>();
-builder.Services.AddScoped<SearchService>();
+builder.Services.AddScoped<IAIGameManager, AIGameManager>();
+builder.Services.AddScoped<IAIGameRepository, AIGameRepository>();
 builder.Services.AddScoped<IPurchaseRepository, PurchaseRepository>();
+builder.Services.AddScoped<IGameManager, GameManager>();
+builder.Services.AddScoped<IGameRepository, GameRepository>();
+builder.Services.AddScoped<IGameNFTService, GameNFTService>();
 builder.Services.AddBlockchainServices(builder.Configuration);
 builder.Services.Configure<BlockchainSettings>(builder.Configuration.GetSection("Blockchain"));
 builder.Services.AddScoped<IPurchaseService, PurchaseService>();
@@ -79,6 +84,18 @@ builder.Services.AddAuthentication(options =>
 		 return Task.CompletedTask;
 	 };
  });
+
+
+builder.Services.AddSession(options =>
+{
+	options.IdleTimeout = TimeSpan.FromMinutes(20);
+	options.Cookie.HttpOnly = true;
+	options.Cookie.IsEssential = true;
+	options.Cookie.SameSite = SameSiteMode.Lax; // or Strict
+	options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+});
+
+
 builder.Services.AddControllers();
 
 
@@ -89,6 +106,7 @@ builder.Services.AddRazorPages(options =>
 	options.Conventions.AuthorizePage("/GamePage/Games");
 	options.Conventions.AuthorizePage("/GenrePage/ByGenre");
 	options.Conventions.AllowAnonymousToPage("/HomePage/HomePage");
+	options.Conventions.AuthorizePage("/AISearchPage/Search");
 });
 
 
@@ -128,8 +146,9 @@ app.Use(async (context, next) =>
 	await next();
 });
 app.UseStaticFiles();
-
+app.UseCookiePolicy();
 app.UseRouting();
+app.UseSession();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();

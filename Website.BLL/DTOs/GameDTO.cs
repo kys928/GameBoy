@@ -1,15 +1,14 @@
-﻿using Nethereum.ABI.FunctionEncoding.Attributes;
-using System.Numerics;
-
-[FunctionOutput]
-public class GameDTO : IFunctionOutputDTO
+﻿namespace Website.BLL.DTOs
 {
-    [Parameter("string", "uri", 1)]
-    public string Uri { get; set; }
-
-    [Parameter("uint256", "price", 2)]
-    public BigInteger Price { get; set; }
-
-    [Parameter("bool", "exists", 3)]
-    public bool Exists { get; set; }
+	public class GameDTO
+	{
+		public required int GameID { get; set; }
+		public required string Title { get; set; }
+		public string? Reviews { get; set; }
+		public double? Rating { get; set; }
+		public string? Summary { get; set; }
+		public string? Genres { get; set; }
+		public string? Movies { get; set; }
+		public string? Image { get; set; }
+	}
 }

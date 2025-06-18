@@ -35,28 +35,38 @@ namespace Website.BLL.Services.Homepage
 
 		public async Task<List<string>> GetTrailersWithFallbackAsync()
 		{
-			var trailers = await _repository.GetGameMoviesAsync();
-
-			if (trailers == null || !trailers.Any())
-			{
-				return new List<string>
-				{
-					"/Videos/ForHonor.mp4"
-				};
-			}
-
-			return trailers;
+			return await _repository.GetGameMoviesAsync();
 		}
 
 		public string GetYouTubeVideoId(string url)
 		{
-			var match = Regex.Match(url, @"(?:youtube\.com\/(?:.*v=|.*\/v\/|.*embed\/)|youtu\.be\/)([^&\n?#]+)");
+			if (string.IsNullOrWhiteSpace(url))
+			{
+				return string.Empty;
+			}
+
+			// Handle both YouTube URLs and local video paths
+			if (url.StartsWith("/Videos/"))
+			{
+				return Path.GetFileNameWithoutExtension(url);
+			}
+
+			var match = Regex.Match(url,
+				@"(?:youtube\.com\/(?:.*v=|.*\/v\/|.*embed\/)|youtu\.be\/)([^&\n?#]+)");
 			return match.Success ? match.Groups[1].Value : string.Empty;
 		}
 
-		public List<string> ExtractAllYouTubeVideoIds(List<string> trailerUrls)
+		public List<string> ExtractAllYouTubeVideoIds(List<string> trailers)
 		{
-			return trailerUrls.Select(GetYouTubeVideoId).ToList();
+			if (trailers == null || !trailers.Any())
+			{
+				return new List<string> { "ForHonor" }; // Default ID
+			}
+
+			return trailers
+				.Select(GetYouTubeVideoId)
+				.Where(id => !string.IsNullOrEmpty(id))
+				.ToList();
 		}
 
 		public async Task AddUserAsync(User user)

@@ -16,5 +16,7 @@ namespace Website.BLL.Services.UserPage
 		Task<UserDTO> GetUserDetailsAsync(int userId);
 		Task UpdateUserAsync(UserDTO userDto);
 		Task<bool> ChangePasswordAsync(PasswordChangeDTO dto);
+		Task<List<GameWithTitle>> SearchGamesAsync(string searched);
+		Task<List<GameWithTitle>> GetGamesOwnedByUserAsync(int userId);
 	}
 }

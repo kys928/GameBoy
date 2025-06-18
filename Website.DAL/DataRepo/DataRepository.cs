@@ -62,16 +62,16 @@ namespace Website.DAL.DataRepo
 				}).ToListAsync();
 		}
 
-		public async Task<List<SearchedGames>> GetSearchedGames()
+		public async Task<List<GameWithTitle>> GetSearchedGames()
 		{
 			var games = await _context.Games
 				.Where(g => g.Rating != null && !string.IsNullOrEmpty(g.Image))
-				.Select(g => new SearchedGames
+				.Select(g => new GameWithTitle
 				{
 					Id = g.GameID,
 					Image = g.Image,
 					Title = g.Title,
-					Rating = g.Rating,
+
 				})
 				.ToListAsync();
 
@@ -154,13 +154,49 @@ namespace Website.DAL.DataRepo
 
 		public async Task<List<string>> GetGameMoviesAsync()
 		{
-			var movies = await _context.Games.Where(g => !string.IsNullOrEmpty(g.Movies)).Select(g => g.Movies).ToListAsync();
+			try
+			{
+				var movies = await _context.Games
+					.Where(g => !string.IsNullOrEmpty(g.Movies))
+					.Select(g => g.Movies)
+					.ToListAsync();
 
-			// Split the comma-separated URLs into individual lists of URLs
-			var splitMovies = movies
-				.SelectMany(movies => movies.Split(new[] { '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries).Select(url => url.Trim()).Where(url => !string.IsNullOrEmpty(url))).ToList();
+				if (movies == null || !movies.Any())
+				{
+					return GetDefaultTrailers();
+				}
 
-			return splitMovies;
+				// Process the movie URLs
+				var splitMovies = movies
+					.SelectMany(movieString => movieString.Split(
+						new[] { '\n', '\r' },
+						StringSplitOptions.RemoveEmptyEntries)
+					)
+					.Select(url => url.Trim())
+					.Where(url => !string.IsNullOrEmpty(url) && IsValidVideoUrl(url))
+					.ToList();
+
+				return splitMovies.Any() ? splitMovies : GetDefaultTrailers();
+			}
+			catch (Exception ex)
+			{
+				// Log the error
+				Console.WriteLine($"Error fetching trailers: {ex.Message}");
+				return GetDefaultTrailers();
+			}
+		}
+
+		private List<string> GetDefaultTrailers()
+		{
+			return new List<string>
+			{
+				"/Videos/ForHonor.mp4"
+			};
+		}
+
+		private bool IsValidVideoUrl(string url)
+		{
+			return url.StartsWith("http") || url.StartsWith("/Videos/");
 		}
 	}
 }

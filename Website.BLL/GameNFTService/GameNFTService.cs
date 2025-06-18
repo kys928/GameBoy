@@ -13,7 +13,7 @@ namespace Website.BLL.SmartContractService
 	{
 		private readonly Web3 _web3;
 		private readonly string _contractAddress;
-		public GameDTO game;
+		public GameNFTDTO game;
 
 		public GameNFTService(Web3 web3, Account account, IOptions<BlockchainSettings> settings)
 		{
@@ -78,12 +78,12 @@ namespace Website.BLL.SmartContractService
 			return await handler.QueryAsync<BigInteger>(_contractAddress, new NextTokenIdFunction());
 		}
 
-		public async Task<GameDTO> GetGameAsync(BigInteger gameId)
+		public async Task<GameNFTDTO> GetGameAsync(BigInteger gameId)
 		{
 			Console.WriteLine($"GetGameAsync called with gameId: {gameId}");
 			var handler = _web3.Eth.GetContractQueryHandler<GamesFunction>();
 			var query = new GamesFunction { GameId = gameId };
-			var result = await handler.QueryDeserializingToObjectAsync<GameDTO>(query, _contractAddress);
+			var result = await handler.QueryDeserializingToObjectAsync<GameNFTDTO>(query, _contractAddress);
 			Console.WriteLine($"GetGameAsync result: Uri={result?.Uri}, Price={result?.Price}, Exists={result?.Exists}");
 			return result;
 		}

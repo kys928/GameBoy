@@ -162,8 +162,6 @@
 			flex: 0 0 auto;
 			width: 15%;
 			height: 35vh;
-			background: gray;
-			display: flex;
 			align-items: center;
 			justify-content: center;
 			font-weight: bold;
@@ -258,32 +256,17 @@
 			z-index: 10;
 		}
 
-		.login-button {
-			position: absolute;
-			top: 37px;
-			right: 12%;
-			background-color: black;
-			color: white;
-			font-size: 1.5rem;
-			padding: 10px 20px;
-			border-radius: 5px;
-			text-decoration: none;
-			box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
-			transition: background-color 0.3s;
-			margin-right: 3%;
-			z-index: 10;
-		}
-
-			.login-button:hover {
-				background-color: white;
-				color: black;
-				cursor: pointer;
-			}
-
-		.register-button {
+		.auth-buttons {
 			position: absolute;
 			top: 37px;
 			right: 4%;
+			display: flex;
+			gap: 20px; /* Space between buttons */
+			align-items: center;
+			z-index: 10;
+		}
+
+		.login-button, .register-button {
 			background-color: black;
 			color: white;
 			font-size: 1.5rem;
@@ -292,10 +275,10 @@
 			text-decoration: none;
 			box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
 			transition: background-color 0.3s;
-			z-index: 10;
+			margin: 0 !important; /* Remove any existing margins */
 		}
 
-			.register-button:hover {
+			.login-button:hover, .register-button:hover {
 				background-color: white;
 				color: black;
 				cursor: pointer;
@@ -465,6 +448,25 @@
 			.scrollbar-thumb:active {
 				cursor: pointer;
 			}
+
+		.genres-section {
+			width: 100%;
+			display: flex;
+			flex-direction: column;
+			gap: 40px;
+			margin-bottom: 5%;
+		}
+
+		.genre-category {
+			position: relative;
+		}
+
+			.genre-category h2 {
+				margin-bottom: 2%;
+				font-size: 1.8rem;
+				padding: 10px 15px !important;
+				display: inline-block;
+			}
 	</style>
 
 </head>
@@ -485,7 +487,7 @@
 	}
 
 	
-
+	
 	@{
 		var videoList = Model.GetAllVideoId();
 		var serializedVideoList = Html.Raw(Json.Serialize(videoList));
@@ -510,8 +512,10 @@
 
 
 
-	<a class="login-button">Login</a>
-	<a class="register-button">Register</a>
+	<div class="auth-buttons">
+		<a class="login-button">Login</a>
+		<a class="register-button">Register</a>
+	</div>
 
 	<a href="/HomePage/HomePage">
 		<img class="logo-video" src="~/Videos/Logo.gif" alt="Logo">
@@ -575,73 +579,37 @@
 				<div class="intro">
 					<h2><b>Sign Up Now To Discover & Explore The Best Video Games</b></h2>
 				</div>
-				<!-- My Games Category -->
-				<div class="category" id="category-games">
-					<h2>Best Rated</h2>
-					<button class="nav-button prev" onclick="scrollGames('myGames', -1)">&#9665;</button>
-					<div class="games" id="myGames">
-						@foreach (var game in Model.MyGames)
-						{
-							<div class="game">
-								@if (game != null)
-								{
-									@if (User.Identity?.IsAuthenticated ?? false)
-									{
-										
-										<a href="/GamePage/Games/@game.Id">
-											<img src="@game.Image" alt="Game Image" style="width: 100%; height: 100%; object-fit: cover;" />
-										</a>
-									}
-
-									else
-									{
-										<a href="#" onclick="openLoginModal()">
-											<img src="@game.Image" alt="Game Image" style="width: 100%; height: 100%; object-fit: cover;" />
-										</a>
-
-
-									}
-								}
-								else
-								{
-									<span>Game Not Found</span>
-								}
-							</div>
-						}
-					</div>
-					<button class="nav-button next" onclick="scrollGames('myGames', 1)">&#9655;</button>
-				</div>
+				
 
 				<!-- Genres Category -->
-				<div class="category" id="category-genres">
-					<h2>Genres</h2>
-					<button class="nav-button prev" onclick="scrollGames('genres', -1)">&#9665;</button>
-					<div class="games" id="genres">
-						@foreach (var genre in Model.GenreGames)
-						{		
-							<div class="game-container">
-								@if (User.Identity?.IsAuthenticated ?? false)
-								{				
-									<a href="/GenrePage/ByGenre/@genre.Genre">
-										<img src="@genre.Image" alt="Genre Image" class="game-image" />
-										<div class="game-overlay">
-											<span class="game-text">@genre.Genre</span>
-										</div>
-									</a>
-								}
-								else
+				<div class="genres-section">
+					@foreach (var genre in Model.GenreGames)
+					{
+						<div class="genre-category">
+							<h2>@genre.Genre</h2>
+							<button class="nav-button prev" onclick="scrollGames('@($"genre-{genre.Genre.Replace(" ", "-")}")', -1)">&#9665;</button>
+							<div class="games" id="@($"genre-{genre.Genre.Replace(" ", "-")}")">
+								@foreach (var game in genre.Games)
 								{
-									<a href="#" onclick="openLoginModal()">
-										<img src="@genre.Image" alt="Genre Image" class="game-image" />
-										<div class="game-overlay">
-											<span class="game-text">@genre.Genre</span>
-										</div>
-									</a>
+									<div class="game">
+										@if (User.Identity?.IsAuthenticated ?? false)
+										{
+											<a href="/GamePage/Games/@game.Id">
+												<img src="@game.Image" alt="Game Image" style="width: 100%; height: 100%; object-fit: cover;" />
+											</a>
+										}
+										else
+										{
+											<a href="#" onclick="openLoginModal()">
+												<img src="@game.Image" alt="Game Image" style="width: 100%; height: 100%; object-fit: cover;" />
+											</a>
+										}
+									</div>
 								}
 							</div>
-						}
-					</div>
-					<button class="nav-button next" onclick="scrollGames('genres', 1)">&#9655;</button>
+							<button class="nav-button next" onclick="scrollGames('@($"genre-{genre.Genre.Replace(" ", "-")}")', 1)">&#9655;</button>
+						</div>
+					}
 				</div>
 			</div>
 		</div>
@@ -720,6 +688,7 @@
 			let container = document.getElementById(categoryID);
 			let scrollAmount = container.clientWidth * 0.3;
 			function showNextSlide() {
+				if (!container) return;
 				if (container.scrollLeft + container.clientWidth >= container.scrollWidth) {
 					container.scrollTo({ left: 0, behavior: 'smooth' });
 				} else {
@@ -737,8 +706,11 @@
 		}
 
 		document.addEventListener("DOMContentLoaded", function () {
-			autoScroll("myGames");
-			autoScroll("genres");
+			setTimeout(function () {
+				document.querySelectorAll('.genre-category .games').forEach(container => {
+					autoScroll(container.id);
+				});
+			}, 500);
 		});
 
 		// Vertical scroll for the overall catalog

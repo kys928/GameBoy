@@ -164,13 +164,13 @@
 			color: #bbbaba;
 			cursor: pointer;
 			font-size: 1rem;
-			font-weight: bold;		
+			font-weight: bold;
 			width: 100%;
 			text-align: left;
 		}
 
 			.modal-button:hover {
-				color: black;		
+				color: black;
 			}
 
 		/* Transactions Table */
@@ -199,7 +199,7 @@
 			.transactions-table tr:hover {
 				background-color: #f5f5f5;
 			}
-			
+
 
 		.catalog {
 			width: 100%;
@@ -228,16 +228,27 @@
 			display: flex; /* Use flexbox */
 			flex-wrap: wrap; /* Allow wrapping to the next line if necessary */
 			gap: 5%; /* Space between images */
-			
 		}
 
 
-		.game,
+		.game {
+			flex: 0 0 auto;
+			height: 35vh;
+			align-items: center;
+			justify-content: center;
+			font-weight: bold;
+			cursor: pointer;
+			transition: transform 0.3s ease;
+		}
+
+			.game:hover {
+				transform: scale(0.9);
+			}
+
 		.game-container {
 			flex: 0 0 auto;
 			width: 15%;
 			height: 35vh;
-			background: gray;
 			display: flex;
 			align-items: center;
 			justify-content: center;
@@ -246,7 +257,7 @@
 			transition: transform 0.3s ease;
 		}
 
-			.game:hover,
+
 			.game-container:hover {
 				transform: scale(1.1);
 			}
@@ -263,6 +274,19 @@
 			border-radius: 10px;
 		}
 
+		.game-shadow {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 102%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			margin-bottom: 20%;
+			background-color: rgba(0, 0, 0, 0.4);
+		}
+
 		.game-overlay {
 			position: absolute;
 			top: 0;
@@ -272,7 +296,6 @@
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			
 			border-radius: 10%;
 			margin-bottom: 20%;
 		}
@@ -286,7 +309,7 @@
 
 		.nav-button {
 			position: absolute;
-			top: 54%;
+			top: 42%;
 			transform: translateY(-50%);
 			background-color: transparent;
 			color: white;
@@ -342,7 +365,7 @@
 			right: 3%;
 			display: flex;
 			align-items: center;
-			gap: 40px; 
+			gap: 40px;
 			z-index: 10;
 		}
 
@@ -355,17 +378,17 @@
 			background: none;
 		}
 
-		.account-image img {
-			width: 40px; /* Adjust size as needed */
-			height: 40px; /* Adjust size as needed */
-			border-radius: 50%; /* Makes it circular */
-			box-shadow: 0px 0px 10px rgba(0, 255, 255, 0.5);
-			transition: transform 0.3s ease;
-		}
+			.account-image img {
+				width: 40px; /* Adjust size as needed */
+				height: 40px; /* Adjust size as needed */
+				border-radius: 50%; /* Makes it circular */
+				box-shadow: 0px 0px 10px rgba(0, 255, 255, 0.5);
+				transition: transform 0.3s ease;
+			}
 
-		.account-image img:hover {
-			transform: scale(1.1);
-		}
+				.account-image img:hover {
+					transform: scale(1.1);
+				}
 
 		.logout-button {
 			background-color: black;
@@ -379,13 +402,38 @@
 			white-space: nowrap; /* Prevents text wrapping */
 		}
 
-		.logout-button:hover {
-			background-color: white;
-			color: black;
-			cursor: pointer;
+			.logout-button:hover {
+				background-color: white;
+				color: black;
+				cursor: pointer;
+			}
+
+		#dynamic-content-container {
+			width: 100%;
 		}
 
-/* Responsive adjustments */
+		.loading {
+			color: white;
+			text-align: center;
+			padding: 20px;
+			font-size: 1.2rem;
+		}
+
+		.message {
+			color: white;
+			text-align: center;
+			padding: 20px;
+			font-size: 1.5rem;
+		}
+
+		.searched-games {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 2%;
+			padding: 1%;
+		}
+
+			
 
 
 		.search-wrapper {
@@ -398,51 +446,71 @@
 		.search-container {
 			position: relative;
 			width: 80%;
-			padding-right: 3%;
 		}
 
-		.Search-bar {
+		.search-form {
 			position: relative;
+			display: flex;
+			align-items: center;
+		}
+
+
+
+		.Search-bar {
 			width: 100%;
-			padding: 12px 50px 12px 20px;
+			padding: 12px 60px 12px 20px; /* Right padding increased for icons */
 			font-size: 1.2rem;
-			border: black;
+			border: 1px solid black;
 			border-radius: 25px;
 			outline: none;
 			background-color: white;
 			color: black;
 			box-shadow: 0px 0px 10px rgba(0, 255, 255, 0.5);
-			bottom: 250%;
-			right: 2%;
+			flex-grow: 1;
 		}
 
 			.Search-bar::placeholder {
 				color: #aaa;
 			}
 
-		.search-icon {
+		.search-icons {
 			position: absolute;
-			left: 93.5%;
-			transform: translateY(-50%);
-			font-size: 1.5rem;
-			bottom: 225%;		
+			right: 10px;
+			display: flex;
+			gap: 10px;
 		}
 
-		.search-icon:hover {
-			cursor: pointer;
+		.search-icon {
+			position: absolute;
+			right: 40px;
+			top: 50%;
+			transform: translateY(-50%);
+			font-size: 1.5rem;
+			color: #555;
 		}
+
+			.search-icon:hover {
+				cursor: pointer;
+			}
 
 		.image-search {
 			position: absolute;
-			left: 96%;
+			right: 10px;
 			transform: translateY(-50%);
 			font-size: 1.5rem;
+			color: #555;
 			text-decoration: none;
-			bottom: 235%;
 		}
 
-		.image-search:hover {
-			cursor: pointer;
+			.image-search:hover {
+				cursor: pointer;
+			}
+
+		.Search-bar:hover + .search-icon,
+		.Search-bar:hover + .image-search,
+		.Search-bar:focus + .search-icon,
+		.Search-bar:focus + .image-search {
+			color: black;
 		}
 
 		button {
@@ -505,7 +573,7 @@
 				cursor: pointer;
 			}
 
-		
+
 
 		.editable-field {
 			display: flex;
@@ -589,7 +657,7 @@
 			width: 70%;
 		}
 
-		
+
 
 		.password-form input {
 			width: 100%;
@@ -648,10 +716,72 @@
 				font-weight: bold;
 				color: black;
 			}
+
+
+		.welcome-message {
+			position: fixed;
+			top: 20%;
+			left: 50%;
+			transform: translateX(-50%);
+			background-color: white;
+			color: black;
+			padding: 15px 25px;
+			border-radius: 8px;
+			box-shadow: 0 0 15px cyan;
+			z-index: 1010;
+			display: flex;
+			align-items: center;
+			gap: 15px;
+			animation: fadeIn 0.5s ease-out;
+		}
+
+
+
+		.message {
+			width: 100%;
+			text-align: center;
+			font-size: 1.5rem;
+			color: white;
+			padding: 20px;
+		}
+
+		.loading {
+			width: 100%;
+			text-align: center;
+			color: white;
+			font-size: 1.2rem;
+			padding: 20px;
+		}
+
+		.close-welcome {
+			cursor: pointer;
+			font-size: 1.5rem;
+			line-height: 1;
+			transition: color 0.3s;
+		}
+
+			.close-welcome:hover {
+				color: cyan;
+			}
+
+		@@keyframes fadeIn {
+			from {
+				opacity: 0;
+				top: 15%;
+			}
+
+			to {
+				opacity: 1;
+				top: 20%;
+			}
+		}
+
 	</style>
 
 </head>
 <body>
+
+
 
 
 	@{
@@ -659,14 +789,14 @@
 		var serializedVideoList = Html.Raw(Json.Serialize(videoList));
 		var rand = new Random();
 		string? randomVideoId = null;
-		
-		
+
+
 	}
 
 	@if (videoList.Any())
 	{
-		
-		randomVideoId = videoList[rand.Next(videoList.Count)];		
+
+		randomVideoId = videoList[rand.Next(videoList.Count)];
 
 
 
@@ -700,7 +830,7 @@
 	<!-- Account Modal -->
 	<div id="accountModal" class="account-modal">
 		<form method="post" asp-page-handler="Update">
-			@Html.AntiForgeryToken()			
+			@Html.AntiForgeryToken()
 			<div class="modal-content">
 				<div class="modal-header">
 					<h2>Account Details</h2>
@@ -769,7 +899,7 @@
 		</div>
 	</div>
 
-				
+
 
 	<!-- Transactions Modal -->
 	<div id="transactionsModal" class="modal">
@@ -808,60 +938,106 @@
 		<!-- Vertical container for the entire catalog -->
 		<div class="vertical-container" id="scrollable-content">
 			<div class="catalog"></div>
-				<div class="search-wrapper">
-					<div class="search-container">
-						<form method="get" asp-page="/UserHomePage" asp-page-handler="Search">
-							<input type="text" class="Search-bar" id="liveSearch" name="searched" placeholder="Search..." />
-							<div id="search-results" style="margin-top: 20px; color: white;"></div>
-							<button type="submit" class="search-icon">&#x1F50E;</button>
-						</form>
+			<div class="search-wrapper">
+				<div class="search-container">
+
+					<input type="text" class="Search-bar" id="liveSearch" name="searched" placeholder="Search..." />
+					<div class="search-icons">
+						<button type="submit" class="search-icon">&#x1F50E;</button>
 						<a href="/AISearchPage/Search" class="image-search">&#x1F4F7;</a>
 					</div>
 				</div>
-			
+			</div>
 
+			<div id="dynamic-content-container">
 				<div class="searched-games">
-					@if (Model.SearchResults != null && Model.SearchResults.Any())
-					{
-						@foreach (var game in Model.SearchResults)
-						{
-							<div class="searchedGames" data-title="@game.Title">
-								<a href="/GamePage/Games/@game.Id">
-									<img src="@game.Image" style="width: 100%; height: auto; object-fit: cover;" />
-									<p class="game-title">@game.Title</p>
-								</a>
-							</div>
-						}
-					}
-					else if (Model.SearchResults != null)
-					{
-					<p class="message">No games found😔</p>
-					}
-					else
-					{
-					<!-- My Games Category -->
+					<!-- Original content goes here -->
 					<div class="category" id="category-games">
-						<h2>My Games</h2>
-						<button class="nav-button prev" onclick="scrollGames('myGames', -1)">&#9665;</button>
-						<div class="games" id="myGames">
-							@foreach (var game in Model.MyGames)
-							{
-								<div class="game" data-title="@game.Title">
-									@if (game != null)
-									{
-										<a href="/GamePage/Games/@game.Id">
-											<img src="@game.Image" alt="Game Image" style="width: 100%; height: 100%; object-fit: cover;" />
-										</a>
-									}
-									else
-									{
-										<span>Not Found</span>
-									}
-								</div>
-							}
-						</div>
-						<button class="nav-button next" onclick="scrollGames('myGames', 1)">&#9655;</button>
+						<!-- My Games content -->
 					</div>
+					<div class="category" id="category-genres">
+						<!-- Genres content -->
+					</div>
+				</div>
+			</div>
+
+
+			<div class="searched-games">
+				@if (Model.SearchResults != null && Model.SearchResults.Any())
+				{
+					@foreach (var game in Model.SearchResults)
+					{
+						<div class="game" data-title="@game.Title">
+							<a href="/GamePage/Games/@game.Id">
+								<img src="@game.Image" style="width: 100%; height: auto; object-fit: cover;" />
+								<p class="game-title">@game.Title</p>
+							</a>
+						</div>
+					}
+				}
+				else if (Model.SearchResults != null)
+				{
+					<p class="message">No games found😔</p>
+				}
+				else
+				{
+					@if (Model.MyGames != null && Model.MyGames.Any())
+					{
+						
+						<div class="category" id="category-games">
+							<h2>My Games</h2>
+							<button class="nav-button prev" onclick="scrollGames('myGames', -1)">&#9665;</button>
+							<div class="games" id="myGames">
+								@foreach (var game in Model.MyGames)
+								{
+									<div class="game" data-title="@game.Title">
+										@if (game != null)
+										{
+											<a href="/GamePage/Games/@game.Id">
+												<img src="@game.Image" alt="Game Image" style="width: 100%; height: 100%; object-fit: cover;" />
+											</a>
+										}
+										else
+										{
+											<span>Not Found</span>
+										}
+									</div>
+								}
+							</div>
+							<button class="nav-button next" onclick="scrollGames('myGames', 1)">&#9655;</button>
+						</div>
+					}
+
+
+					@if (Model.SearchHistory != null && Model.SearchHistory.Any())
+					{
+
+						<div class="category" id="category-games">
+							<h2>AI Searches</h2>
+							<button class="nav-button prev" onclick="scrollGames('myHistory', -1)">&#9665;</button>
+							<div class="games" id="myGames">
+								@foreach (var game in Model.SearchHistory)
+								{
+									<div class="game" data-title="@game.Title">
+										@if (game != null)
+										{
+											<a href="/GamePage/Games/@game.Id">
+												<img src="@game.Image" alt="Game Image" style="width: 100%; height: 100%; object-fit: cover;" />
+											</a>
+										}
+										else
+										{
+											<span>Not Found</span>
+										}
+									</div>
+								}
+							</div>
+							<button class="nav-button next" onclick="scrollGames('myHistory', 1)">&#9655;</button>
+						</div>
+					}
+
+
+					<!-- My Games Category -->
 
 					<!-- Genres Category -->
 					<div class="category" id="category-genres">
@@ -873,7 +1049,7 @@
 								<div class="game-container">
 									<a href="/GenrePage/ByGenre/@genre.Genre">
 										<img src="@genre.Image" alt="Genre Image" class="game-image" />
-										<div class="game-overlay">
+										<div class="game-shadow">
 											<span class="game-text">@genre.Genre</span>
 										</div>
 									</a>
@@ -882,10 +1058,10 @@
 						</div>
 						<button class="nav-button next" onclick="scrollGames('genres', 1)">&#9655;</button>
 					</div>
-					}
-				</div>		
+				}
 			</div>
 		</div>
+	</div>
 	</div>
 
 	<!-- The vertical scroll button on the far right -->
@@ -962,13 +1138,13 @@
 								const gameDiv = document.createElement('div');
 								gameDiv.classList.add('game-container');
 								gameDiv.innerHTML = `
-									<a href="/GamePage/Games/${item.id}"> 
-										<img class="game-image" src="${item.image}" alt="${item.title}" />
-										<div class="game-overlay">
-											<div class="game-text">${item.title}</div>
-										</div>
-									</a>
-								`;
+											<a href="/GamePage/Games/${item.id}">
+												<img class="game-image" src="${item.image}" alt="${item.title}" />
+												<div class="game-overlay">
+													<div class="game-text">${item.title}</div>
+												</div>
+											</a>
+										`;
 								searchResultsContainer.appendChild(gameDiv);
 							});
 						}
@@ -1005,7 +1181,7 @@
 			});
 
 			// Close modals when clicking close button or outside content
-			closeButtons.forEach(button => {	
+			closeButtons.forEach(button => {
 				button.addEventListener('click', function () {
 					event.preventDefault();
 					accountModal.style.display = 'none';
@@ -1054,7 +1230,12 @@
 		}
 
 		document.addEventListener("DOMContentLoaded", function () {
-			autoScroll("myGames");
+			if (document.getElementById("myGames")) {
+				autoScroll("myGames");
+			}
+			if (document.getElementById("myHistory")) {
+				autoScroll("myHistory");
+			}
 			autoScroll("genres");
 		});
 
@@ -1162,7 +1343,7 @@
 				Email: document.getElementById('emailInput').style.display !== 'none' ?
 					document.getElementById('emailInput').value :
 					document.getElementById('emailDisplay').textContent
-				
+
 			};
 
 			try {
@@ -1175,10 +1356,10 @@
 					body: JSON.stringify(userDto)
 				});
 
-				if (!response.ok) { 
+				if (!response.ok) {
 					const errorData = await response.json();
 					throw new Error('Network response was not ok');
-				} 
+				}
 
 				const data = await response.json();
 				if (data.success) {
@@ -1269,9 +1450,7 @@
 				const data = await response.json();
 				if (data) {
 					// Show password field only for local accounts
-					document.getElementById('passwordField').style.display = 
-    data.IsGoogleUser ? 'none' : 'flex';
-
+					document.getElementById('passwordField').style.display = data.IsGoogleUser ? 'none' : 'flex';
 					// Set up save button handler
 					document.getElementById('saveChangesBtn').addEventListener('click', saveChanges);
 				}
@@ -1281,49 +1460,136 @@
 		});
 
 
-				
 
 
-		@section Scripts {
-			<script src="https:code.jquery.com/jquery-3.6.0.min.js"></script>
-			<script>
-				$(document).ready(function () {
-					$('.Search-bar').on('input', function () {
-						let query = $(this).val();
 
-						if (query.length >= 2) {
-							$.ajax({
-								url: '/api/search', this will be your endpoint
-								method: 'GET',
-								data: { term: query },
-								success: function (data) {
-									$('#search-results').html('');
-									if (data.length === 0) {
-										$('#search-results').html('<p>No results found.</p>');
-									} else {
-										data.forEach(function (item) {
-											$('#search-results').append(
-												`<div class="game-container">
-													<img class="game-image" src="${item.imageUrl}" alt="${item.title}" />
-													<div class="game-overlay">
-														<div class="game-text">${item.title}</div>
-													</div>
-												</div>`
-											);
-										});
-									}
-								},
-								error: function (err) {
-									console.error('Error fetching search results', err);
-								}
-							});
-						} else {
-							$('#search-results').html('');
-						}
-					});
-				});
-			</script>
+
+		document.addEventListener('DOMContentLoaded', function () {
+			const userName = '@User.Identity?.Name';
+			if (userName && !sessionStorage.getItem('welcomeShown')) {
+				showWelcomeMessage(`Welcome ${userName}!`);
+				sessionStorage.setItem('welcomeShown', 'true');
 			}
+		});
+
+		function showWelcomeMessage(message) {
+			const welcomeDiv = document.createElement('div');
+			welcomeDiv.className = 'welcome-message';
+			welcomeDiv.innerHTML = `${message} <span class="close-welcome">&times;</span>`;
+			document.body.appendChild(welcomeDiv);
+
+			welcomeDiv.querySelector('.close-welcome').addEventListener('click', function () {
+				welcomeDiv.style.display = 'none';
+			});
+
+			setTimeout(() => {
+				welcomeDiv.style.display = 'none';
+			}, 5000);
+		}
+
+
+
+
+		document.addEventListener('DOMContentLoaded', function () {
+			const userName = '@User.Identity?.Name';
+			if (userName) {
+				const cookieName = `welcomeShown_${userName}`;
+				if (!document.cookie.includes(`${cookieName}=true`)) {
+					showWelcomeMessage(`Welcome ${userName}!`);
+					// Set cookie that expires when browser closes
+					document.cookie = `${cookieName}=true; path=/`;
+				}
+			}
+		});
+
+		// Clear cookie on logout
+		document.querySelector('.logout-button').addEventListener('click', function () {
+			const userName = '@User.Identity?.Name';
+			if (userName) {
+				document.cookie = `welcomeShown_${userName}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+			}
+		});
+
+
+		document.addEventListener('DOMContentLoaded', function () {
+			const closeBtn = document.querySelector('.close-welcome');
+			if (closeBtn) {
+				closeBtn.addEventListener('click', function () {
+					document.querySelector('.welcome-message').style.display = 'none';
+				});
+
+				// Auto-hide after 5 seconds
+				setTimeout(() => {
+					const welcomeMsg = document.querySelector('.welcome-message');
+					if (welcomeMsg) welcomeMsg.style.display = 'none';
+				}, 5000);
+			}
+		});
+
+
+
+		function debounce(func, timeout = 300) {
+			let timer;
+			return (...args) => {
+				clearTimeout(timer);
+				timer = setTimeout(() => { func.apply(this, args); }, timeout);
+			};
+		}
+
+		document.addEventListener("DOMContentLoaded", function () {
+			const searchInput = document.getElementById("liveSearch");
+			const dynamicContentContainer = document.getElementById("dynamic-content-container");
+			const originalContent = dynamicContentContainer.querySelector(".searched-games")?.outerHTML || "";
+
+			searchInput.addEventListener("input", debounce(function () {
+				const query = this.value.trim();
+
+				if (query.length >= 2) {
+					// Show loading indicator
+					dynamicContentContainer.innerHTML = '<div class="loading">Searching...</div>';
+
+					fetch(`/UserPage/UserHomePage?handler=Search&searched=${encodeURIComponent(query)}`)
+						.then(response => {
+							if (!response.ok) throw new Error('Network response was not ok');
+							return response.json();
+						})
+						.then(data => {
+							console.log("Search results:", data); // Debugging
+
+							if (data && data.length > 0) {
+								let resultsHTML = '<div class="searched-games">';
+								data.forEach(game => {
+									resultsHTML += `
+										<div class="game">
+											<a href="/GamePage/Games/${game.id}">
+												<img src="${game.image}" style="width:100%;height:100%;object-fit:cover"/>
+											</a>
+										</div>`;
+								});
+								resultsHTML += '</div>';
+								dynamicContentContainer.innerHTML = resultsHTML;
+							} else {
+								dynamicContentContainer.innerHTML = '<div class="message">No games found😔</div>';
+							}
+						})
+						.catch(error => {
+							console.error("Search error:", error);
+							dynamicContentContainer.innerHTML = '<div class="message">Error searching</div>';
+						});
+				} else {
+					// Restore original content when search is empty
+					dynamicContentContainer.innerHTML = originalContent;
+					// Reinitialize any necessary functionality
+					autoScroll("myGames");
+					autoScroll("genres");
+				}
+			}));
+
+			// Prevent form submission
+			document.querySelector(".search-form").addEventListener("submit", function (e) {
+				e.preventDefault();
+			});
+		});
 	</script>
 </body>
 </html>

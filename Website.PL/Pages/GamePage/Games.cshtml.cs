@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Security.Claims;
 using Website.BLL.DTOs;
 using Website.BLL.Managers;
-using Website.DAL.Models;
 
 namespace Website.PL.Pages.GamePage
 {
@@ -16,14 +15,14 @@ namespace Website.PL.Pages.GamePage
 		//[TempData]
 		//public string? ActivationCode { get; set; }
 		public bool IsOwned { get; set; }
-		public Games? Game { get; set; }
-		private readonly GameManager _manager;
+		public GameDTO Game { get; set; }
+		private readonly IGameManager _manager;
 		private readonly IPurchaseService _purchaseService;
 		//[TempData]
 		public GameKeyDTO gameKeyInfo { get; set; }
 		public string? GameKey { get; set; }
 
-		public GamesModel(GameManager manager, IPurchaseService purchaseService)
+		public GamesModel(IGameManager manager, IPurchaseService purchaseService)
 		{
 			_manager = manager;
 			_purchaseService = purchaseService;
@@ -38,8 +37,8 @@ namespace Website.PL.Pages.GamePage
 					return RedirectToPage("/Error", new { message = "Invalid game ID" });
 				}
 				Console.WriteLine($"Game Id OnGet is: {Id}");
-				Game = await _manager.GetGameByIdAsync(Id);
-				Console.WriteLine($"Game title OnGet is: {Game.Title}");
+				Game = await _manager.GetGameMetaData(Id);
+
 				if (Game == null)
 				{
 
@@ -87,7 +86,7 @@ namespace Website.PL.Pages.GamePage
 				}
 				Console.WriteLine($"User string is: {userString}");
 
-				Game = await _manager.GetGameByIdAsync(Id);
+				Game = await _manager.GetGameMetaData(Id);
 
 				if (Game == null)
 				{
@@ -106,19 +105,19 @@ namespace Website.PL.Pages.GamePage
 					gameKeyInfo = await _purchaseService.GetGameKeyDtoAsync(userId, Id);
 					TempData["ShowThankYouModal"] = true;
 					Console.WriteLine($"Thank you for your purchase! You now own this game");
-					Game = await _manager.GetGameByIdAsync(Id);
+					Game = await _manager.GetGameMetaData(Id);
 					return RedirectToPage("/GamePage/Games", new { Id });
 				}
 
 				ModelState.AddModelError("", "Purchase failed");
-				Game = await _manager.GetGameByIdAsync(Id);
+				Game = await _manager.GetGameMetaData(Id);
 				return Page();
 			}
 			catch (Exception ex)
 			{
 				Console.WriteLine($"Error in OnPostPurchaseAsync: {ex.Message}");
 				ModelState.AddModelError("", ex.Message);
-				Game = await _manager.GetGameByIdAsync(Id);
+				Game = await _manager.GetGameMetaData(Id);
 				return Page();
 			}
 		}

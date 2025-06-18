@@ -37,9 +37,24 @@ namespace Website.PL.Pages.HomePage
 
 		public async Task OnGet()
 		{
-			MyGames = await _homePageService.GetGamesByTitle();
-			MyTrailers = await _homePageService.GetTrailersWithFallbackAsync();
-			GenreGames = await _homePageService.GetGamesByGenreAsync();
+			try
+			{
+				MyGames = await _homePageService.GetGamesByTitle();
+				MyTrailers = await _homePageService.GetTrailersWithFallbackAsync();
+				GenreGames = await _homePageService.GetGamesByGenreAsync();
+
+				// Additional safety check (though already handled)
+				if (MyTrailers == null || !MyTrailers.Any())
+				{
+					MyTrailers = new List<string> { "/Videos/ForHonor.mp4" };
+				}
+			}
+			catch (Exception ex)
+			{
+				// Log error and ensure defaults are set
+				Console.WriteLine($"Page load error: {ex.Message}");
+				MyTrailers = new List<string> { "/Videos/ForHonor.mp4" };
+			}
 		}
 
 
@@ -132,6 +147,7 @@ namespace Website.PL.Pages.HomePage
 			Console.WriteLine("New user succesfully created");
 			return RedirectToPage("/HomePage/HomePage");
 		}
+
 
 
 

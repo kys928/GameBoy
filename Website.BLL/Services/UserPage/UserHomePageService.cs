@@ -4,6 +4,7 @@ using Website.BLL.Managers;
 using Website.DAL.DataModel;
 using Website.DAL.DataRepo;
 using Website.DAL.Models;
+using Website.DAL.PurchaseRepo;
 using Website.DAL.UserHomePageRepo;
 
 namespace Website.BLL.Services.UserPage
@@ -14,12 +15,14 @@ namespace Website.BLL.Services.UserPage
 		private readonly IDataRepository _repository;
 		private readonly IUserHomePageRepository _userHomePageRepository;
 		private readonly UserLoginManager _userLoginManager;
+		private readonly IPurchaseRepository _purchaseRepository;
 
-		public UserHomePageService(IDataRepository repository, UserLoginManager userLoginManager, IUserHomePageRepository userHomePageRepository)
+		public UserHomePageService(IDataRepository repository, UserLoginManager userLoginManager, IUserHomePageRepository userHomePageRepository, IPurchaseRepository purchaseRepository)
 		{
 			_repository = repository;
 			_userLoginManager = userLoginManager;
 			_userHomePageRepository = userHomePageRepository;
+			_purchaseRepository = purchaseRepository;
 		}
 
 		public async Task<List<GameWithTitle>> GetGamesByTitle(int count = 10)
@@ -38,28 +41,49 @@ namespace Website.BLL.Services.UserPage
 
 		public async Task<List<string>> GetTrailersWithFallbackAsync()
 		{
-			var trailers = await _repository.GetGameMoviesAsync();
-
-			if (trailers == null || !trailers.Any())
-			{
-				return new List<string>
-				{
-					"/Videos/ForHonor.mp4"
-				};
-			}
-
-			return trailers;
+			return await _userHomePageRepository.GetGameMoviesAsync();
 		}
 
 		public string GetYouTubeVideoId(string url)
 		{
-			var match = Regex.Match(url, @"(?:youtube\.com\/(?:.*v=|.*\/v\/|.*embed\/)|youtu\.be\/)([^&\n?#]+)");
+			if (string.IsNullOrWhiteSpace(url))
+			{
+				return string.Empty;
+			}
+
+			// Handle both YouTube URLs and local video paths
+			if (url.StartsWith("/Videos/"))
+			{
+				return Path.GetFileNameWithoutExtension(url);
+			}
+
+			var match = Regex.Match(url,
+				@"(?:youtube\.com\/(?:.*v=|.*\/v\/|.*embed\/)|youtu\.be\/)([^&\n?#]+)");
 			return match.Success ? match.Groups[1].Value : string.Empty;
 		}
 
-		public List<string> ExtractAllYouTubeVideoIds(List<string> trailerUrls)
+		public List<string> ExtractAllYouTubeVideoIds(List<string> trailers)
 		{
-			return trailerUrls.Select(GetYouTubeVideoId).ToList();
+			if (trailers == null || !trailers.Any())
+			{
+				return new List<string> { "ForHonor" }; // Default ID
+			}
+
+			return trailers
+				.Select(GetYouTubeVideoId)
+				.Where(id => !string.IsNullOrEmpty(id))
+				.ToList();
+		}
+
+		public async Task<List<GameWithTitle>> SearchGamesAsync(string searched)
+		{
+			var games = await _userHomePageRepository.GetSearchedGames();
+
+			var searchedGames = games
+				.Where(game => game.Title.Contains(searched, StringComparison.OrdinalIgnoreCase))
+				.ToList();
+
+			return searchedGames;
 		}
 
 		public async Task<bool> UserExistsAsync(string email)
@@ -72,7 +96,6 @@ namespace Website.BLL.Services.UserPage
 			return await _userLoginManager.ValidateUserAsync(email, password);
 		}
 
-		// In your UserService or similar
 		public async Task<UserDTO> GetUserDetailsAsync(int userId)
 		{
 			var user = await _userHomePageRepository.GetUserDetailsAync(userId);
@@ -120,6 +143,26 @@ namespace Website.BLL.Services.UserPage
 			// 5. Update via repository
 			return await _userHomePageRepository.UpdateUserPasswordAsync(dto.UserId, newPasswordHash);
 
+		}
+
+		public async Task<List<GameWithTitle>> GetGamesOwnedByUserAsync(int userId)
+		{
+			var ownedGames = await _purchaseRepository.GetGameKeysByUserIdAsync(userId);
+
+			if (ownedGames == null || !ownedGames.Any())
+			{
+				return new List<GameWithTitle>();
+			}
+
+			var gameIds = ownedGames.Select(o => o.GameId).Distinct();
+			var games = await _userHomePageRepository.GetGamesByIdsAsync(gameIds);
+
+			return games.Select(game => new GameWithTitle
+			{
+				Id = game.GameID,
+				Title = game.Title,
+				Image = game.Image
+			}).ToList();
 		}
 	}
 }
