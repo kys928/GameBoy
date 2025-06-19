@@ -7,3 +7,8 @@ public interface IPurchaseService
 	Task<GameKeyDTO> GetGameKeyDtoAsync(int userId, int gameId);
 	Task<List<GameKeyDTO>> GetGameKeysByUserIdAsync(int userId);
 }
+
+
+
+
+

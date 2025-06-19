@@ -14,10 +14,10 @@ namespace Website.BLL.Services.UserPage
 	{
 		private readonly IDataRepository _repository;
 		private readonly IUserHomePageRepository _userHomePageRepository;
-		private readonly UserLoginManager _userLoginManager;
+		private readonly IUserLoginManager _userLoginManager;
 		private readonly IPurchaseRepository _purchaseRepository;
 
-		public UserHomePageService(IDataRepository repository, UserLoginManager userLoginManager, IUserHomePageRepository userHomePageRepository, IPurchaseRepository purchaseRepository)
+		public UserHomePageService(IDataRepository repository, IUserLoginManager userLoginManager, IUserHomePageRepository userHomePageRepository, IPurchaseRepository purchaseRepository)
 		{
 			_repository = repository;
 			_userLoginManager = userLoginManager;

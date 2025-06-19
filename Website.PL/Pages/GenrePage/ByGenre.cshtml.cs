@@ -10,9 +10,9 @@ namespace Website.PL.Pages.GenrePage
 	[Route("ByGenre/{Genre}")]
 	public class ByGenreModel : PageModel
 	{
-		private readonly ByGenreService _byGenreService;
+		private readonly IByGenreService _byGenreService;
 
-		public ByGenreModel(ByGenreService byGenreService)
+		public ByGenreModel(IByGenreService byGenreService)
 		{
 			_byGenreService = byGenreService;
 		}

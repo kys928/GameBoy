@@ -1714,6 +1714,7 @@
       },
       "Website.DAL/1.0.0": {
         "dependencies": {
+          "BCrypt.Net-Next": "4.0.3",
           "Microsoft.EntityFrameworkCore": "8.0.14",
           "Microsoft.EntityFrameworkCore.Relational": "8.0.13",
           "Pomelo.EntityFrameworkCore.MySql": "8.0.3",

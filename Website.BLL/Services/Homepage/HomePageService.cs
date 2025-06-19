@@ -6,13 +6,12 @@ using Website.DAL.Models;
 
 namespace Website.BLL.Services.Homepage
 {
-	public class HomePageService
+	public class HomePageService : IHomePageService
 	{
 		private readonly IDataRepository _repository;
-		//private readonly RegistrationController _registration;
-		private readonly UserLoginManager _userLoginManager;
+		private readonly IUserLoginManager _userLoginManager;
 
-		public HomePageService(IDataRepository repository, UserLoginManager userLoginManager)
+		public HomePageService(IDataRepository repository, IUserLoginManager userLoginManager)
 		{
 			_repository = repository;
 

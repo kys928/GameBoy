@@ -28,12 +28,11 @@ builder.Services.AddDbContext<MyDbContext>(options =>
 		ServerVersion.AutoDetect(builder.Configuration.GetConnectionString("DefaultConnection"))).EnableSensitiveDataLogging().LogTo(Console.WriteLine, LogLevel.Information));
 
 builder.Services.AddScoped<IDataRepository, DataRepository>();
-builder.Services.AddScoped<UserLoginManager>();
-builder.Services.AddScoped<HomePageService>();
+builder.Services.AddScoped<IUserLoginManager, UserLoginManager>();
+builder.Services.AddScoped<IHomePageService, HomePageService>();
 builder.Services.AddScoped<IUserHomePageService, UserHomePageService>();
 builder.Services.AddScoped<IUserHomePageRepository, UserHomePageRepository>();
-builder.Services.AddScoped<ByGenreService>();
-builder.Services.AddScoped<GameManager>();
+builder.Services.AddScoped<IByGenreService, ByGenreService>();
 builder.Services.AddScoped<IAIGameManager, AIGameManager>();
 builder.Services.AddScoped<IAIGameRepository, AIGameRepository>();
 builder.Services.AddScoped<IPurchaseRepository, PurchaseRepository>();

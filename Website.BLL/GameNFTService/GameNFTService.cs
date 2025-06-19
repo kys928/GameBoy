@@ -19,7 +19,6 @@ namespace Website.BLL.SmartContractService
 		{
 			_web3 = web3;
 			_contractAddress = settings.Value.ContractAddress;
-			Console.WriteLine($"Initialized GameNFTService with contract address: {_contractAddress}");
 		}
 
 		public async Task<string> BuyGameAsync(BigInteger gameId, decimal ethToSend)

@@ -4,7 +4,7 @@ using Website.DAL.MyDbContexts;
 
 namespace Website.BLL.Managers
 {
-	public class UserLoginManager
+	public class UserLoginManager : IUserLoginManager
 	{
 		private readonly MyDbContext _context;
 

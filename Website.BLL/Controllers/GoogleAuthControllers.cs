@@ -14,9 +14,9 @@ namespace Website.BLL.Controllers
 	[Route("GoogleAuth")]
 	public class GoogleAuthController : Controller
 	{
-		private readonly UserLoginManager _userManager;
+		private readonly IUserLoginManager _userManager;
 
-		public GoogleAuthController(UserLoginManager userManager)
+		public GoogleAuthController(IUserLoginManager userManager)
 		{
 			_userManager = userManager;
 		}

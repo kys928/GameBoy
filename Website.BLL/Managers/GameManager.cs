@@ -1,17 +1,16 @@
 ﻿using System.Text.RegularExpressions;
 using Website.BLL.DTOs;
-using Website.DAL.DataRepo;
 using Website.DAL.GameRepo;
 
 namespace Website.BLL.Managers
 {
 	public class GameManager : IGameManager
 	{
-		private readonly IDataRepository _repository;
+
 		private readonly IGameRepository _gameRepository;
-		public GameManager(IDataRepository dataRepository, IGameRepository gameRepository)
+		public GameManager(IGameRepository gameRepository)
 		{
-			_repository = dataRepository;
+
 			_gameRepository = gameRepository;
 		}
 

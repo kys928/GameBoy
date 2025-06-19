@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Security.Claims;
-using Website.BLL.Managers;
 using Website.BLL.Services.Homepage;
 using Website.DAL.DataModel;
 using Website.DAL.Models;
@@ -14,7 +13,7 @@ namespace Website.PL.Pages.HomePage
 	{
 		public List<GameWithTitle> MyGames { get; set; }
 		public List<GenreWithGames> GenreGames { get; set; }
-		private readonly UserLoginManager _userLoginManager;
+		//private readonly UserLoginManager _userLoginManager;
 
 		[BindProperty]
 		public RegistrationViewModel Registration { get; set; }
@@ -26,10 +25,10 @@ namespace Website.PL.Pages.HomePage
 		[TempData]
 		public string? AlertMessage { get; set; }
 
-		private readonly HomePageService _homePageService;
+		private readonly IHomePageService _homePageService;
 
 
-		public HomePageModel(HomePageService homePageService)
+		public HomePageModel(IHomePageService homePageService)
 		{
 			_homePageService = homePageService;
 

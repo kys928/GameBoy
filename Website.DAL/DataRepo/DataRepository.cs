@@ -1,7 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using System.Text.RegularExpressions;
 using Website.DAL.DataModel;
-using Website.DAL.Models;
 
 namespace Website.DAL.DataRepo
 {
@@ -13,13 +12,6 @@ namespace Website.DAL.DataRepo
 		{
 			_context = context;
 		}
-
-		public async Task<Games> GetGameByIdAsync(int id)
-		{
-			return await _context.Games.Where(g => g.GameID == id).FirstOrDefaultAsync();
-		}
-
-
 
 		public async Task<List<int>> GetGameIDAsync()
 		{
@@ -130,28 +122,6 @@ namespace Website.DAL.DataRepo
 			return match.Success ? match.Groups[1].Value : string.Empty;
 		}
 
-
-
-		public async Task<List<string>> GetGameGenresAsync()
-		{
-			return await _context.Games.Select(g => g.Genres).ToListAsync();
-		}
-
-		public async Task<List<string>> GetGameSummeriesAsync()
-		{
-			return await _context.Games.Select(g => g.Summary).ToListAsync();
-		}
-
-		public async Task<List<string>> GetGameReviewsAsync()
-		{
-			return await _context.Games.Select(g => g.Reviews).ToListAsync();
-		}
-
-		public async Task<List<string>> GetGameImagesAsync()
-		{
-			return await _context.Games.Where(g => g.Image != null).Select(g => g.Image ?? string.Empty).ToListAsync();
-		}
-
 		public async Task<List<string>> GetGameMoviesAsync()
 		{
 			try
@@ -198,5 +168,9 @@ namespace Website.DAL.DataRepo
 		{
 			return url.StartsWith("http") || url.StartsWith("/Videos/");
 		}
+
+
+
+
 	}
 }
