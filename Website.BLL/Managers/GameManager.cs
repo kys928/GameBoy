@@ -46,7 +46,7 @@ namespace Website.BLL.Managers
 			var game = await _gameRepository.GetGameByIdAsync(gameId);
 			if (game == null)
 			{
-				Console.WriteLine($"Game with ID {gameId} not found.");
+				
 				return null;
 			}
 

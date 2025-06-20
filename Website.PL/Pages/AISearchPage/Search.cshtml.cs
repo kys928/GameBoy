@@ -33,21 +33,21 @@ namespace Website.PL.Pages.AISearchPage
 		[ValidateAntiForgeryToken]
 		public async Task<IActionResult> OnPostAsync()
 		{
-			Console.WriteLine("OnPostAsync called.");
+			
 
 			if (!ModelState.IsValid)
 			{
-				Console.WriteLine("ModelState is invalid.");
+				
 				return Page();
 			}
 
 			if (UploadedImage == null || UploadedImage.Length == 0)
 			{
-				Console.WriteLine("UploadedImage is null or empty.");
+				
 				return Page();
 			}
 
-			Console.WriteLine($"UploadedImage: {UploadedImage.FileName}, Size: {UploadedImage.Length}");
+			
 
 			string tempFile = Path.GetTempFileName();
 
@@ -56,14 +56,14 @@ namespace Website.PL.Pages.AISearchPage
 				using (var stream = new FileStream(tempFile, FileMode.Create))
 				{
 					await UploadedImage.CopyToAsync(stream);
-					Console.WriteLine($"Image saved to temporary file: {tempFile}");
+					
 				}
 
 				var predictions = _inferenceGameBoy.SmartPredict(tempFile);
-				Console.WriteLine($"Predictions: {string.Join(", ", predictions)}");
+				
 
 				var PredictedGames = await _aIGameManager.GetGamesByTitle(predictions);
-				Console.WriteLine($"PredictedGames count: {PredictedGames.Count}");
+				
 
 
 
@@ -71,7 +71,7 @@ namespace Website.PL.Pages.AISearchPage
 				{
 					PrimaryPrediction = PredictedGames[0];
 					FallbackPredictions = new List<GameWithTitle>();
-					Console.WriteLine($"PrimaryPrediction: {PrimaryPrediction.Title}");
+					
 
 					var userIdString = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 					if (int.TryParse(userIdString, out int userId))
@@ -84,13 +84,13 @@ namespace Website.PL.Pages.AISearchPage
 				{
 					PrimaryPrediction = null;
 					FallbackPredictions = PredictedGames;
-					Console.WriteLine("Fallback predictions used.");
+					
 
 				}
 			}
 			catch (IndexOutOfRangeException ex)
 			{
-				Console.WriteLine($"Error: {ex.Message}");
+				
 				HasError = true;
 			}
 			finally
@@ -98,7 +98,7 @@ namespace Website.PL.Pages.AISearchPage
 				if (System.IO.File.Exists(tempFile))
 				{
 					System.IO.File.Delete(tempFile);
-					Console.WriteLine($"Temporary file deleted: {tempFile}");
+					
 				}
 			}
 

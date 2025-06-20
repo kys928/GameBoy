@@ -1,13 +1,15 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Website.PL
+namespace Website.PL.ViewModels
 {
-	public class LoginViewModel
+	public class RegistrationViewModel
 	{
+		[Required]
+		public required string Name { get; set; }
 
 		[Required, EmailAddress]
 		public required string Email { get; set; }
-		[Required, DataType(DataType.Password)]
+		[Required]
 		public required string Password { get; set; }
 	}
 }

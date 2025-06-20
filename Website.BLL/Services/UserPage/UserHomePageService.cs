@@ -29,7 +29,7 @@ namespace Website.BLL.Services.UserPage
 		{
 			var gamesWithRatings = await _repository.GetGamesByTitleAsync();
 			return gamesWithRatings
-				.OrderByDescending(g => g.Title)
+				.OrderBy(g => g.Image)
 				.Take(count)
 				.ToList();
 		}

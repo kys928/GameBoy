@@ -75,7 +75,7 @@ namespace Website.DAL.GameRepo
 			catch (Exception ex)
 			{
 				// Log the error
-				Console.WriteLine($"Error fetching trailers: {ex.Message}");
+				
 				return GetDefaultTrailers();
 			}
 		}

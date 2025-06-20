@@ -6,10 +6,11 @@ using System.Security.Claims;
 using Website.BLL.Services.Homepage;
 using Website.DAL.DataModel;
 using Website.DAL.Models;
+using Website.PL.ViewModels;
 
 namespace Website.PL.Pages.HomePage
 {
-	public class HomePageModel : PageModel
+    public class HomePageModel : PageModel
 	{
 		public List<GameWithTitle> MyGames { get; set; }
 		public List<GenreWithGames> GenreGames { get; set; }
@@ -51,7 +52,7 @@ namespace Website.PL.Pages.HomePage
 			catch (Exception ex)
 			{
 				// Log error and ensure defaults are set
-				Console.WriteLine($"Page load error: {ex.Message}");
+				
 				MyTrailers = new List<string> { "/Videos/ForHonor.mp4" };
 			}
 		}
@@ -71,13 +72,13 @@ namespace Website.PL.Pages.HomePage
 
 		public async Task<IActionResult> OnPostAsync()
 		{
-			Console.WriteLine("Fallback OnPostAsync hit!");
+			
 			return Page();
 		}
 
 		public async Task<IActionResult> OnPostLoginAsync()
 		{
-			Console.WriteLine("Logging in...");
+			
 			var user = await _homePageService.ValidateUserAsync(Login.Email, Login.Password);
 
 			if (user == null)
@@ -90,7 +91,7 @@ namespace Website.PL.Pages.HomePage
 
 				return RedirectToPage("/HomePage/HomePage");
 			}
-			Console.WriteLine($"{user.Name} succesfuly logged in!");
+			
 
 			var claims = new List<Claim>
 			{
@@ -111,18 +112,18 @@ namespace Website.PL.Pages.HomePage
 
 		public async Task<IActionResult> OnPostRegisterAsync()
 		{
-			Console.WriteLine($"Registration attempt for: {Registration?.Email ?? "NULL"}");
+			
 
 			if (!ModelState.IsValid)
 			{
-				Console.WriteLine("Model state is invalid.");
+				
 
 				foreach (var key in ModelState.Keys)
 				{
 					var errors = ModelState[key].Errors;
 					foreach (var error in errors)
 					{
-						Console.WriteLine($"Key: {key}, Error: {error.ErrorMessage}");
+						
 					}
 				}
 
@@ -143,7 +144,7 @@ namespace Website.PL.Pages.HomePage
 			TempData["Error"] = "Account created succesfully";
 			await _homePageService.AddUserAsync(user);
 
-			Console.WriteLine("New user succesfully created");
+			
 			return RedirectToPage("/HomePage/HomePage");
 		}
 

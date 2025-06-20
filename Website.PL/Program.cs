@@ -25,7 +25,7 @@ builder.Services.AddSingleton(new InferenceGameBoy(modelPath, embeddingPath, pat
 
 builder.Services.AddDbContext<MyDbContext>(options =>
 	options.UseMySql(builder.Configuration.GetConnectionString("DefaultConnection"),
-		ServerVersion.AutoDetect(builder.Configuration.GetConnectionString("DefaultConnection"))).EnableSensitiveDataLogging().LogTo(Console.WriteLine, LogLevel.Information));
+		ServerVersion.AutoDetect(builder.Configuration.GetConnectionString("DefaultConnection"))));
 
 builder.Services.AddScoped<IDataRepository, DataRepository>();
 builder.Services.AddScoped<IUserLoginManager, UserLoginManager>();

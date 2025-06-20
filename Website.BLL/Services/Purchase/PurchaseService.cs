@@ -40,7 +40,7 @@ public class PurchaseService : IPurchaseService
 
 		if (gameKeys == null || !gameKeys.Any())
 		{
-			Console.WriteLine("No game keys found for user.");
+
 			return new List<GameKeyDTO>();
 		}
 
@@ -59,7 +59,7 @@ public class PurchaseService : IPurchaseService
 
 		if (gameKey == null)
 		{
-			Console.WriteLine("GameKey is null");
+
 			return null;
 		}
 

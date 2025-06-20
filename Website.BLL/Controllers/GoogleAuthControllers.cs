@@ -34,8 +34,7 @@ namespace Website.BLL.Controllers
 			var sessionIdBefore = HttpContext.Session.Id;
 			var firstLoadValue = HttpContext.Session.GetInt32("FirstLoad");
 
-			Console.WriteLine($"Before logout - Session ID: {sessionIdBefore}");
-			Console.WriteLine($"FirstLoad value before clear: {firstLoadValue}");
+
 
 			// Clear authentication
 			await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
@@ -51,8 +50,7 @@ namespace Website.BLL.Controllers
 				SameSite = SameSiteMode.Lax
 			});
 			TempData.Clear();
-			Console.WriteLine($"FirstLoad value after clear: {firstLoadValue}");
-			Console.WriteLine("Successfully logged out and cleared session");
+
 
 			return RedirectToPage("/HomePage/HomePage");
 		}

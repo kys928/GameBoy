@@ -67,7 +67,7 @@ namespace Website.DAL.DataRepo
 				})
 				.ToListAsync();
 
-			Console.WriteLine($"Found {games.Count} games.");  // Debug output
+			  // Debug output
 			return games;
 		}
 
@@ -151,7 +151,7 @@ namespace Website.DAL.DataRepo
 			catch (Exception ex)
 			{
 				// Log the error
-				Console.WriteLine($"Error fetching trailers: {ex.Message}");
+				
 				return GetDefaultTrailers();
 			}
 		}

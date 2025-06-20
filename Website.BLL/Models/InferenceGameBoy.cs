@@ -21,7 +21,7 @@ namespace Website.BLL.Models
 
 			for (int i = 0; i < gameLabels.Count; i++)
 			{
-				Console.WriteLine($"{i}: {gameLabels[i]}");
+
 			}
 
 			allEmbeddings = LoadEmbeddings(embeddingPath);
@@ -100,7 +100,7 @@ namespace Website.BLL.Models
 		public (int predictedIndex, float[] embedding, float[] logits) Predict(string imagePath)
 		{
 			var inputTensor = PreprocessImage(imagePath);
-			Console.WriteLine($"ONNX Input: {string.Join(", ", inputTensor)}");
+
 
 			var inputs = new List<NamedOnnxValue>
 			{
@@ -118,7 +118,7 @@ namespace Website.BLL.Models
 			var softmax = outputTensor.Select(x => MathF.Exp(x - maxVal)).ToArray();
 			float sum = softmax.Sum();
 			var probabilities = softmax.Select(x => x / sum).ToArray();
-			Console.WriteLine($"Softmax Probabilities: {string.Join(", ", probabilities)}");
+
 
 			var predictedIndex = Array.IndexOf(probabilities, probabilities.Max());
 
@@ -184,7 +184,7 @@ namespace Website.BLL.Models
 			string predictedLabel = gameLabels[predictedIndex];
 
 			float confidence = probabilities[predictedIndex];
-			Console.WriteLine($"Confidence: {confidence}");
+
 
 			if (confidence >= CONFIDENCE_THRESHOLD)
 			{

@@ -36,7 +36,7 @@ namespace Website.PL.Pages.GamePage
 				{
 					return RedirectToPage("/Error", new { message = "Invalid game ID" });
 				}
-				Console.WriteLine($"Game Id OnGet is: {Id}");
+				
 				Game = await _manager.GetGameMetaData(Id);
 
 				if (Game == null)
@@ -67,7 +67,7 @@ namespace Website.PL.Pages.GamePage
 			catch (Exception ex)
 			{
 				// Log the error
-				Console.WriteLine($"Error loading game: {ex.Message}");
+				
 				return StatusCode(500, "An error occurred while loading the game");
 			}
 		}
@@ -75,7 +75,7 @@ namespace Website.PL.Pages.GamePage
 		[ValidateAntiForgeryToken]
 		public async Task<IActionResult> OnPostPurchaseAsync()
 		{
-			Console.WriteLine("Im in on post rn!");
+			
 			try
 			{
 				var userString = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -84,7 +84,7 @@ namespace Website.PL.Pages.GamePage
 					ModelState.AddModelError("", "Not authenticated");
 					return Page();
 				}
-				Console.WriteLine($"User string is: {userString}");
+				
 
 				Game = await _manager.GetGameMetaData(Id);
 
@@ -100,11 +100,11 @@ namespace Website.PL.Pages.GamePage
 				if (success)
 				{
 
-					//Console.WriteLine($"Purchase successful! Your game key is: {_gameKey.ActivationCode}");
+					//
 
 					gameKeyInfo = await _purchaseService.GetGameKeyDtoAsync(userId, Id);
 					TempData["ShowThankYouModal"] = true;
-					Console.WriteLine($"Thank you for your purchase! You now own this game");
+					
 					Game = await _manager.GetGameMetaData(Id);
 					return RedirectToPage("/GamePage/Games", new { Id });
 				}
@@ -115,7 +115,7 @@ namespace Website.PL.Pages.GamePage
 			}
 			catch (Exception ex)
 			{
-				Console.WriteLine($"Error in OnPostPurchaseAsync: {ex.Message}");
+				
 				ModelState.AddModelError("", ex.Message);
 				Game = await _manager.GetGameMetaData(Id);
 				return Page();

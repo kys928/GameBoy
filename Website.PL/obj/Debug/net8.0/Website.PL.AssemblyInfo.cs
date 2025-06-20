@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Website.PL")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7cb00413e4c84eb29d0848b946ef447d2ea888f0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+90ae46c88878916fb6eba0b8f4be10f1d921b5ef")]
 [assembly: System.Reflection.AssemblyProductAttribute("Website.PL")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Website.PL")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -96,7 +96,7 @@ public class UserHomePageRepository : IUserHomePageRepository
 			})
 			.ToListAsync();
 
-		Console.WriteLine($"Found {games.Count} games.");  // Debug output
+		  // Debug output
 		return games;
 	}
 
@@ -129,7 +129,7 @@ public class UserHomePageRepository : IUserHomePageRepository
 		catch (Exception ex)
 		{
 			// Log the error
-			Console.WriteLine($"Error fetching trailers: {ex.Message}");
+			
 			return GetDefaultTrailers();
 		}
 	}
@@ -145,5 +145,18 @@ public class UserHomePageRepository : IUserHomePageRepository
 	private bool IsValidVideoUrl(string url)
 	{
 		return url.StartsWith("http") || url.StartsWith("/Videos/");
+	}
+
+	public async Task<List<GameWithRating>> GetGamesWithRatingsAsync()
+	{
+		return await _context.Games
+			.Where(g => g.Movies != null)
+			.Select(g => new GameWithRating
+			{
+				Id = g.GameID,
+				Image = g.Image ?? "eldenbing.jpg",
+				Rating = g.Rating ?? 0.0,
+				Movie = g.Movies
+			}).ToListAsync();
 	}
 }

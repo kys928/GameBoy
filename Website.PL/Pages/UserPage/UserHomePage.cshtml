@@ -426,7 +426,7 @@
 		}
 
 		.searched-games {
-			display: flex;
+			flex-direction: row;
 			flex-wrap: wrap;
 			gap: 2%;
 			padding: 1%;
@@ -942,7 +942,6 @@
 					<form class="search-form" id="searchForm">
 						<input type="text" class="Search-bar" id="liveSearch" name="searched" placeholder="Search..." />
 						<div class="search-icons">
-							<button type="submit" class="search-icon">&#x1F50E;</button>
 							<a href="/AISearchPage/Search" class="image-search">&#x1F4F7;</a>
 						</div>
 					</form>
@@ -955,6 +954,7 @@
 					<div class="category" id="category-games">
 						<!-- My Games content -->
 					</div>
+				
 					<div class="category" id="category-genres">
 						<!-- Genres content -->
 					</div>
@@ -1013,9 +1013,9 @@
 					{
 
 						<div class="category" id="category-games">
-							<h2>AI Searches</h2>
+							<h2>Recommendations</h2>
 							<button class="nav-button prev" onclick="scrollGames('myHistory', -1)">&#9665;</button>
-							<div class="games" id="myGames">
+							<div class="games" id="myHistory">
 								@foreach (var game in Model.SearchHistory)
 								{
 									<div class="game" data-title="@game.Title">
@@ -1036,7 +1036,28 @@
 						</div>
 					}
 
-
+					<div class="category" id="category-games">
+							<h2>Best Rated</h2>
+							<button class="nav-button prev" onclick="scrollGames('bestRated', -1)">&#9665;</button>
+							<div class="games" id="bestRated">
+								@foreach (var game in Model.BestRated)
+								{
+									<div class="game" data-title="@game.Title">
+										@if (game != null)
+										{
+											<a href="/GamePage/Games/@game.Id">
+												<img src="@game.Image" alt="Game Image" style="width: 100%; height: 100%; object-fit: cover;" />
+											</a>
+										}
+										else
+										{
+											<span>Not Found</span>
+										}
+									</div>
+								}
+							</div>
+							<button class="nav-button next" onclick="scrollGames('bestRated', 1)">&#9655;</button>
+						</div>
 					
 
 					<!-- Genres Category -->
@@ -1236,6 +1257,7 @@
 			if (document.getElementById("myHistory")) {
 				autoScroll("myHistory");
 			}
+			autoScroll("bestRated")
 			autoScroll("genres");
 		});
 
@@ -1484,7 +1506,7 @@
 
 			setTimeout(() => {
 				welcomeDiv.style.display = 'none';
-			}, 5000);
+			}, 1800);
 		}
 
 
@@ -1539,7 +1561,7 @@
 		document.addEventListener("DOMContentLoaded", function () {
 			const searchInput = document.getElementById("liveSearch");
 			const searchForm = document.getElementById("searchForm");
-			const dynamicContentContainer = document.getElementById("dynamic-content-container");
+			const dynamicContentContainer = document.getElementById("searched-games");
 			const originalContent = dynamicContentContainer.querySelector(".searched-games")?.outerHTML || "";
 
 
@@ -1584,8 +1606,9 @@
 					dynamicContentContainer.innerHTML = originalContent;
 					// Reinitialize any necessary functionality
 					autoScroll("myGames");
-					autoScroll("genres");
 					autoScroll("myHistory")
+					autoScroll("bestRated");
+					autoScroll("genres");
 				}
 			}));
 
